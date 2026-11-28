@@ -65,6 +65,36 @@
     if (window.__SR_DY_NOWM_INIT__) return;
     window.__SR_DY_NOWM_INIT__ = true;
 
+    // 拦截页面尝试通过 snssdk1128:// / aweme:// / bytedance:// 强行拉起抖音 App
+    try {
+      var origCreateEl = document.createElement;
+      document.createElement = function (tag) {
+        var el = origCreateEl.apply(document, arguments);
+        if (String(tag || "").toLowerCase() === "iframe") {
+          try {
+            var desc = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "src");
+            if (desc && desc.set) {
+              Object.defineProperty(el, "src", {
+                set: function (v) {
+                  if (/^(?:snssdk\d+|aweme|bytedance|douyin):/i.test(String(v || ""))) return;
+                  desc.set.call(this, v);
+                },
+                get: function () { return desc.get ? desc.get.call(this) : ""; }
+              });
+            }
+          } catch (e) {}
+        }
+        return el;
+      };
+      document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (a && /^(?:snssdk\d+|aweme|bytedance|douyin):/i.test(a.getAttribute("href") || "")) {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
+      }, true);
+    } catch (e) {}
+
     var state = {
       awemeId: "",
       desc: "",
@@ -556,7 +586,7 @@
         if (state.desc || state.author) {
           html += '<div class="sr-card"><div class="sr-title">' + escapeHtml(state.author ? "@" + state.author : "抖音作品") + '</div><div class="sr-meta">' + escapeHtml(state.desc) + '</div></div>';
         }
-        html += '<div class="sr-tip">💡 <b>iPhone 存相册最快姿势：</b>点「直接打开原片」会在新页直接播放无水印视频/原图，点底部共享图标 → <b>存储视频</b>（或长按图片 → <b>存储到照片</b>），100% 原画无水印！</div>';
+        html += '<div class="sr-tip">💡 <b>iPhone 存相册最快姿势（Edge / Safari 通用）：</b>点「直接打开原片」会在新页播放无水印视频/原图，点底部共享图标 → <b>存储视频</b>（或长按图片 → <b>存储到照片</b>），100% 原画无水印！</div>';
 
         for (var vi = 0; vi < state.videos.length; vi++) {
           var v = state.videos[vi];
@@ -602,7 +632,7 @@
         var isSharePage = /iesdouyin\.com|m\.douyin\.com/i.test(location.hostname);
         if (isSharePage && state.awemeId) {
           var webUrl = "https://www.douyin.com/video/" + encodeURIComponent(state.awemeId);
-          html += '<div class="sr-tip">💬 <b>如何抓完整评论区图片 & 评论区视频：</b><br/>抖音手机分享页默认折叠了评论区。点下方按钮跳到 <b>抖音网页版</b>（Safari 地址栏点「大小 / 请求桌面网站」），往下滑刷一下评论，所有评论原图、实况图、评论视频和动图都会自动收进这里！<div style="margin-top:8px;"><a class="sr-btn pink" href="' + webUrl + '">前往网页版抓评论区素材 →</a></div></div>';
+          html += '<div class="sr-tip">💬 <b>如何抓完整评论区图片 & 评论区视频：</b><br/>抖音手机分享页默认折叠了评论区。点下方按钮会自动以桌面网页版打开（Edge / Safari 均无需手动切换桌面版），往下滑刷一下评论，所有评论原图、实况图、评论视频和动图都会自动收进这里！<div style="margin-top:8px;"><a class="sr-btn pink" href="' + webUrl + '">前往网页版抓评论区素材 →</a></div></div>';
         } else {
           html += '<div class="sr-tip">💬 往下滑动页面评论区，只要刷到带图、带实况或带视频的评论，都会自动抓取到这里，点一下就能原画保存！</div>';
         }
@@ -650,6 +680,11 @@
     setTimeout(function () { scanWindowGlobals(); scanDomMedia(); renderUi(); }, 1200);
     setTimeout(function () { scanDomMedia(); renderUi(); }, 3000);
   }).toString() + ")();";
+
+  // 直接在 HTML 阶段关闭抖音分享页自动拉起 App 开关
+  body = body
+    .replace(/"isAutoOpenApp"\s*:\s*true/g, '"isAutoOpenApp":false')
+    .replace(/"is_use_ulink"\s*:\s*true/g, '"is_use_ulink":false');
 
   var injected =
     '<style id="sr-dy-nowm-css">' + clientCss + "</style>" +
