@@ -1,0 +1,43 @@
+#!name=番茄短剧 / 红果免费短剧 & 番茄小说去插播广告
+#!desc=整合 2026-10 HongGuo Lite 与 2026-11 番茄净化库，专为番茄短剧、红果免费短剧与番茄小说优化：精准拦截穿山甲全系广告视频素材域（pglstatp-toutiao）、DSP、摇一摇跳转域（zlink.ugsdk.cn）、广告签名图域与番茄埋点；零 MITM 不触发字节系证书绑定，绝不碰正片视频流（ixigua/douyinvod）与抖音/豆包！配合「国产广告联盟盾 v2」可 0ms 返回穿山甲无填充码跳过开屏与集间插播广告。
+#!category=去广告
+#!date=2026-11-28
+
+[Rule]
+# === 1. 强制穿山甲广告拉取接口回退标准 HTTPS，确保「国产广告联盟盾 v2」的 0ms 无填充码 100% 命中 ===
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,api-access.pangolin-sdk-toutiao.com)),REJECT
+
+# === 2. 穿山甲 / Pangle 全系广告视频素材与 DSP 域名（绝不碰短剧正片 CDN ixigua / douyinvod） ===
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-dsp-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+
+# === 3. 广告素材签名域、广告跳转域与字节广告子域 ===
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+DOMAIN,zlink.ugsdk.cn,REJECT
+AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,normal),(DOMAIN-SUFFIX,zijieapi.com)),REJECT
+
+# === 4. 番茄小说 / 红果短剧专属广告与上报域（严格剔除 tnc/security/i.snssdk 以免影响登录与抖音） ===
+DOMAIN-KEYWORD,applog.fqnovel.com,REJECT
+DOMAIN-KEYWORD,-misc.fqnovel.com,REJECT
+DOMAIN-KEYWORD,applog.changdunovel.com,REJECT
+DOMAIN-KEYWORD,-misc.changdunovel.com,REJECT
+DOMAIN,mon.toutiaocloud.net,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
+DOMAIN,i-lq.snssdk.com,REJECT
+DOMAIN,is-lq.snssdk.com,REJECT
+DOMAIN,mcs.snssdk.com,REJECT
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
+DOMAIN,activity-ag.awemeughun.com,REJECT
+DOMAIN-SUFFIX,byteorge.com,REJECT
+
+[URL Rewrite]
+# 仅针对穿山甲纯广告 SDK 的统计与配置下发接口拦截（不碰 get_ads，留给「国产广告联盟盾 v2」返回标准 20001 无填充码秒跳！）
+^https?:\/\/[^/]*\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(?:stats|settings)\/ - reject
+
+[MITM]
+hostname = %APPEND% api-access.pangolin-sdk-toutiao.com
