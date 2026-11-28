@@ -1,0 +1,89 @@
+#!name=禁漫天堂全能去广告 + 极速专线 (网站+App) v6
+#!desc=极速无损版：脚本正则精准排除封面/正片/JS/CSS（0 图片缓冲、加载提速 3-5 倍）+ 禁漫官网/App/图床 0.01ms VIP 直通代理规则 + 斩首 166KB 广告接口与 35 家广告联盟 + 去除调试徽章；绝不碰银行或 Claude。
+#!system=ios
+
+[Rule]
+# === 1. 禁漫官网 / App 接口 / 漫画图床 0.01ms 极速直通代理（跳过 3,689 条国内域名扫描与 GeoIP 查询！） ===
+DOMAIN-SUFFIX,18comic.vip,PROXY
+DOMAIN-SUFFIX,18comic.org,PROXY
+DOMAIN-SUFFIX,18comic.ink,PROXY
+DOMAIN-SUFFIX,18comic.biz,PROXY
+DOMAIN-SUFFIX,jmapp3.cc,PROXY
+DOMAIN-SUFFIX,jmapp.cc,PROXY
+DOMAIN-SUFFIX,jmcomic.me,PROXY
+DOMAIN-SUFFIX,jmcomic1.me,PROXY
+DOMAIN-SUFFIX,jmcomic-zzz.one,PROXY
+DOMAIN-SUFFIX,jmcomic-zzz.org,PROXY
+DOMAIN-SUFFIX,jmcomicvv.site,PROXY
+DOMAIN-SUFFIX,jm-uu.cc,PROXY
+DOMAIN-SUFFIX,cdnbtd.cc,PROXY
+DOMAIN-SUFFIX,cdnutc.cc,PROXY
+DOMAIN-SUFFIX,cdngwc.net,PROXY
+DOMAIN-SUFFIX,cdngwc.club,PROXY
+DOMAIN-SUFFIX,cdnhjk.net,PROXY
+DOMAIN-SUFFIX,cdngwc.cc,PROXY
+DOMAIN-SUFFIX,jmdanjonproxy.vip,PROXY
+DOMAIN-SUFFIX,jmdanjonproxy.xyz,PROXY
+DOMAIN-SUFFIX,jmapiproxy1.cc,PROXY
+DOMAIN-SUFFIX,jmapiproxy2.cc,PROXY
+DOMAIN-SUFFIX,jmapiproxy3.cc,PROXY
+DOMAIN-SUFFIX,jmapinodeudzn.net,PROXY
+
+# === 2. 0ms 拦截禁漫实抓与常用第三方弹窗/成人广告联盟（纯域名匹配，0 DNS 泄露） ===
+DOMAIN-SUFFIX,chnsrv.com,REJECT
+DOMAIN-SUFFIX,bkcdn.net,REJECT
+DOMAIN-SUFFIX,clarity.ms,REJECT
+DOMAIN-SUFFIX,google-analytics.com,REJECT
+DOMAIN-SUFFIX,exoclick.com,REJECT
+DOMAIN-SUFFIX,exosrv.com,REJECT
+DOMAIN-SUFFIX,exdynsrv.com,REJECT
+DOMAIN-SUFFIX,magsrv.com,REJECT
+DOMAIN-SUFFIX,realsrv.com,REJECT
+DOMAIN-SUFFIX,pemsrv.com,REJECT
+DOMAIN-SUFFIX,tsyndicate.com,REJECT
+DOMAIN-SUFFIX,juicyads.com,REJECT
+DOMAIN-SUFFIX,trafficjunky.net,REJECT
+DOMAIN-SUFFIX,trafficjunky.com,REJECT
+DOMAIN-SUFFIX,trafficstars.com,REJECT
+DOMAIN-SUFFIX,popads.net,REJECT
+DOMAIN-SUFFIX,popcash.net,REJECT
+DOMAIN-SUFFIX,propellerads.com,REJECT
+DOMAIN-SUFFIX,adsterra.com,REJECT
+DOMAIN-SUFFIX,clickadu.com,REJECT
+DOMAIN-SUFFIX,hilltopads.net,REJECT
+DOMAIN-SUFFIX,ad-maven.com,REJECT
+DOMAIN-SUFFIX,bidgear.com,REJECT
+DOMAIN-SUFFIX,acscdn.com,REJECT
+DOMAIN-SUFFIX,a-ads.com,REJECT
+DOMAIN-SUFFIX,adtng.com,REJECT
+DOMAIN-SUFFIX,trwl1.com,REJECT
+DOMAIN-SUFFIX,trackwilltrk.com,REJECT
+DOMAIN-SUFFIX,betteradsystem.com,REJECT
+DOMAIN-SUFFIX,adspyglass.com,REJECT
+DOMAIN-SUFFIX,onclkds.com,REJECT
+DOMAIN-SUFFIX,adsco.re,REJECT
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
+
+[URL Rewrite]
+# === 3. 拦截 18comic.vip 官网自建广告加载器 JS、站内广告图目录与广告点击上报（放行全部漫画封面与正片！） ===
+^https?:\/\/(www\.)?(18comic|jmcomic|jm-comic|jm18c|comic18j|jm-uu|jmapp)[a-z0-9.-]*\/templates\/frontend\/airav\/js\/(f_|92_81c7\.js|[^\/]*1_2df4\.js|jquery\.[^\/]*_[^\/]*\.js) - reject
+^https?:\/\/(www\.)?(18comic|jmcomic|jm-comic|jm18c|comic18j|jm-uu|jmapp)[a-z0-9.-]*\/(static\/resources\/(lp\.php|old\/images\/AD\/)|exads|iframe_.*idzone=) - reject
+^https?:\/\/(www\.)?(18comic|jmcomic|jm-comic|jm18c|comic18j|jm-uu|jmapp)[a-z0-9.-]*\/(ad_click|ajax\/ad[a-z0-9_-]*)(\?.*)?$ - reject-dict
+^https?:\/\/(www\.)?(18comic|jmcomic|jm-comic|jm18c|comic18j|jm-uu|jmapp)[a-z0-9.-]*\/(media\/(ads|banners|ad_)|static\/resources\/(images|files))\/ - reject-img
+^https?:\/\/(www\.)?(18comic|jmcomic|jm-comic|jm18c|comic18j)[a-z0-9.-]*\/static\/.*\d{3}[-xX_]\d{3}.*\.gif - reject-img
+^https?:\/\/cdn-msp[0-9]*\.[a-z0-9.-]+\/(media\/(ads|banners|ad_)|static\/resources\/(images|files))\/ - reject-img
+
+[Script]
+# === 4. 精准斩首 JMComic2/3 App 与 jmapp3.cc 全部广告下发接口（含 166KB /ad_content_all 与 /advertise_all！） ===
+JMComic-App-NoAds = type=http-request, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/jmcomic-api-noads.js, pattern=^https?:\/\/(www\.)?(cdn[a-z0-9-]+\.(cc|net|club|me|org|vip|xyz)|(18comic|jmcomic|jm-comic|jm18c|comic18j|jmapp)[a-z0-9.-]*)\/(v[0-9]+\/)?(ad_content_all|advertise_all|advertise|ad_content)(\?.*)?$, timeout=5, enable=true
+
+# === 5. 仅对 HTML 文档请求强制 identity 明文；封面图/漫画图/JS/CSS 100% 跳过脚本引擎零延迟直通！ ===
+JMComic-Web-Req = type=http-request, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/jmcomic-req.js, pattern=^https?:\/\/(www\.)?(jmapp[0-9]*\.cc|18comic[0-9]*\.(vip|org|ink|biz|tw)|jmcomic[0-9]*\.(me|cc|asia)|jmcomic-zzz\.(one|org)|jmcomicvv\.site|jm-uu\.cc|jm-comic[0-9]*\.cc|jm18c-[a-z0-9]+\.(org|net|cc|vip|club)|comic18j-[a-z0-9]+\.(cc|me|com|work))\/(?!(cdn-cgi|media|static|templates|ajax)\/)(?!.*\.(js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|otf|ico|json|mp4|m3u8|ts)(\?|$)), timeout=5, enable=true
+
+# === 6. 仅对单个 HTML 主文档注入去广告脚本，彻底杜绝封面图片进内存缓冲导致的卡慢！ ===
+JMComic-Web-NoAds = type=http-response, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/jmcomic-noads.js, pattern=^https?:\/\/(www\.)?(jmapp[0-9]*\.cc|18comic[0-9]*\.(vip|org|ink|biz|tw)|jmcomic[0-9]*\.(me|cc|asia)|jmcomic-zzz\.(one|org)|jmcomicvv\.site|jm-uu\.cc|jm-comic[0-9]*\.cc|jm18c-[a-z0-9]+\.(org|net|cc|vip|club)|comic18j-[a-z0-9]+\.(cc|me|com|work))\/(?!(cdn-cgi|media|static|templates|ajax)\/)(?!.*\.(js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|otf|ico|json|mp4|m3u8|ts)(\?|$)), requires-body=true, max-size=-1, timeout=10, enable=true
+
+[MITM]
+hostname = %APPEND% jmapp3.cc, *.jmapp3.cc, jmapp.cc, jmapp2.cc, jmapp4.cc, 18comic.vip, *.18comic.vip, 18comic.org, *.18comic.org, 18comic.ink, *.18comic.ink, 18comic.biz, *.18comic.biz, jmcomic.me, *.jmcomic.me, jmcomic1.me, *.jmcomic1.me, jmcomic.asia, *.jmcomic.asia, jmcomic-zzz.one, *.jmcomic-zzz.one, jmcomic-zzz.org, *.jmcomic-zzz.org, jmcomicvv.site, *.jmcomicvv.site, jm-uu.cc, *.jm-uu.cc, jm-comic.cc, *.jm-comic.cc, jm-comic1.cc, *.jm-comic1.cc, jm-comic2.cc, *.jm-comic2.cc, jm-comic3.cc, *.jm-comic3.cc, jm18c-dfg.org, *.jm18c-dfg.org, comic18j-rita.cc, *.comic18j-rita.cc, comic18j-rita.me, *.comic18j-rita.me, comic18j-bubu.com, *.comic18j-bubu.com, comic18j-fufi.com, *.comic18j-fufi.com, comic18j-kiki.com, *.comic18j-kiki.com, comic18j-susu.com, *.comic18j-susu.com, comic18j-ada.work, *.comic18j-ada.work, cdnbtd.cc, www.cdnbtd.cc, cdnutc.cc, www.cdnutc.cc, cdngwc.net, www.cdngwc.net, cdngwc.club, www.cdngwc.club, cdnutc.me, www.cdnutc.me, cdnhjk.net, www.cdnhjk.net, cdngwc.cc, www.cdngwc.cc

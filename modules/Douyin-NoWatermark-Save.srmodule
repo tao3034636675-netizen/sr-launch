@@ -1,0 +1,20 @@
+#!name=抖音无水印原画 + 图集实况 + 评论区图片/视频保存
+#!desc=零广告、零触碰抖音 App 加密通道（完全不影响抖音 App 刷视频速度）：在抖音里复制任意分享链接用 Safari 打开，自动去除「打开抖音 App」遮罩并在右下角弹出「无水印保存」面板，一键保存 1080P/4K 无水印视频、高清图集、实况视频与背景原声；点面板「前往网页版抓评论区」滑开评论区，即可自动捕获并保存评论区原图、评论区实况/视频与表情包！
+#!category=视频增强
+#!date=2026-11-28
+
+[Rule]
+# 仅对 Safari 网页/分享页这 3 个域名禁 QUIC 强制回退标准 HTTPS 以便 MITM 生效（绝不碰抖音 App 的 amemv/snssdk/douyinvod！）
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,www.iesdouyin.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,m.douyin.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,www.douyin.com)),REJECT
+
+[Script]
+# 1. 仅对 HTML 页面请求明文 identity（静态 JS/CSS/图片/视频 0.01ms 跳过）
+Douyin-NoWM-Req = type=http-request, pattern=^https?:\/\/(?:www\.iesdouyin\.com\/share\/|m\.douyin\.com\/share\/|www\.douyin\.com\/(?:(?:share\/)?(?:video|note|slides)\/|user\/|\?.*modal_id=))(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/douyin-web-req.js, timeout=5
+
+# 2. 注入 iOS 悬浮「无水印保存」面板（提取无水印视频/图集/实况/音频 + 被动抓取评论区图片/视频/表情包）
+Douyin-NoWM-Resp = type=http-response, pattern=^https?:\/\/(?:www\.iesdouyin\.com\/share\/|m\.douyin\.com\/share\/|www\.douyin\.com\/(?:(?:share\/)?(?:video|note|slides)\/|user\/|\?.*modal_id=))(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/douyin-nowm-save.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% www.iesdouyin.com, m.douyin.com, www.douyin.com

@@ -1,0 +1,47 @@
+#!name=小红书净化 + 去水印原图实况
+#!desc=去开屏、去首页/搜索赞助带货广告与惊喜弹窗、解除禁止保存与禁止复制限制、保存无水印 2K 原图/视频/实况 LivePhoto（含评论区）。已修复上游 QUIC 规则与多处缓存空指针，首次生效请杀后台重开或清缓存。
+#!category=去广告
+#!date=2026-11-28
+
+[Rule]
+DOMAIN,ads-img-qc.xhscdn.com,REJECT
+DOMAIN,ads-img-al.xhscdn.com,REJECT
+DOMAIN,ads-video-al.xhscdn.com,REJECT
+DOMAIN,ads-video-qc.xhscdn.com,REJECT
+DOMAIN,t-ads.xiaohongshu.com,REJECT
+# 拦截小红书 QUIC(UDP/443) 强制回退 HTTPS 以便 MITM 生效（使用小火箭原生 UDP+443 写法）
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,xiaohongshu.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,rnote.com)),REJECT
+
+[Map Local]
+# 惊喜弹窗与营销盒
+^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/marketing\/box\/trigger\? data-type=text data="{}" header="Content-Type:application/json"
+
+# 信息流推广引导与预加载广告
+^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/guide\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/detailfeed\/preload\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/guide\/user_banner data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/sns\/(v\d+\/ads\/resource|v\d+\/hey\/\w+\/hey_gallery) data-type=text data="{}" header="Content-Type:application/json"
+
+# 评论区图片水印透明替换
+^https?:\/\/ci\.(xiaohongshu|rnote)\.com\/system_config\/watermark data-type=tiny-gif
+
+[Script]
+# 开屏配置净化
+XHS-Splash = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/(config\?|splash_config), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, timeout=15
+
+# 搜索页热搜与赞助结果过滤
+XHS-Search = type=http-response, pattern=^https?:\/\/(so|edith)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(banner_list|hot_list|hint|trending\?|notes\?), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, timeout=15
+
+# 详情页小部件与关注推荐过滤
+XHS-Widgets = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/(note\/widgets|recommend\/user\/follow_recommend|user\/followings\/followfeed), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, timeout=15
+
+# 首页/关注信息流去广告 + 图文/视频/LivePhoto 去水印与解除保存复制限制
+XHS-Feed-NoWM = type=http-response, pattern=^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/(v\d+\/note\/(imagefeed|live_photo\/save)|v\d+\/(followfeed|homefeed)\?|v2\/note\/feed\?|v3\/note\/videofeed\?|v4\/note\/videofeed\?|v10\/note\/video\/save\?), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, timeout=15
+
+# 评论区图片/LivePhoto/视频无水印下载
+XHS-Comment-NoWM = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/(v5\/note\/comment\/list|v3\/note\/comment\/sub_comments|v1\/interaction\/comment\/video\/download)\?, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, timeout=15
+
+[MITM]
+hostname = %APPEND% edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com

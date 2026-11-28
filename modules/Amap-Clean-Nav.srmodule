@@ -1,0 +1,47 @@
+#!name=高德地图极简导航版
+#!desc=拦截高德开屏广告、首页底部推广信息流、路线规划广告卡、搜索热词/浮窗/角标红点与广告日志，完整保留导航、路况、搜索与收藏。纯透明开源脚本（零加密混淆），AMDC 仅限高德 UA 绝不误杀淘宝/支付宝。
+#!category=去广告
+#!date=2026-11-28
+
+[Rule]
+# 仅拦截高德自身的 AMDC 调度以强制回退标准 HTTPS（绝不误杀淘宝/支付宝/闲鱼）
+AND,((URL-REGEX,"^https?:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"AMap*")),REJECT
+AND,((URL-REGEX,"^https?:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"*AutoNavi*")),REJECT
+# 高德纯广告与埋点上报域
+DOMAIN-SUFFIX,adiu.amap.com,REJECT
+DOMAIN,aboard.apilocate.amap.com,REJECT
+DOMAIN,apiinit.amap.com,REJECT
+DOMAIN,icloud-amap.com,REJECT
+DOMAIN-SUFFIX,logs.amap.com,REJECT
+DOMAIN-SUFFIX,dualstack-logs.amap.com,REJECT
+DOMAIN-SUFFIX,optimus-ads.amap.com,REJECT
+DOMAIN,optimus-ads.amap.com.w.alikunlun.com,REJECT
+DOMAIN-SUFFIX,page.amap.com,REJECT
+
+[URL Rewrite]
+# 通用广告归因与实时开屏拉取
+^https?:\/\/.*\.amap\.com\/ws\/asa\/ads_attribution - reject
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt - reject
+
+[Map Local]
+# 开屏广告与启动营销初始化
+^https?:\/\/.*\.amap\.com\/ws\/aos\/alimama\/splash_screen data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? data-type=text data="{}" header="Content-Type:application/json"
+
+# 首页底部 AI 推广信息流与路线规划下方推广卡片
+^https?:\/\/.*\.amap\.com\/v\d\/ai_rec\/ data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/card-service-route-plan\? data-type=text data="{}" header="Content-Type:application/json"
+
+# 顶部/底部推广 Tip 与搜索框场景推荐
+^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/\w{8}_information data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend data-type=text data="{}" header="Content-Type:application/json"
+
+# 首页左上角营销动图
+^https?:\/\/.*\.amap\.com\/uploadimg\/\w+\.gif data-type=tiny-gif
+
+[Script]
+# 精准净化开屏响应、首页营销卡片、搜索热词、打车页活动、消息角标与「我的」页冗余推广
+Amap-Clean = type=http-response, pattern=^https?:\/\/(m5|m5-zb|center|ai|amap-aos-info-nogw)\.amap\.com\/ws\/(valueadded\/alimama\/splash_screen|faas\/amap-navigation\/main-page|shield\/frogserver\/aocs\/updatable|shield\/search\/(new_hotword|nearbyrec_smart)|msgbox\/pull|message\/notice\/list|promotion-web\/resource|shield\/dsp\/profile\/index\/nodefaas), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/amap-clean.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% m5.amap.com, m5-zb.amap.com, center.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com, optimus-ads.amap.com

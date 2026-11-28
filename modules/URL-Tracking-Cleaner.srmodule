@@ -1,0 +1,11 @@
+#!name=URL 追踪参数清洗器（防隐私指纹）
+#!desc=访问或打开 B站、小红书、淘宝/天猫、京东、X/推特、YouTube、Reddit 分享链接时，自动剥离 utm_*、spm_id_from、vd_source、buvid、si 等账号追踪尾巴；已严格隔离 /api/timedtext 与 Safari 增强路径实现零脚本冲突，严保小红书 xsec_token、YouTube 时间戳 t、登录/OAuth/支付接口零触碰！
+#!category=隐私防泄露
+#!date=2026-11-28
+
+[Script]
+# 严格限定为分享网页路径且携带追踪参数时才触发 302 清洗，彻底避免与 YouTube 字幕 /api/timedtext 及 Safari 增强冲突！
+URL-Tracking-Clean = type=http-request, pattern=^https?:\/\/((?:www|m)\.bilibili\.com\/(?:video|bangumi|read)\/|www\.xiaohongshu\.com\/(?:explore|discovery\/item)\/|item\.taobao\.com\/item\.htm|detail\.tmall\.com\/item\.htm|item(?:\.m)?\.jd\.com\/(?:product\/|\d+\.html)|(?:x|twitter)\.com\/[^/?#]+\/status\/|(?:www|m)\.youtube\.com\/(?:watch|shorts)|youtu\.be\/|www\.reddit\.com\/r\/[^/?#]+\/comments\/)[^?#]*\?.*(?:utm_|fbclid=|gclid=|msclkid=|spm_id_from=|vd_source=|buvid=|unique_k=|share_from=|share_medium=|share_plat=|share_session_id=|share_source=|share_tag=|from_spmid=|xsec_source=|xhsshare=|share_from_user_hidden=|author_share=|apptime=|spm=|scm=|ut_sk=|sourceType=|suid=|shareUniqueId=|bxsign=|ad_od=|si=|pp=|ref_src=|ref_url=), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/url-clean.js, timeout=5
+
+[MITM]
+hostname = %APPEND% www.bilibili.com, m.bilibili.com, www.xiaohongshu.com, item.taobao.com, detail.tmall.com, item.jd.com, item.m.jd.com, x.com, twitter.com, www.youtube.com, m.youtube.com, youtu.be, www.reddit.com

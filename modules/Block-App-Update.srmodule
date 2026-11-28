@@ -1,0 +1,36 @@
+#!name=系统 OTA & 应用防强更弹窗盾
+#!desc=屏蔽 iOS 系统 OTA 催更推送与红点，同时拦截常见第三方热更 SDK 与 B站/小红书/闲鱼/百度网盘客户端版本弹窗检查。完全不触碰 App Store 主域名，手动去商店下载/更新 App 100% 正常！（想升级 iOS 系统时临时取消勾选即可）
+#!category=系统净化
+#!date=2026-11-28
+
+[Rule]
+# === 1. 屏蔽 iOS 系统 OTA 催更与自动下载（绝不碰 itunes.apple.com / apps.apple.com，手动用商店零影响） ===
+DOMAIN,gdmf.apple.com,REJECT
+DOMAIN,mesu.apple.com,REJECT
+DOMAIN,appldnld.apple.com,REJECT
+DOMAIN-SUFFIX,updates-http.cdn-apple.com,REJECT
+DOMAIN-SUFFIX,updates.cdn-apple.com,REJECT
+
+# === 2. 拦截常见第三方热更新 / 弹窗升级 SDK ===
+DOMAIN,au.umeng.com,REJECT
+DOMAIN,oc.umeng.com,REJECT
+
+[Map Local]
+# === 3. 拦截常见国产 App 版本检查弹窗接口（返回空 JSON，不影响主业务） ===
+# 第三方蒲公英分发强更检查
+^https?:\/\/www\.pgyer\.com\/apiv2\/app\/check data-type=text data="{}" header="Content-Type:application/json"
+
+# B站 App 版本升级检查
+^https?:\/\/app\.bilibili\.com\/x\/v2\/version data-type=text data="{}" header="Content-Type:application/json"
+
+# 小红书 App 升级提示检查
+^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/check_update data-type=text data="{}" header="Content-Type:application/json"
+
+# 闲鱼 App 版本升级弹窗检查
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.app\.upgrade data-type=text data="{}" header="Content-Type:application/json"
+
+# 百度网盘升级检查
+^https?:\/\/pan\.baidu\.com\/rest\/2\.0\/pcs\/update data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% www.pgyer.com, app.bilibili.com, edith.xiaohongshu.com, edith.rnote.com, acs.m.goofish.com, g-acs.m.goofish.com, pan.baidu.com

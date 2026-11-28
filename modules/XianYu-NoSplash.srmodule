@@ -1,0 +1,24 @@
+#!name=闲鱼去开屏广告
+#!desc=仅拦截闲鱼启动开屏广告，不影响首页、搜索、消息等正常功能（零外部脚本依赖，关掉电脑 19889 服务后永久有效，含 %APPEND% 不覆盖其他模块）。首次启用若仍有缓存开屏，请彻底划掉闲鱼后台重开或清缓存/重装。
+#!category=去广告
+#!date=2026-11-27
+
+[Rule]
+# 拦截闲鱼自身的 AMDC 调度请求，强制回退标准 HTTPS 通道以便 MITM 生效（仅匹配闲鱼 UA，不误杀淘宝/支付宝等阿里系应用）
+AND,((URL-REGEX,"^https?:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
+AND,((URL-REGEX,"^https?:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"*IdleFish*")),REJECT
+# 拦截优酷/阿里系开屏广告投放域名（覆盖 iyes.youku.com 与 apiv4-iyes.youku.com）
+DOMAIN-KEYWORD,iyes.youku.com,REJECT
+
+[Map Local]
+# 闲鱼开屏广告主接口（mtop.taobao.idlecommerce.splash.ads 及同类 splash.ads 变体）
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.[\w.]*splash\.ads data-type=text data="{}" header="Content-Type:application/json"
+
+# 闲鱼开屏通用广告曝光/触发接口
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.ad\.expose data-type=text data="{}" header="Content-Type:application/json"
+
+# 闲鱼启动欢迎页兼容接口
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.home\.welcome data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% acs.m.goofish.com, g-acs.m.goofish.com

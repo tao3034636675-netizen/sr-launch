@@ -1,0 +1,105 @@
+#!name=国产广告联盟 + 摇一摇开屏轻量通杀盾 v2
+#!desc=精准拦截穿山甲、GroMore、优量汇(广点通)、快手联盟、百度百青藤、Sigmob、Beizi(倍孜)、AnyThink、TradPlus、Hubcloud、讯飞等摇一摇开屏广告与安全精简 HTTPDNS；已补齐 is.snssdk.com MITM，严格避开微信聊天/支付、抖音视频 CDN、淘宝下单、银行与 Claude，极简轻量不爆内存。
+#!category=去广告
+#!date=2026-11-28
+
+[Rule]
+# === 1. 安全精简 HTTPDNS 拦截（已剔除微信/微信支付/淘宝AMDC/银行域名，确保微信秒收与下单正常） ===
+DOMAIN,httpdns.alicdn.com,REJECT
+DOMAIN,httpdns-api.aliyuncs.com,REJECT
+DOMAIN,httpdns-sc.aliyuncs.com,REJECT
+DOMAIN,httpdns.danuoyi.tbcache.com,REJECT
+DOMAIN,httpdns.baidu.com,REJECT
+DOMAIN,httpsdns.baidu.com,REJECT
+DOMAIN,httpdns.baidubce.com,REJECT
+DOMAIN,httpdns.bcelive.com,REJECT
+DOMAIN,httpdns.n.shifen.com,REJECT
+DOMAIN,httpdns.volcengineapi.com,REJECT
+DOMAIN,kuaishou.httpdns.pro,REJECT
+DOMAIN,httpdns.kwd.inkuai.com,REJECT
+DOMAIN,apidns.kwd.inkuai.com,REJECT
+DOMAIN,httpdns.meituan.com,REJECT
+DOMAIN,httpdnsmultiapi.meituan.com,REJECT
+DOMAIN,httpdns.music.163.com,REJECT
+DOMAIN,httpdns.n.netease.com,REJECT
+DOMAIN,httpdns-sdk.n.netease.com,REJECT
+DOMAIN,dns.jd.com,REJECT
+DOMAIN,httpdns.kg.qq.com,REJECT
+DOMAIN,httpdns.bilivideo.com,REJECT
+DOMAIN,httpdns.zybang.com,REJECT
+
+# === 2. 腾讯优量汇 / 广点通广告域（绝不碰微信主域与支付域） ===
+DOMAIN,adsmind.ugdtimg.com,REJECT
+DOMAIN,adsmind.gdtimg.com,REJECT
+DOMAIN,pgdt.gtimg.cn,REJECT
+DOMAIN,pgdt.ugdtimg.com,REJECT
+DOMAIN,qzs.gdtimg.com,REJECT
+DOMAIN,splashqqlive.gtimg.com,REJECT
+DOMAIN,us.l.qq.com,REJECT
+DOMAIN,v.gdt.qq.com,REJECT
+DOMAIN,v2.gdt.qq.com,REJECT
+DOMAIN,v2mi.gdt.qq.com,REJECT
+DOMAIN,c2.gdt.qq.com,REJECT
+DOMAIN,i.gdt.qq.com,REJECT
+DOMAIN,t.gdt.qq.com,REJECT
+DOMAIN,win.gdt.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,ad.qq.com,REJECT
+
+# === 3. 字节穿山甲 / GroMore 广告 SDK 域（绝不碰抖音视频 CDN） ===
+DOMAIN,pangolin.snssdk.com,REJECT
+DOMAIN,bds.snssdk.com,REJECT
+DOMAIN,ether-pack.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,gromore.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,log-api.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN,sf3-be-pack.pglstatp-toutiao.com,REJECT
+DOMAIN,sf6-be-pack.pglstatp-toutiao.com,REJECT
+DOMAIN,toblog.ctobsnssdk.com,REJECT
+DOMAIN,mon.zijieapi.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+AND,((DOMAIN-KEYWORD,-ad-),(DOMAIN-SUFFIX,byteimg.com)),REJECT
+AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,normal),(DOMAIN-SUFFIX,zijieapi.com)),REJECT
+
+# === 4. 百度百青藤 / 移动联盟 ===
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN,wn.pos.baidu.com,REJECT
+DOMAIN,pos.baidu.com,REJECT
+DOMAIN,cpro.baidustatic.com,REJECT
+DOMAIN,als.baidu.com,REJECT
+DOMAIN,hmma.baidu.com,REJECT
+
+# === 5. 快手联盟 / Sigmob / Beizi(倍孜摇一摇) / AnyThink / TradPlus / Hubcloud / 1RTB / 讯飞聚合 SDK ===
+DOMAIN,openstorage.adukwai.com,REJECT
+DOMAIN,p1-lm.adukwai.com,REJECT
+DOMAIN,gdfp.gifshow.com,REJECT
+DOMAIN,adservice.sigmob.cn,REJECT
+DOMAIN,dc.sigmob.cn,REJECT
+DOMAIN,sdk.beizi.biz,REJECT
+DOMAIN,api.beizi.biz,REJECT
+DOMAIN,api.htp.ad-scope.com.cn,REJECT
+DOMAIN,adx-cn.anythinktech.com,REJECT
+DOMAIN,adx-bj.anythinktech.com,REJECT
+DOMAIN,api.anythinktech.com,REJECT
+DOMAIN,tk.anythinktech.com,REJECT
+DOMAIN,api.tradplusad.com,REJECT
+DOMAIN,adv-api.shenshiads.com,REJECT
+DOMAIN,adx-os.bridgeoos.com,REJECT
+DOMAIN,res1.hubcloud.com.cn,REJECT
+DOMAIN,sdktmp.hubcloud.com.cn,REJECT
+DOMAIN,v.adx.hubcloud.com.cn,REJECT
+DOMAIN,sdk.1rtb.net,REJECT
+DOMAIN,zlsdk.1rtb.net,REJECT
+DOMAIN,bid.adview.cn,REJECT
+DOMAIN,img.admobile.top,REJECT
+DOMAIN-KEYWORD,iflyad.bj.openstorage.cn,REJECT
+
+[Script]
+# 穿山甲 / 优量汇 / 快手联盟：返回官方「无广告填充」标准错误码，0ms 秒跳开屏不转圈、零弹窗打扰
+AdSDK-NoFill = type=http-response, pattern=^https?:\/\/(api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/get_ads|is\.snssdk\.com\/api\/ad\/union\/sdk\/get_ads|open\.e\.kuaishou\.(com|cn)\/rest\/e\/v3\/open\/univ(\?.*)?$|mi\.gdt\.qq\.com\/gdt_mview\.fcg\?), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/ad-sdk-clean.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% api-access.pangolin-sdk-toutiao.com, is.snssdk.com, mi.gdt.qq.com, open.e.kuaishou.com, open.e.kuaishou.cn

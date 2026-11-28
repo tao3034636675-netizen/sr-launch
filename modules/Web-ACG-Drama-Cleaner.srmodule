@@ -1,0 +1,46 @@
+#!name=通用看番/看剧/漫画站去悬浮广告底座
+#!desc=延续禁漫 v6 极速无损架构：仅对单个 HTML 主文档注入去悬浮赌博横幅与防弹窗劫持脚本，视频流 (.m3u8/.ts/.mp4)、漫画图、JS/CSS 100% 跳过脚本引擎零卡顿；自动跳过 Cloudflare 验证页。想加新站只需往 [MITM] 和正则里补一行域名！
+#!category=网页净化
+#!date=2026-11-28
+
+[Rule]
+# 0ms 拦截影视/动漫/漫画/小说站高频弹窗、赌博与悬浮横幅广告联盟（零银行/Claude 冲突）
+DOMAIN-SUFFIX,exoclick.com,REJECT
+DOMAIN-SUFFIX,exosrv.com,REJECT
+DOMAIN-SUFFIX,exdynsrv.com,REJECT
+DOMAIN-SUFFIX,magsrv.com,REJECT
+DOMAIN-SUFFIX,realsrv.com,REJECT
+DOMAIN-SUFFIX,pemsrv.com,REJECT
+DOMAIN-SUFFIX,tsyndicate.com,REJECT
+DOMAIN-SUFFIX,juicyads.com,REJECT
+DOMAIN-SUFFIX,trafficjunky.net,REJECT
+DOMAIN-SUFFIX,trafficjunky.com,REJECT
+DOMAIN-SUFFIX,trafficstars.com,REJECT
+DOMAIN-SUFFIX,popads.net,REJECT
+DOMAIN-SUFFIX,popcash.net,REJECT
+DOMAIN-SUFFIX,propellerads.com,REJECT
+DOMAIN-SUFFIX,adsterra.com,REJECT
+DOMAIN-SUFFIX,clickadu.com,REJECT
+DOMAIN-SUFFIX,hilltopads.net,REJECT
+DOMAIN-SUFFIX,ad-maven.com,REJECT
+DOMAIN-SUFFIX,bidgear.com,REJECT
+DOMAIN-SUFFIX,acscdn.com,REJECT
+DOMAIN-SUFFIX,a-ads.com,REJECT
+DOMAIN-SUFFIX,adtng.com,REJECT
+DOMAIN-SUFFIX,betteradsystem.com,REJECT
+DOMAIN-SUFFIX,adspyglass.com,REJECT
+DOMAIN-SUFFIX,onclkds.com,REJECT
+DOMAIN-SUFFIX,adsco.re,REJECT
+DOMAIN-SUFFIX,chnsrv.com,REJECT
+DOMAIN-SUFFIX,bkcdn.net,REJECT
+DOMAIN-SUFFIX,51.la,REJECT
+DOMAIN-SUFFIX,cnzz.com,REJECT
+
+[Script]
+# 如需增加自用看番/看剧/漫画站，把新域名同步加到下面两条正则的括号里和最底部的 [MITM] 即可！
+ACG-Drama-Req = type=http-request, pattern=^https?:\/\/([a-z0-9-]+\.)?(ddys\.(pro|mov|tv)|agedm\.(org|tv)|girigirilove\.com|copymanga\.(tv|site)|mangacopy\.com|manhuagui\.com|colamanga\.com|gimy\.(ai|tv)|olevod\.com|libvio\.(pw|cc|fun))\/(?!cdn-cgi\/)(?!.*\.(js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|otf|ico|json|mp4|m3u8|ts|flv|webm)(\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-cleaner-req.js, timeout=5
+
+ACG-Drama-Resp = type=http-response, pattern=^https?:\/\/([a-z0-9-]+\.)?(ddys\.(pro|mov|tv)|agedm\.(org|tv)|girigirilove\.com|copymanga\.(tv|site)|mangacopy\.com|manhuagui\.com|colamanga\.com|gimy\.(ai|tv)|olevod\.com|libvio\.(pw|cc|fun))\/(?!cdn-cgi\/)(?!.*\.(js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|otf|ico|json|mp4|m3u8|ts|flv|webm)(\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-cleaner.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% ddys.pro, *.ddys.pro, ddys.mov, ddys.tv, agedm.org, *.agedm.org, agedm.tv, girigirilove.com, *.girigirilove.com, copymanga.tv, *.copymanga.tv, copymanga.site, mangacopy.com, *.mangacopy.com, manhuagui.com, *.manhuagui.com, colamanga.com, *.colamanga.com, gimy.ai, gimy.tv, olevod.com, *.olevod.com, libvio.pw, libvio.cc, libvio.fun

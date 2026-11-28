@@ -1,0 +1,12 @@
+#!name=YouTube 纯净双语字幕插件 (零冲突纯 JSC 修复版)
+#!desc=已彻底移除与 Maasea YouTube 去广告冲突的 youtubei.googleapis.com 钩子及在小火箭崩溃的 WebView 依赖！仅挂钩 /api/timedtext，可与独立版 YouTube 去广告 100% 安全共存，更推荐直接换装「YouTube 去广告+双语字幕合一版」。
+#!category=视频增强
+#!date=2026-11-28
+
+[Script]
+# 仅作用于 /api/timedtext，绝不触碰 youtubei.googleapis.com 或 googlevideo.com，永不破坏去广告！
+YouTube-DualSubs-Req = type=http-request, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext(\?.*)?$, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/youtube-dualsubs-req.js, timeout=5
+YouTube-DualSubs-Resp = type=http-response, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext(\?.*)?$, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/youtube-dualsubs-sr.js, requires-body=true, max-size=2097152, timeout=15
+
+[MITM]
+hostname = %APPEND% www.youtube.com, m.youtube.com

@@ -1,0 +1,17 @@
+#!name=YouTube 全能去广告 + 画中画 + 后台听歌 + 中英双语字幕 (合一无冲突版)
+#!desc=小火箭专用终极合一版：1) 完整保留 Maasea 官方最新去片头/中插/信息流/Shorts广告 + 画中画 + 熄屏后台听歌（youtubei.googleapis.com 与 googlevideo.com 零竞争）；2) 纯 JSC 原生双语字幕引擎仅挂钩 /api/timedtext（彻底根治旧 DualSubs 抢占去广告接口并在小火箭 JSC 崩溃的问题），打开外语视频 CC 字幕即自动呈现「原文 + 简体中文」双语字幕，中文视频 0ms 原样放行！安装本模块后请删除旧的独立 YouTube 去广告与旧双语字幕模块，避免重复。
+#!category=视频增强
+#!date=2026-11-28
+
+[Script]
+# === 1. Maasea 官方 YouTube 去广告 + 画中画 + 后台播放（独占 youtubei.googleapis.com 与 googlevideo.com，绝无冲突） ===
+youtube.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, max-size=-1, timeout=15
+youtube.request.init = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, requires-body=true, binary-body-mode=true, max-size=-1, timeout=15
+youtube.request.log_event = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, requires-body=true, binary-body-mode=true, max-size=-1, timeout=15
+
+# === 2. 纯 JSC 原生中英双语字幕（仅作用于 /api/timedtext，与去广告 100% 物理隔离、零 529 报错） ===
+YouTube-DualSubs-Req = type=http-request, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext(\?.*)?$, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/youtube-dualsubs-req.js, timeout=5
+YouTube-DualSubs-Resp = type=http-response, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext(\?.*)?$, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/youtube-dualsubs-sr.js, requires-body=true, max-size=2097152, timeout=15
+
+[MITM]
+hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, m.youtube.com
