@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <title>抖音无水印解析保存（防跳 App · Edge/Safari 通用）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: #070b14;
+      color: #f1f5f9;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 15px calc(42px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      justify-content: center;
+    }
+    .wrap { width: 100%; max-width: 500px; }
+    .hero {
+      background: linear-gradient(145deg, #111827, #1e1b4b);
+      border: 1px solid rgba(254, 44, 85, 0.35);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 18.5px; color: #fff; }
+    .hero p { margin: 0; font-size: 12.8px; color: #94a3b8; line-height: 1.55; }
+    textarea {
+      width: 100%;
+      min-height: 98px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 16px;
+      padding: 13px;
+      font-size: 14px;
+      line-height: 1.5;
+      outline: none;
+      resize: vertical;
+      margin-bottom: 10px;
+      -webkit-appearance: none;
+    }
+    textarea:focus { border-color: #fe2c55; box-shadow: 0 0 0 3px rgba(254, 44, 85, 0.18); }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      margin-bottom: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn.pink { background: linear-gradient(135deg, #fe2c55, #e11d48); box-shadow: 0 8px 22px rgba(254, 44, 85, 0.32); }
+    .btn.blue { background: linear-gradient(135deg, #2563eb, #0284c7); }
+    .btn.green { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn.ghost { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; font-size: 13px; padding: 10px 12px; }
+    .btn.sm { width: auto; flex: 1; padding: 10px 12px; font-size: 13px; margin-bottom: 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .status {
+      min-height: 22px;
+      font-size: 13px;
+      color: #38bdf8;
+      text-align: center;
+      margin: 4px 0 12px;
+      line-height: 1.45;
+      word-break: break-all;
+    }
+    .status.err { color: #fb7185; }
+    .card {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .ctitle { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 6px; line-height: 1.4; }
+    .cmeta { font-size: 12.5px; color: #94a3b8; line-height: 1.5; margin-bottom: 8px; word-break: break-word; }
+    video.prev, img.prev {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 12px;
+      background: #020617;
+      display: block;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .tip {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 12.5px;
+      color: #bae6fd;
+      line-height: 1.65;
+      margin-top: 6px;
+    }
+    .tip b { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>📥 抖音无水印解析保存（绝不跳 App）</h1>
+      <p>后台静默解开 v.douyin.com 短链，彻底避开 iOS 强跳抖音 App！直接在这里出 1080P 无水印视频、图集原图、实况视频与背景原声，一键进网页版抓评论区图片和视频。</p>
+    </div>
+
+    <textarea id="raw" placeholder="粘贴整段抖音分享口令（无需删汉字），例如：&#10;6.84 复制打开抖音，看看【某某的作品】 https://v.douyin.com/xxxxx/ ..."></textarea>
+
+    <button class="btn pink" id="pasteGo" type="button">📋 一键读取剪贴板并无水印解析</button>
+    <div class="row" style="margin-top:0;margin-bottom:10px;">
+      <button class="btn blue sm" id="openBox" type="button">🚀 解析上方输入框</button>
+      <button class="btn ghost sm" id="clearBtn" type="button">清空</button>
+    </div>
+
+    <div class="status" id="status"></div>
+    <div id="result"></div>
+
+    <div class="tip">
+      <b>💡 收藏到 Edge 首页的 2 步极速用法：</b><br/>
+      1. 抖音里点 <b>分享 → 复制链接</b>（什么汉字都不用删）<br/>
+      2. 打开 Edge 点本页 → 点粉色按钮 <b>「一键读取剪贴板并无水印解析」</b>：<br/>
+      · <b>主视频 / 图集 / 实况</b> 会直接显示在下面（完全不跳抖音 App！）<br/>
+      · 想存 <b>评论区图片 / 评论区视频</b>：点解析结果里的 <b>「💬 去网页版抓评论区素材」</b>（自动桌面版永不跳 App），往下刷评论后点右下角 <b>「⬇️ 无水印保存」</b> 即可！
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var rawEl = document.getElementById("raw");
+      var stEl = document.getElementById("status");
+      var resEl = document.getElementById("result");
+
+      function setStatus(msg, isErr) {
+        stEl.textContent = msg || "";
+        stEl.className = isErr ? "status err" : "status";
+      }
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function extractDouyinUrl(text) {
+        if (!text) return "";
+        var s = String(text).trim();
+        var m = s.match(/https?:\/\/(?:v\.douyin\.com|www\.douyin\.com|m\.douyin\.com|www\.iesdouyin\.com|iesdouyin\.com)[^\s"'<>，。！？、）)】]*/i);
+        if (m) return m[0];
+        var m2 = s.match(/https?:\/\/[^\s"'<>，。！？、）)】]+/i);
+        if (m2) return m2[0];
+        var idM = s.match(/\b(\d{18,20})\b/);
+        if (idM) return "https://www.iesdouyin.com/share/video/" + idM[1] + "/";
+        return "";
+      }
+
+      function copyText(txt, btn) {
+        var done = function () {
+          if (!btn) return;
+          var old = btn.textContent;
+          btn.textContent = "已复制";
+          setTimeout(function () { btn.textContent = old; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt, done); });
+        } else {
+          fallbackCopy(txt, done);
+        }
+      }
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      function renderResult(data) {
+        if (!data || !data.ok) {
+          resEl.innerHTML = "";
+          setStatus((data && data.error) || "解析失败，请检查链接是否有效", true);
+          return;
+        }
+        var html = "";
+
+        if (data.author || data.desc || data.awemeId) {
+          html += '<div class="card">' +
+            '<div class="ctitle">' + esc(data.author ? "@" + data.author : "抖音作品 #" + (data.awemeId || "")) + '</div>' +
+            (data.desc ? '<div class="cmeta">' + esc(data.desc) + '</div>' : '') +
+            '<div class="row">' +
+              (data.webUrl ? '<a class="btn pink sm" href="' + esc(data.webUrl) + '" rel="noreferrer">💬 去网页版抓评论区图/视频 →</a>' : '') +
+              (data.shareUrl ? '<a class="btn ghost sm" href="' + esc(data.shareUrl) + '" rel="noreferrer">在 Edge 内打开原页</a>' : '') +
+            '</div>' +
+          '</div>';
+        }
+
+        if (Array.isArray(data.videos) && data.videos.length) {
+          for (var i = 0; i < data.videos.length; i++) {
+            var v = data.videos[i];
+            html += '<div class="card">' +
+              '<div class="ctitle">🎬 ' + esc(v.label || "无水印视频") + '</div>' +
+              (i === 0 ? '<video class="prev" controls playsinline preload="metadata" referrerpolicy="no-referrer"' + (data.cover ? ' poster="' + esc(data.cover) + '"' : '') + ' src="' + esc(v.url) + '"></video>' : '') +
+              '<div class="row">' +
+                '<a class="btn pink sm" href="' + esc(v.url) + '" target="_blank" rel="noreferrer">新页打开存相册</a>' +
+                '<button class="btn ghost sm" type="button" data-cp="' + esc(v.url) + '">复制无水印直链</button>' +
+              '</div>' +
+            '</div>';
+          }
+        }
+
+        if (Array.isArray(data.images) && data.images.length) {
+          html += '<div class="grid">';
+          for (var j = 0; j < data.images.length; j++) {
+            var im = data.images[j];
+            html += '<div class="card" style="margin-bottom:0;">' +
+              '<img class="prev" style="max-height:170px;" referrerpolicy="no-referrer" src="' + esc(im.url) + '" alt="原图" />' +
+              '<div class="cmeta">' + esc(im.label || ("第 " + (j + 1) + " 张")) + '</div>' +
+              '<div class="row">' +
+                '<a class="btn pink sm" href="' + esc(im.url) + '" target="_blank" rel="noreferrer">存原图</a>' +
+                (im.liveUrl ? '<a class="btn green sm" href="' + esc(im.liveUrl) + '" target="_blank" rel="noreferrer">存实况</a>' : '') +
+              '</div>' +
+            '</div>';
+          }
+          html += '</div><div style="height:12px;"></div>';
+        }
+
+        if (Array.isArray(data.audios) && data.audios.length) {
+          for (var k = 0; k < data.audios.length; k++) {
+            var au = data.audios[k];
+            html += '<div class="card">' +
+              '<div class="ctitle">🎵 ' + esc(au.label || "背景原声") + '</div>' +
+              '<div class="row">' +
+                '<a class="btn green sm" href="' + esc(au.url) + '" target="_blank" rel="noreferrer">打开原声</a>' +
+                '<button class="btn ghost sm" type="button" data-cp="' + esc(au.url) + '">复制链接</button>' +
+              '</div>' +
+            '</div>';
+          }
+        }
+
+        if (!((data.videos && data.videos.length) || (data.images && data.images.length))) {
+          html += '<div class="card">' +
+            '<div class="ctitle">✅ 已解开短链（绝不跳抖音 App！）</div>' +
+            '<div class="cmeta">该作品需要页面内动态加载视频流，直接点上方「在 Edge 内打开原页」或「去网页版抓评论区图/视频」，进入后点右下角 <b>⬇️ 无水印保存</b> 按钮即可提取！</div>' +
+          '</div>';
+        }
+
+        resEl.innerHTML = html;
+        var cps = resEl.querySelectorAll("[data-cp]");
+        for (var ci = 0; ci < cps.length; ci++) {
+          cps[ci].addEventListener("click", function () {
+            copyText(this.getAttribute("data-cp"), this);
+          });
+        }
+        setStatus("✅ 解析完成！已避开跳转抖音 App，下方可直接无水印保存", false);
+      }
+
+      function resolveInput(text) {
+        var url = extractDouyinUrl(text);
+        if (!url) {
+          setStatus("没找到抖音链接，请先在抖音点「分享 → 复制链接」再试", true);
+          return;
+        }
+        setStatus("⏳ 正在后台静默解析短链（不跳抖音 App）…", false);
+        resEl.innerHTML = "";
+        fetch("./api/dy-resolve?url=" + encodeURIComponent(url), { cache: "no-store" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(renderResult)
+          .catch(function (err) {
+            setStatus("解析接口暂不可用（" + err.message + "）。若在 5G 下使用，请确认小火箭已开启「抖音无水印原画」模块和 HTTPS 解密。", true);
+          });
+      }
+
+      document.getElementById("openBox").addEventListener("click", function () {
+        resolveInput(rawEl.value);
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", function () {
+        rawEl.value = "";
+        resEl.innerHTML = "";
+        setStatus("");
+        rawEl.focus();
+      });
+
+      document.getElementById("pasteGo").addEventListener("click", function () {
+        if (rawEl.value.trim()) {
+          resolveInput(rawEl.value);
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then(function (txt) {
+            if (!txt) {
+              setStatus("剪贴板是空的，请长按上方输入框手动粘贴", true);
+              rawEl.focus();
+              return;
+            }
+            rawEl.value = txt;
+            resolveInput(txt);
+          }).catch(function () {
+            setStatus("Edge 拦截了自动读剪贴板，请长按上方输入框粘贴后点蓝色「解析上方输入框」按钮", true);
+            rawEl.focus();
+          });
+        } else {
+          setStatus("请长按上方输入框粘贴后点蓝色按钮解析", true);
+          rawEl.focus();
+        }
+      });
+
+      rawEl.addEventListener("input", function () {
+        var u = extractDouyinUrl(rawEl.value);
+        if (u) setStatus("已识别链接：" + u + "（点下方按钮立即无水印解析）", false);
+      });
+    })();
+  </script>
+</body>
+</html>
