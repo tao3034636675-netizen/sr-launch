@@ -1,0 +1,26 @@
+#!name=背单词与查词极简版（有道词典 / 金山词霸 / 欧路词典 / 百词斩）
+#!desc=查词背单词秒开零卖课干扰：有道词典去开屏/课程推广/优惠券弹窗/口语广告；百词斩去开屏广告域；金山词霸与欧路词典去商业推广上报，100% 保留查词与发音！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 百词斩 / 词霸 / 有道纯广告域 ===
+DOMAIN,advertise.baicizhan.com,REJECT
+DOMAIN,advertise.baicizhan.org,REJECT
+DOMAIN,ad.iciba.com,REJECT
+DOMAIN,dsp-impr2.youdao.com,REJECT
+DOMAIN,impservice.dictapp.youdao.com,REJECT
+
+[URL Rewrite]
+# 有道词典开屏广告图
+^https?:\/\/oimage[a-z]\d\.ydstatic\.com\/.+adpublish - reject
+
+[Map Local]
+# 有道词典卖课弹窗、优惠券与首页广告（保留正常查词与翻译接口！）
+^https?:\/\/cdke\.youdao\.com\/course3\/recommend\/dict\/startup data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/dict\.youdao\.com\/(?:course\/tab\/translateTab|vip\/activity\/couponinfo|dictusertask\/system) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/dictvip-business\.youdao\.com\/home\/ad data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/oral\.youdao\.com\/oral\/adInfo data-type=tiny-gif
+
+[MITM]
+hostname = %APPEND% oimage*.ydstatic.com, cdke.youdao.com, dict.youdao.com, dictvip-business.youdao.com, oral.youdao.com

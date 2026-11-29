@@ -1,0 +1,25 @@
+#!name=浏览器指纹追踪 & 录屏分析拦截盾
+#!desc=纯规则 0ms（零 MITM）：屏蔽 FingerprintJS、FullStory、Hotjar、Mouseflow、Clarity、LogRocket、Mixpanel、Amplitude、Segment、神策、GrowingIO 等第三方 Canvas 指纹与用户录屏追踪脚本，绝不碰银行与 AI 正常登录验证！
+#!category=安全隐私
+#!date=2026-11-29
+
+[Rule]
+DOMAIN-SUFFIX,fpjs.io,REJECT
+DOMAIN-SUFFIX,fpcdn.io,REJECT
+DOMAIN-SUFFIX,fullstory.com,REJECT
+DOMAIN-SUFFIX,hotjar.com,REJECT
+DOMAIN-SUFFIX,hotjar.io,REJECT
+DOMAIN-SUFFIX,mouseflow.com,REJECT
+DOMAIN-SUFFIX,crazyegg.com,REJECT
+DOMAIN-SUFFIX,luckyorange.com,REJECT
+DOMAIN-SUFFIX,smartlook.com,REJECT
+DOMAIN-SUFFIX,clarity.ms,REJECT
+DOMAIN-SUFFIX,logrocket.io,REJECT
+DOMAIN-SUFFIX,lr-ingest.io,REJECT
+DOMAIN-SUFFIX,heapanalytics.com,REJECT
+DOMAIN-SUFFIX,amplitude.com,REJECT
+DOMAIN-SUFFIX,mixpanel.com,REJECT
+DOMAIN-SUFFIX,segment.io,REJECT
+DOMAIN,cdn.segment.com,REJECT
+DOMAIN-SUFFIX,sensorsdata.cn,REJECT
+DOMAIN-SUFFIX,growingio.com,REJECT

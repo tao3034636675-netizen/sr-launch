@@ -1,0 +1,64 @@
+#!name=快递 & 外卖极简去广告（菜鸟裹裹 / 美团 / 美团外卖 / 饿了么）
+#!desc=日常刚需三大 App 极简净化：菜鸟裹裹去开屏/底部横幅/好物推荐/裹酱积分/消息推广（纯 JSC 自研且剔除 amdc 避免与高德/闲鱼冲突）；美团 & 美团外卖去开屏/摇一摇/推广弹窗（已补齐上游遗漏的 wmapi.meituan.com MITM）；饿了么去开屏图与广告上报！严守零支付、零支付宝、零下单接口触碰红线。
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 美团广告与上报域 ===
+DOMAIN-SUFFIX,meituan.xn,REJECT
+DOMAIN-SUFFIX,meituan.yoga,REJECT
+DOMAIN-SUFFIX,meituangov.cn,REJECT
+DOMAIN-SUFFIX,report.meituan.com,REJECT
+DOMAIN-SUFFIX,analytics.meituan.net,REJECT
+DOMAIN-SUFFIX,wmlog.meituan.com,REJECT
+DOMAIN-SUFFIX,ad.e.waimai.sankuai.com,REJECT
+DOMAIN-SUFFIX,mads.meituan.com,REJECT
+DOMAIN-SUFFIX,dreport.meituan.net,REJECT
+DOMAIN-SUFFIX,d.meituan.net,REJECT
+
+# === 饿了么广告与监控域 ===
+DOMAIN-SUFFIX,app-monitor.ele.me,REJECT
+DOMAIN-SUFFIX,client-api.ele.me,REJECT
+DOMAIN-SUFFIX,grand.ele.me,REJECT
+DOMAIN-SUFFIX,mobile-pubt.ele.me,REJECT
+DOMAIN-SUFFIX,newton-api.ele.me,REJECT
+
+[URL Rewrite]
+# 菜鸟开屏/流广告
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads - reject
+
+# 饿了么开屏图与视频开屏（绝不碰商品餐品图与下单接口）
+^https?:\/\/fuss10\.elemecdn\.com\/.+\/w\/(?:640|750)\/h\/\d{3,4} - reject
+^https?:\/\/cube\.elemecdn\.com\/[\w\/]+\.jpeg\?x-oss-process=image\/resize,m_fill,w_(?:1\d{3}|6\d{2}|\d{3}),h_(?:2\d{3}|8\d{2}|\d{4})\/format,webp\/ - reject
+^https?:\/\/cube\.elemecdn\.com\/\w\/\w{2}\/\w+mp4\.mp4\? - reject
+^https?:\/\/(?:nr-op|cube)\.elemecdn\.com\/.+\.jpeg\?x-oss-process=image\/resize,m_fill,w_\d{4,},h_\d{4,}\/(?:$|format,webp\/$) - reject
+
+[Map Local]
+# 菜鸟 App 原生广告位（/gw/ 路径，与微信小程序 /h5/ 路径 100% 物理互斥）
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.cncommunity\.my\.station\.query\.cn data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(?:batch\.show\.v2|index)\.cn data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbopen\.miniapp\.recommend\.cpc\.cn data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.(?:acquire|event|close)\.cn data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.(?:homepage\.merge|tabbar\.marketing)\.get\.cn data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cnactivitycenter data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cncreditmarket\.hit\.getactivityhit\.cn data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn data-type=text data="{}" header="Content-Type:application/json"
+
+# 美团 / 美团外卖开屏与商业广告图
+^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(?:loadInfo|openscreen|startpicture)\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/(?:s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(?:gif|jpg|mp4) data-type=tiny-gif
+^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg data-type=tiny-gif
+^https?:\/\/img\.meituan\.net\/goodsawardpic\/[a-f0-9]+\.png\.webp data-type=tiny-gif
+^https?:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf_73\.json data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(?:brandcpt-vedio|waimai-alita)\/\w+\.zip$ data-type=text data="{}" header="Content-Type:application/json"
+
+# 饿了么视频开屏兜底
+^https?:\/\/fuss10\.elemecdn\.com\/.+?\.mp4 data-type=tiny-gif
+
+[Script]
+# 菜鸟首页/取件页/物流详情页/我的页深度去广告与精简（纯 JSC 自研）
+Cainiao-App-Clean = type=http-response, pattern=^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/(?:mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show\.cn|mtop\.cainiao\.nbpresentation\.(?:pickup\.empty\.page|protocol\.homepage)\.get\.cn|mtop\.nbfriend\.message\.conversation\.list|mtop\.cainiao\.app\.mine\.main), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/cainiao-clean.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% cn-acs.m.cainiao.com, guide-acs.m.taobao.com, wmapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, fuss10.elemecdn.com, cube.elemecdn.com, nr-op.elemecdn.com

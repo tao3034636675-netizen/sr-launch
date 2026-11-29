@@ -1,0 +1,23 @@
+#!name=网文阅读补完（微信读书 / 晋江 / 书旗 / 纵横）
+#!desc=补齐起点/七猫/番茄之外的四大阅读 App：清理晋江 App 广告与阅读页插页广告、书旗阅读页广告与统计域、纵横广告域及微信读书开屏推广，与广告联盟盾 v2 零冲突！
+#!category=阅读净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN-SUFFIX,ut2.shuqistat.com,REJECT
+DOMAIN-SUFFIX,ad.zongheng.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/sq\.sljkj\.com\/api\/sdk\/ads - reject
+^https?:\/\/ocean\.shuqireader\.com\/api\/ad\/adserver\/.+ - reject
+^https?:\/\/ocean\.shuqireader\.com\/api\/route\/iosReadPage\/ad.+ - reject
+^https?:\/\/img-tailor\.11222\.cn\/pm\/app\/.+\.gif - reject
+^https?:\/\/message\.shuqireader\.com\/message\/.+ - reject
+
+[Map Local]
+^https?:\/\/ios\.jjwxc\.com\/appAdIos data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ios\.jjwxc\.com\/app\.jjwxc\/ios\/reading\/WapAdvertises data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/i\.weread\.qq\.com\/market\/splash data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% sq.sljkj.com, ocean.shuqireader.com, img-tailor.11222.cn, message.shuqireader.com, ios.jjwxc.com, i.weread.qq.com

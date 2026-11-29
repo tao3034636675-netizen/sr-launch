@@ -1,0 +1,21 @@
+#!name=新能源车控 App 去开屏（比亚迪 / 小鹏 / 理想 / 蔚来 / 极氪）
+#!desc=手机当车钥匙控空调/解锁秒进车控首页！屏蔽比亚迪王朝/海洋开屏图、小鹏开屏图与日志埋点、以及理想/蔚来/极氪广告遥测域，严守零碰蓝牙钥匙与远程控车接口！
+#!category=生活净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,collect.xiaopeng.com,REJECT
+DOMAIN,apps-booster.xiaopeng.com,REJECT
+DOMAIN,applog-perf.uc.cn,REJECT
+DOMAIN,woodpecker.uc.cn,REJECT
+DOMAIN,ad.nio.com,REJECT
+DOMAIN,analytics.nio.com,REJECT
+DOMAIN,log.lixiang.com,REJECT
+DOMAIN,ad.zeekrlife.com,REJECT
+
+[Map Local]
+^https?:\/\/cache\.bydauto\.com\.cn\/dilink_user_upload\/20 data-type=text data=" "
+^https?:\/\/ext-svc\.xiaopeng\.com\/api\/log\/open\/get\/image data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% cache.bydauto.com.cn, ext-svc.xiaopeng.com

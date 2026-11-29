@@ -1,0 +1,25 @@
+#!name=求职与租房去推广位（贝壳找房 / 链家 / 58同城 / 安居客 / Boss直聘）
+#!desc=租房找工作不再被开屏与广告位干扰：清理贝壳找房/链家开屏与活动弹窗、58同城/安居客广告位与埋点、Boss直聘商业追踪域，100% 保留房源聊天与投递简历！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 58同城 / 安居客 / 贝壳 / Boss直聘 广告与埋点域 ===
+DOMAIN,track.58.com,REJECT
+DOMAIN,tracklog.58.com,REJECT
+DOMAIN,j1.58cdn.com.cn,REJECT
+DOMAIN,ad.anjuke.com,REJECT
+DOMAIN,s.anjuke.com,REJECT
+DOMAIN,log.zhipin.com,REJECT
+DOMAIN,t.zhipin.com,REJECT
+
+[URL Rewrite]
+# 贝壳找房 / 链家开屏与活动配置
+^https?:\/\/apps\.api\.ke\.com\/config\/config\/(?:bootpage|getactivityconfig) - reject
+
+[Map Local]
+# 58 招聘广告位
+^https?:\/\/beehiveapi\.58\.com\/adplace\/zcm data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% apps.api.ke.com, beehiveapi.58.com

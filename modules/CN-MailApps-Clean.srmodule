@@ -1,0 +1,21 @@
+#!name=邮箱客户端净化（网易邮箱大师 / QQ邮箱 / 阿里邮箱）
+#!desc=精准拦截网易邮箱大师开屏与搜索推广接口、网易广告反馈域及 QQ/阿里邮箱纯广告子域，已彻底剔除上游误混的网易云音乐规则，不影响收发邮件与附件！
+#!category=效率增强
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,nex.163.com,REJECT
+DOMAIN,g1.163.com,REJECT
+DOMAIN,ad.mail.qq.com,REJECT
+DOMAIN,ad.mail.aliyun.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/http\/urlConfig\.do$ - reject
+^https?:\/\/client\.mail\.163\.com\/apptrack\/confinfo\/(?:searchMultiAds|showAds) - reject
+^https?:\/\/support\.you\.163\.com\/xhr\/boot\/getBootMedia - reject
+
+[Map Local]
+^https?:\/\/appconf\.mail\.163\.com\/mmad data-type=text data=" "
+
+[MITM]
+hostname = %APPEND% appconf.mail.163.com, client.mail.163.com, support.you.163.com

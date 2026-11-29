@@ -1,0 +1,21 @@
+#!name=知识听课净化（得到 / 帆书樊登 / 中国大学MOOC）
+#!desc=清理帆书（樊登读书）开屏广告、VIP 催充弹窗与新手引导横幅，以及得到广告统计域与中国大学 MOOC 开屏推广，专注听课学习！
+#!category=学习效率
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,popup.dushu365.com,REJECT
+DOMAIN,ad.igetget.com,REJECT
+DOMAIN,log.igetget.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/g.*\.dushu365\.com\/chief-orch\/config\/config\/v\d+\/(?:shortCut|appUpdateUnite|loadingAd|appConfig) - reject
+^https?:\/\/g.*\.dushu365\.com\/fandeng-orch\/bookboy\/v\d+\/vipPagePop - reject
+^https?:\/\/g.*\.dushu365\.com\/fs-retain\/trialVip\/v\d+\/requestTrialVipPopDoNotSendReward - reject
+^https?:\/\/g.*\.dushu365\.com\/resource-orchestration-system\/vipLandingPage\/v\d+\/getVipLandingPageApp - reject
+
+[Map Local]
+^https?:\/\/www\.icourse163\.org\/mob\/j\/v1\/mobRecommendRPCBean\.getMaxWeightAdvertisement\.rpc data-type=text data=" "
+
+[MITM]
+hostname = %APPEND% g*.dushu365.com, www.icourse163.org

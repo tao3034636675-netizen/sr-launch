@@ -1,0 +1,39 @@
+#!name=音乐 App 补完去广告（酷狗 / 酷我 / 汽水音乐安全版）
+#!desc=精准拦截酷狗音乐、酷我音乐开屏图与广告统计域，以及汽水音乐纯广告子域（绝不碰 amemv / douyinvod 抖音主通道，零伤抖音与歌曲播放）！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 酷狗音乐广告与开屏图域 ===
+DOMAIN,adserviceretry.kugou.com,REJECT
+DOMAIN,ads.service.kugou.com,REJECT
+DOMAIN,adsfile.bssdlbig.kugou.com,REJECT
+DOMAIN,kgmobilestat.kugou.com,REJECT
+DOMAIN,kgmobilestatbak.kugou.com,REJECT
+DOMAIN,mobilelog.kugou.com,REJECT
+DOMAIN-KEYWORD,adsfilebssdlbig.ali.kugou.com,REJECT
+DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com,REJECT
+DOMAIN-KEYWORD,adservice.kugou.com,REJECT
+DOMAIN-KEYWORD,nbcollect.kugou.com,REJECT
+DOMAIN-KEYWORD,nbcollectretry.kugou.com,REJECT
+
+# === 酷我音乐广告域 ===
+DOMAIN,mobilead.kuwo.cn,REJECT
+DOMAIN,rich.kuwo.cn,REJECT
+DOMAIN,g.koowo.com,REJECT
+DOMAIN-SUFFIX,ad.kuwo.cn,REJECT
+DOMAIN-SUFFIX,deliver.kuwo.cn,REJECT
+DOMAIN-SUFFIX,msclick2.kuwo.cn,REJECT
+DOMAIN-SUFFIX,msphoneclick.kuwo.cn,REJECT
+DOMAIN-SUFFIX,webstat.kuwo.cn,REJECT
+
+# === 汽水音乐纯广告子域（严守不碰 amemv/snssdk/douyinvod 核心通路） ===
+AND,((DOMAIN-KEYWORD,-ttam-),(DOMAIN-SUFFIX,ibyteimg.com)),REJECT
+AND,((DOMAIN-KEYWORD,ssdk-),(DOMAIN-SUFFIX,pangle.io)),REJECT
+
+[Map Local]
+# 酷我听书广告时间限制
+^https?:\/\/audiobookpay\.kuwo\.cn\/a\.p\?op=get_advertright_endtime data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% audiobookpay.kuwo.cn

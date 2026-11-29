@@ -1,0 +1,21 @@
+#!name=二游官方社区净化（米游社 / 库街区 / 森空岛）
+#!desc=米哈游米游社、库洛库街区、鹰角森空岛去开屏广告与非必要遥测上报（绝不误杀社区帖子配图与签到领原石/菲林功能）！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 米哈游 / 库洛 / 鹰角 广告与冗余遥测上报域（保留全部游戏与签到接口） ===
+DOMAIN,log-upload.mihoyo.com,REJECT
+DOMAIN,apm-log-upload.mihoyo.com,REJECT
+DOMAIN,abtest-api-data-sg.hoyoverse.com,REJECT
+DOMAIN,log-upload-os.hoyoverse.com,REJECT
+DOMAIN,ad-static.mihoyo.com,REJECT
+DOMAIN,log-collect.kurogames.com,REJECT
+DOMAIN,log-collect.hypergryph.com,REJECT
+
+[Map Local]
+# 米游社开屏配置（精准匹配开屏路径，不碰帖子正常配图）
+^https?:\/\/bbs-api\.miyoushe\.com\/misc\/api\/getSplash data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% bbs-api.miyoushe.com

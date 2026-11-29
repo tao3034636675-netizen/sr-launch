@@ -1,0 +1,26 @@
+#!name=邮件隐形已读回执（Tracking Pixel）全网拦截盾
+#!desc=纯规则 0ms（零 MITM）：拦截 Mailtrack / Yesware / Mixmax / HubSpot / Customer.io / ReturnPath / ConvertKit / Drip / Postmark / ReadNotify / BananaTag 等 1x1 隐形邮件追踪像素，收邮件对方永远不知道你几点在哪打开（绝不拦截邮件内正常跳转链接）！
+#!category=安全隐私
+#!date=2026-11-29
+
+[Rule]
+DOMAIN-SUFFIX,mailtrack.io,REJECT
+DOMAIN,t.yesware.com,REJECT
+DOMAIN,track.mixmax.com,REJECT
+DOMAIN,track.customer.io,REJECT
+DOMAIN,pixel.monitor1.returnpath.net,REJECT
+DOMAIN,pixel.app.returnpath.net,REJECT
+DOMAIN,open.convertkit-mail.com,REJECT
+DOMAIN,open.convertkit-mail2.com,REJECT
+DOMAIN,t.dripemail2.com,REJECT
+DOMAIN,track.pstmrk.it,REJECT
+DOMAIN-SUFFIX,sidekickopen.com,REJECT
+DOMAIN,track.hubspot.com,REJECT
+DOMAIN-SUFFIX,readnotify.com,REJECT
+DOMAIN-SUFFIX,bananatag.com,REJECT
+DOMAIN-SUFFIX,btag.io,REJECT
+DOMAIN,tr.mailfoogae.appspot.com,REJECT
+DOMAIN-SUFFIX,contactmonkey.com,REJECT
+DOMAIN-SUFFIX,getnotify.com,REJECT
+DOMAIN-SUFFIX,didtheyreadit.com,REJECT
+DOMAIN,stat.mailstat.us,REJECT

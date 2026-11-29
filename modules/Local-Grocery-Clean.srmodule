@@ -1,0 +1,44 @@
+#!name=本地生活与买菜去开屏（大众点评 / 盒马 / 叮咚买菜 / 山姆）
+#!desc=美食探店与日常买菜极简净化：大众点评去开屏与首页推广（已修上游原子组正则并与微信小程序互斥）；盒马去开屏/底部小红点/售后推荐；叮咚买菜去开屏弹窗与 VIP 推销；山姆去开屏与会员催更！严守零支付下单红线。
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 叮咚买菜追踪域 ===
+DOMAIN,trackercollect.ddxq.mobi,REJECT
+DOMAIN,ddfs-public.ddimg.mobi,REJECT
+DOMAIN,rttrack.ddxq.mobi,REJECT
+
+[URL Rewrite]
+# 大众点评开屏与商业推广（已将上游 (?>...) 修正为 Shadowrocket 标准 (?:...)）
+^https?:\/\/catdot\.dianping\.com\/broker-service\/hijack - reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/(?:indexopsmodules|loadsplashconfig) - reject
+^https?:\/\/mapi\.dianping\.com\/adshopping - reject
+^https?:\/\/www\.dpfile\.com\/sc\/indexpromotion - reject
+
+# 盒马底部广告 Tab
+^https?:\/\/acs(?:\.|-)m\.(?:taobao|freshippo)\.com\/gw\/mtop\.wdk\.hippotown\.tabbar\.info - reject
+
+# 叮咚买菜开屏与广告弹窗
+^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/ - reject
+^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/getHomeAdPop - reject
+^https?:\/\/gw\.api\.ddxq\.mobi\/vip-app-service\/vip\/my\/page\/advertising - reject
+
+# 山姆开屏与升级推广弹窗
+^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d\/sams\/sams-user\/(?:window\/getGoUpPlus|screen_promotion\/get) - reject
+
+[Map Local]
+# 大众点评智能推广
+^https?:\/\/mapi\.dianping\.com\/mapi\/intelliindex data-type=text data="{}" header="Content-Type:application/json"
+
+# 盒马推广推荐位（零碰下单与支付）
+^https?:\/\/acs(?:\.|-)m\.(?:taobao|freshippo)\.com\/gw\/mtop\.wdk\.(?:sg\.querysinglescene|fc\.recommend\.feedscommondservice|crm\.platform\.ma\.recommend|mimir\.recommend\.after\.purchase\.activity) data-type=text data="{}" header="Content-Type:application/json"
+
+# 叮咚买菜 VIP 推销与弹窗
+^https?:\/\/maicai\.api\.ddxq\.mobi\/(?:vip\/getVipAd|homeApi\/queryMyPagePopup|cart\/vipGuide) data-type=text data="{}" header="Content-Type:application/json"
+
+# 山姆首页广告组与强制更新提示（保留常买商品与正常下单！）
+^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d\/sams\/(?:channel\/portal\/AdgroupData|configuration\/appVersionUpdate\/getAppVersionUpdateInfo|configuration\/portal\/beUpdate) data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% catdot.dianping.com, mapi.dianping.com, www.dpfile.com, acs.m.taobao.com, acs-m.freshippo.com, maicai.api.ddxq.mobi, gw.api.ddxq.mobi, api-sams.walmartmobile.cn

@@ -1,0 +1,71 @@
+#!name=国产长视频 App 去开屏 & 暂停横幅（爱奇艺 / 优酷 / 芒果TV / 腾讯视频）
+#!desc=实事求是版长视频净化：精准拦截爱奇艺（已剔除上游 Surge 语法与 *.iqiyi.com 泛域名冲突）、优酷、芒果TV与腾讯视频的开屏广告域、暂停广告弹窗、会员催充与青少年弹窗；绝不碰正片视频流（注：正片片头加密贴片广告代理层无法去除）。
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 1. 爱奇艺纯广告与埋点域（保留正常剧集接口与网页倍速模块零冲突） ===
+DOMAIN,ef-dongfeng.tanx.com,REJECT
+DOMAIN,iqiyim.adtrack.enlightent.cn,REJECT
+DOMAIN,t7z.cupid.iqiyi.com,REJECT
+DOMAIN,t7z.cupid.ptqy.gitv.tv,REJECT
+DOMAIN-SUFFIX,cupid.iqiyi.com,REJECT
+DOMAIN-SUFFIX,ad.m.iqiyi.com,REJECT
+DOMAIN-SUFFIX,afp.iqiyi.com,REJECT
+DOMAIN-SUFFIX,api.cupid.iqiyi.com,REJECT
+DOMAIN-SUFFIX,api.cupid.qiyi.com,REJECT
+DOMAIN-SUFFIX,mbdlog.iqiyi.com,REJECT
+DOMAIN-SUFFIX,tracker.sns.iqiyi.com,REJECT
+DOMAIN-SUFFIX,ifacelog.iqiyi.com,REJECT
+DOMAIN-SUFFIX,gamecenter.iqiyi.com,REJECT
+IP-CIDR,203.107.63.154/32,REJECT,no-resolve
+IP-CIDR,101.227.97.240/32,REJECT,no-resolve
+IP-CIDR,101.227.200.11/32,REJECT,no-resolve
+IP-CIDR,101.227.200.28/32,REJECT,no-resolve
+
+# === 2. 优酷纯广告与上报域 ===
+DOMAIN-SUFFIX,adx-core.youku.com,REJECT
+DOMAIN-SUFFIX,adx-open-service.youku.com,REJECT
+DOMAIN-SUFFIX,rhdc-acs.youku.com,REJECT
+DOMAIN,amdc.m.youku.com,REJECT
+DOMAIN,apiv4-iyes.youku.com,REJECT
+DOMAIN,yk-ssp.ad.youku.com,REJECT
+DOMAIN,ykad-data.youku.com,REJECT
+DOMAIN,ad.mobile.youku.com,REJECT
+DOMAIN-SUFFIX,ad.api.3g.tudou.com,REJECT
+DOMAIN-SUFFIX,ad.api.3g.youku.com,REJECT
+DOMAIN-SUFFIX,ad.api.mobile.youku.com,REJECT
+DOMAIN-SUFFIX,gamex.mobile.youku.com,REJECT
+DOMAIN-SUFFIX,p-log.ykimg.com,REJECT
+DOMAIN-SUFFIX,tdrec.youku.com,REJECT
+
+# === 3. 芒果 TV 广告与追踪域 ===
+DOMAIN-SUFFIX,da.hunantv.com,REJECT
+DOMAIN-SUFFIX,log.hunantv.com,REJECT
+DOMAIN-SUFFIX,click.hunantv.com,REJECT
+DOMAIN-SUFFIX,x.da.hunantv.com,REJECT
+DOMAIN-SUFFIX,x1.da.hunantv.com,REJECT
+DOMAIN-SUFFIX,y.da.hunantv.com,REJECT
+DOMAIN-SUFFIX,log.v2.hunantv.com,REJECT
+DOMAIN-SUFFIX,v2.log.hunantv.com,REJECT
+
+# === 4. 腾讯视频开屏与广告上报域（保留视频正片流） ===
+DOMAIN,btrace.video.qq.com,REJECT
+DOMAIN,mtrace.qq.com,REJECT
+DOMAIN,lives.l.qq.com,REJECT
+DOMAIN,livew.l.qq.com,REJECT
+DOMAIN,livep.l.qq.com,REJECT
+DOMAIN,mcgi.v.qq.com,REJECT
+
+[Map Local]
+# 爱奇艺播放页会员催充、多余动效与青少年弹窗
+^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api(?:\/v\d)?\/show data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/iface2\.iqiyi\.com\/ivos\/interact\/video\/data\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/iface2\.iqiyi\.com\/video\/3\.0\/v_interface_proxy\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/iface2\.iqiyi\.com\/views_pop\/3\.0\/pop_control\? data-type=text data="{}" header="Content-Type:application/json"
+
+# 优酷播放页弹窗动图与挂件
+^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.(?:pisp\.scripts\.get|xspace\.play\.position\.preload\.query|xspace\.poplayer\.position\.query) data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% act.vip.iqiyi.com, iface2.iqiyi.com, acs.youku.com

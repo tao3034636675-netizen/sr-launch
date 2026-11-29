@@ -1,0 +1,38 @@
+#!name=汽车资讯去开屏与贷款弹窗（懂车帝 / 汽车之家 / 易车）
+#!desc=看车查配置不再被开屏摇一摇与购车贷款询价广告轰炸：精准拦截汽车之家、易车与懂车帝商业广告及推广接口，绝不碰正常车型参数与车主口碑！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 汽车之家广告域 ===
+DOMAIN,adproxy.autohome.com.cn,REJECT
+DOMAIN,rd.autohome.com.cn,REJECT
+DOMAIN,al.autohome.com.cn,REJECT
+DOMAIN,applogapi.autohome.com.cn,REJECT
+DOMAIN,adm0.autoimg.cn,REJECT
+DOMAIN,adm1.autoimg.cn,REJECT
+DOMAIN,adm2.autoimg.cn,REJECT
+DOMAIN,adm3.autoimg.cn,REJECT
+DOMAIN-SUFFIX,33.autohome.com.cn,REJECT
+DOMAIN-KEYWORD,collectionpv.che168.com,REJECT
+
+# === 易车广告与统计域 ===
+DOMAIN,adx.yiche.com,REJECT
+DOMAIN,log.ycapp.yiche.com,REJECT
+DOMAIN-SUFFIX,bglog.bitauto.com,REJECT
+DOMAIN-SUFFIX,g.bitauto.com,REJECT
+DOMAIN-SUFFIX,gimg.bitauto.com,REJECT
+DOMAIN-SUFFIX,gstat.bitauto.com,REJECT
+
+# === 懂车帝纯广告上报（不碰抖音主通道） ===
+DOMAIN,ad.dongchedi.com,REJECT
+DOMAIN,mon.dongchedi.com,REJECT
+
+[Map Local]
+# 汽车之家 & 易车开屏广告
+^https?:\/\/adproxy\.autohome\.com\.cn\/AdvertiseService\/ data-type=tiny-gif
+^https?:\/\/app2\.autoimg\.cn\/apppdfs\/ data-type=tiny-gif
+^https?:\/\/api\.ycapp\.yiche\.com\/(?:appnews|yicheapp)\/getadlist data-type=tiny-gif
+
+[MITM]
+hostname = %APPEND% adproxy.autohome.com.cn, app2.autoimg.cn, api.ycapp.yiche.com

@@ -1,0 +1,25 @@
+#!name=地图导航补完（百度地图 / 腾讯地图去开屏与推广）
+#!desc=补齐高德地图之外的两大导航 App：拦截百度地图开屏/红包浮窗/推广资讯流与腾讯地图开屏活动图，100% 保留精准导航、实时路况与打车功能，与高德地图模块零冲突！
+#!category=生活净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,afd.baidu.com,REJECT
+DOMAIN,afdconf.baidu.com,REJECT
+DOMAIN,lc.map.baidu.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/dss0\.bdstatic\.com\/.+\/tam-ogel\/.+\.(?:jpg|mp4) - reject
+^https?:\/\/tb1\.bdstatic\.com\/tb\/cms\/ngmis\/adsense\/ - reject
+
+[Map Local]
+^https?:\/\/dss0\.bdstatic\.com\/-0U0bnSm1A5BphGlnYG\/ data-type=text data=" "
+^https?:\/\/tb2\.bdstatic\.com\/tb\/mobile\/spb\/widget\/jump data-type=tiny-gif
+^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png data-type=tiny-gif
+^https?:\/\/newclient\.map\.baidu\.com\/feed\/govui\/rich_content data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/4gimg\.map\.qq\.com\/mwaSplash\/ data-type=text data=" "
+^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/app\/activity\/ data-type=text data=" "
+^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/splash\/ data-type=text data=" "
+
+[MITM]
+hostname = %APPEND% dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, 4gimg.map.qq.com, 3gimg.qq.com

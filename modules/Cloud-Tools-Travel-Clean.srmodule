@@ -1,0 +1,49 @@
+#!name=网盘 / 工具 / 天气 / 12306 去开屏催充合一
+#!desc=日常高频效率工具极简净化：百度网盘去开屏/福利横幅/VIP催充；夸克去信息流与用户中心推广横幅；WPS 去广告统计；彩云天气 & 墨迹天气去开屏与活动广告；铁路 12306 去开屏与热门资讯商品流（已剔除上游全部银行域与 QX 错误语法，绝不碰网盘文件下载与 12306 买票支付）！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 铁路 12306 广告域 ===
+DOMAIN,ad.12306.cn,REJECT
+
+# === 墨迹天气广告与上报域（保留正常天气图标 CDN） ===
+DOMAIN,ad.api.moji.com,REJECT
+DOMAIN,adlaunch.moji.com,REJECT
+DOMAIN,ads.mojicdn.com,REJECT
+DOMAIN,v1.log.moji.com,REJECT
+DOMAIN,me.api.moji.com,REJECT
+DOMAIN-SUFFIX,fds.api.moji.com,REJECT
+
+[URL Rewrite]
+# 百度网盘开屏、福利与 VIP 催充横幅（绝不碰文件上传下载接口）
+^https?:\/\/pan\.baidu\.com\/rest\/.+\/pcs\/adx? - reject
+^https?:\/\/pan\.baidu\.com\/act\/(?:v\d|.+)\/(?:bchannel|welfare)\/list - reject
+^https?:\/\/pan\.baidu\.com\/act\/api\/activityentry - reject
+^https?:\/\/pan\.baidu\.com\/pmall\/order\/privilege\/info - reject
+^https?:\/\/pan\.baidu\.com\/api\/useractivity\/activity - reject
+^https?:\/\/pan\.baidu\.com\/component\/view\/(?:1510|1130)\?vip - reject
+^https?:\/\/ndstatic\.cdn\.bcebos\.com\/activity\/welfare\/ - reject
+^https?:\/\/staticsns\.cdn\.bcebos\.com\/amis\/.+\/banner\.png - reject
+^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao - reject
+^https?:\/\/update\.pan\.baidu\.com\/statistics - reject
+
+# 夸克信息流推广
+^https?:\/\/huichuan\.sm\.cn\/nativead - reject
+
+# WPS 广告与统计
+^https?:\/\/ios\.wps\.cn\/ad-statistics-service - reject
+
+[Map Local]
+# 夸克小说书架配置广告
+^https?:\/\/stars\.shuqireader\.com\/kkios\/render\/load\/resource\/appConfig data-type=text data="{}" header="Content-Type:application/json"
+
+# 彩云天气活动与开屏广告
+^https?:\/\/(?:api\.caiyunapp\.com|wrapper\.cyapi\.cn)\/v1\/activity data-type=text data="{}" header="Content-Type:application/json"
+
+[Script]
+# 夸克开放 CMS 横幅净化 + 12306 仅限铁路自身广告 Operation-Type 拦截（绝不碰任何银行！）
+Cloud-Tools-Clean = type=http-response, pattern=^https?:\/\/(?:open-cms-api\.(?:quark|uc)\.cn\/open-cms|mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/tools-clean.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, update.pan.baidu.com, huichuan.sm.cn, stars.shuqireader.com, open-cms-api.quark.cn, open-cms-api.uc.cn, ios.wps.cn, api.caiyunapp.com, wrapper.cyapi.cn, mobile.12306.cn

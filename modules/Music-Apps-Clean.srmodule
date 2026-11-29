@@ -1,0 +1,50 @@
+#!name=音乐 App 极简去广告（网易云音乐 / QQ 音乐 / Spotify）
+#!desc=纯原生规则与本地空响应（零外部脚本崩溃风险、绝不碰歌曲音频流）：网易云去开屏/播放页直播挂件/歌单推广/评论横幅/商城红点；QQ 音乐去开屏与广告域（已修上游拼写错误并收窄误杀）；Spotify 去广告请求与横幅弹窗！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 网易云音乐广告与 HTTPDNS ===
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,iadmat.nosdn.127.net,REJECT
+DOMAIN,iadmatapk.nosdn.127.net,REJECT
+
+# === QQ 音乐广告域（精准收窄，绝不碰微信/QQ主域） ===
+DOMAIN,ad.tencentmusic.com,REJECT
+DOMAIN,adstats.tencentmusic.com,REJECT
+DOMAIN,adcdn.tencentmusic.com,REJECT
+DOMAIN,adcdn6.tencentmusic.com,REJECT
+DOMAIN,adexpo.tencentmusic.com,REJECT
+DOMAIN,adclick.tencentmusic.com,REJECT
+DOMAIN,monitor.music.qq.com,REJECT
+DOMAIN,stat.y.qq.com,REJECT
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN,tmeadbak.y.qq.com,REJECT
+DOMAIN,tmeadcomm.y.qq.com,REJECT
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT
+DOMAIN,wallpaper-1258344696.file.myqcloud.com,REJECT
+
+[URL Rewrite]
+# QQ 音乐开屏与压缩广告接口
+^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\/ - reject
+^https?:\/\/music\.y\.qq\.com\/maproxy\/getPbCompressAd - reject
+
+# Spotify 广告接口
+^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:ad|ads|ad-logic)\/ - reject
+
+[Map Local]
+# 网易云音乐开屏、播放页挂件、商城云贝、直播入口、评论横幅广告
+^https?:\/\/(?:ipv4|interface\d?)\.music\.163\.com\/e?api\/ad data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(?:side-bar\/mini-program\/music-service\/account|delivery\/(?:batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(?:search\/(?:chart|default|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:mlivestream\/entrance\/playpage|link\/(?:position\/show\/strategy|scene\/show)|v\d\/content\/exposure\/comment\/banner) data-type=text data="{}" header="Content-Type:application/json"
+
+# QQ 音乐定向广告图
+^https?:\/\/y\.gtimg\.cn\/music\/common\/+upload\/(?:kg_ad|targeted_ads) data-type=tiny-gif
+
+# Spotify 弹窗推广
+^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% interface*.music.163.com, ipv4.music.163.com, y.gtimg.cn, music.y.qq.com, *-spclient.spotify.com, spclient.wg.spotify.com

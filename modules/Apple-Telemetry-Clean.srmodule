@@ -1,0 +1,28 @@
+#!name=iOS 苹果自带广告与遥测精简盾
+#!desc=纯规则 0ms 屏蔽苹果自带 iAd 广告推送、Apple News/Stocks/App Store 商业推广位及非必要诊断遥测上报（iadsdk、searchads、metrics.icloud 等）；零 MITM、极简省电，严守 100% 不触碰 iCloud 同步、Apple ID 登录、App Store 正常下载更新与 iMessage/推送！
+#!category=隐私保护
+#!date=2026-11-29
+
+[Rule]
+# === 1. Apple iAd / Search Ads 商业广告推送域 ===
+DOMAIN,iadsdk.apple.com,REJECT
+DOMAIN,iadcontent.apple.com,REJECT
+DOMAIN,iadctest.qwapi.com,REJECT
+DOMAIN,cf.iadsdk.apple.com,REJECT
+DOMAIN,tr.iadsdk.apple.com,REJECT
+DOMAIN,ut.iadsdk.apple.com,REJECT
+DOMAIN,ca.iadsdk.apple.com,REJECT
+DOMAIN,iad.apple.com,REJECT
+DOMAIN,api-adservices.apple.com,REJECT
+DOMAIN,searchads.apple.com,REJECT
+
+# === 2. 非必要应用行为遥测上报（绝不碰 iCloud 同步、Apple ID 与 App Store） ===
+DOMAIN,metrics.icloud.com,REJECT
+DOMAIN,metrics.mzstatic.com,REJECT
+DOMAIN,securemetrics.apple.com,REJECT
+DOMAIN,supportmetrics.apple.com,REJECT
+DOMAIN,notes-analytics-events.apple.com,REJECT
+DOMAIN,stocks-analytics-events.apple.com,REJECT
+DOMAIN,weather-analytics-events.apple.com,REJECT
+DOMAIN,books-analytics-events.apple.com,REJECT
+DOMAIN,feedbackws.icloud.com,REJECT

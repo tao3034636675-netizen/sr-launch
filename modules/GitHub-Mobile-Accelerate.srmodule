@@ -1,0 +1,12 @@
+#!name=GitHub 手机网页加速增强（镜像下载 ZIP / Release / Clone）
+#!desc=Edge / Safari 逛 GitHub 开源仓库神器：在仓库主页、Release 发布页与代码页右下角自动注入极简「⚡ 镜像加速」胶囊，一键复制加速 Clone 命令、走 ghfast 镜像直下源码 ZIP 与加速下载 Release 安装包！
+#!category=效率增强
+#!date=2026-11-29
+
+[Script]
+GitHub-Accel-Req = type=http-request, pattern=^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?:\/(?:releases|blob|tree|tags).*)?$, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+
+GitHub-Accel-Resp = type=http-response, pattern=^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?:\/(?:releases|blob|tree|tags).*)?$, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/github-accel.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% github.com

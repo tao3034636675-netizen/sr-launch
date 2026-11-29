@@ -1,0 +1,20 @@
+#!name=DNS 防污染 & 运营商 HTTPDNS 劫持盾
+#!desc=纯规则 0ms（零 MITM）：屏蔽常见 App 绕过系统分流偷走明文 HTTPDNS 的域名（百度/网易/阿里/美团/B站/京东/微博/OPPO 等），配合主配置加密 DNS 稳固防泄露；严守绝不碰微信 dns.weixin.qq.com 与支付 HTTPDNS！
+#!category=安全隐私
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,httpdns.baidubce.com,REJECT
+DOMAIN,httpdns.n.netease.com,REJECT
+DOMAIN,httpdns.music.163.com,REJECT
+DOMAIN,httpdns.alicdn.com,REJECT
+DOMAIN,httpdns-api.aliyuncs.com,REJECT
+DOMAIN,httpdns.c.cdnhwc2.com,REJECT
+DOMAIN,httpdns.meituan.com,REJECT
+DOMAIN,httpdns.bilivideo.com,REJECT
+DOMAIN,httpdns.calorietech.com,REJECT
+DOMAIN,httpdns.push.oppomobile.com,REJECT
+DOMAIN,httpdns.yunxindns.com,REJECT
+DOMAIN,httpdns.danuoyi.tbcache.com,REJECT
+DOMAIN,dns.weibo.cn,REJECT
+DOMAIN,dns.jd.com,REJECT

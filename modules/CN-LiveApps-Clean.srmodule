@@ -1,0 +1,40 @@
+#!name=游戏直播 App 极简版（斗鱼 / 虎牙 / B站直播）
+#!desc=清理斗鱼、虎牙与 B站直播的开屏摇一摇、启动送礼弹窗、首页推广横幅与冗余商业广告域，100% 保留直播视频流与弹幕！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 斗鱼广告域 ===
+DOMAIN-SUFFIX,wan.douyu.com,REJECT
+DOMAIN-SUFFIX,g.wan.douyu.com,REJECT
+DOMAIN-SUFFIX,dotcounter.douyutv.com,REJECT
+
+# === 虎牙广告与 PCDN 垃圾上报域（保留直播视频流） ===
+DOMAIN,business.msstatic.com,REJECT
+DOMAIN-SUFFIX,3dm.huya.com,REJECT
+DOMAIN-SUFFIX,v1d.szbdyd.com,REJECT
+
+[URL Rewrite]
+# 斗鱼开屏与启动弹窗
+^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd - reject
+^https?:\/\/staticlive\.douyucdn\.cn\/upload\/signs\/ - reject
+^https?:\/\/staticlive\.douyucdn\.cn\/.+\/getStartSend - reject
+
+# 虎牙开屏广告与 HTTPDNS
+^https?:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns$ - reject
+^https?:\/\/business\.msstatic\.com\/advertiser\/material - reject
+
+[Map Local]
+# 斗鱼开屏配置与推流广告
+^https?:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/capi\.douyucdn\.cn\/api\/v1\/getStartSend data-type=tiny-gif
+
+# 虎牙广告图与直播间浮窗入口
+^https?:\/\/cdnfile1\.msstatic\.com\/cdnfile\/appad\/ data-type=tiny-gif
+^https?:\/\/live-ads\.huya\.com\/live\/getAllEntrance data-type=text data="{}" header="Content-Type:application/json"
+
+# B站直播间活动横幅与开屏广告
+^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-interface\/v\d\/index\/getBanner data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% daoyu.sdo.com, staticlive.douyucdn.cn, rtbapi.douyucdn.cn, capi.douyucdn.cn, cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, live-ads.huya.com, api.live.bilibili.com

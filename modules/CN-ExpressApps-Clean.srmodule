@@ -1,0 +1,19 @@
+#!name=快递官方独立 App 净化（顺丰速运 / 中通 / 圆通 / 申通 / 韵达）
+#!desc=清理顺丰速运 App 信息流广告、视频推荐、积分商城推广与四大通达系独立 App 广告域，查件寄件秒开（与菜鸟 App 和微信小程序模块 100% 互斥零冲突）！
+#!category=生活净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,ad.zto.com,REJECT
+DOMAIN,ad.yto.net.cn,REJECT
+DOMAIN,ad.sto.cn,REJECT
+DOMAIN,ad.yundaex.com,REJECT
+
+[Map Local]
+^https?:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/ data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% ccsp-egmas.sf-express.com, ucmp.sf-express.com

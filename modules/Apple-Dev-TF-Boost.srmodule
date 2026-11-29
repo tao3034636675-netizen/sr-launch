@@ -1,0 +1,16 @@
+#!name=TestFlight & 苹果开发者/包管理器加速分流
+#!desc=纯规则 0ms（零 MITM）：将 TestFlight 测试安装、Apple 开发者文档、Homebrew、CocoaPods、GHCR、npm、PyPI 与 Crates.io 稳定分流走代理，装 TF 内测不再转圈，严守不碰 App Store 正常下载！
+#!category=分流加速
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,testflight.apple.com,PROXY
+DOMAIN-SUFFIX,beta.apple.com,PROXY
+DOMAIN-SUFFIX,developer.apple.com,PROXY
+DOMAIN-SUFFIX,devimages-cdn.apple.com,PROXY
+DOMAIN-SUFFIX,cocoapods.org,PROXY
+DOMAIN-SUFFIX,brew.sh,PROXY
+DOMAIN-SUFFIX,ghcr.io,PROXY
+DOMAIN-SUFFIX,npmjs.org,PROXY
+DOMAIN-SUFFIX,pypi.org,PROXY
+DOMAIN-SUFFIX,crates.io,PROXY

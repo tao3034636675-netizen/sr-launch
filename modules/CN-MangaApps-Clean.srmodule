@@ -1,0 +1,21 @@
+#!name=国产漫画 App 去开屏与章末广告（B站漫画 / 快看漫画 / 漫画人）
+#!desc=已彻底修复上游 PCRE 原子组正则兼容性问题：清理 B站漫画开屏/气泡/活动横幅、快看漫画开屏广告、漫画人启动与书架推广，绝不碰漫画正片图床加载！
+#!category=去广告
+#!date=2026-11-29
+
+[URL Rewrite]
+# 漫画人开屏与书架推广
+^https?:\/\/.*mangaapi\.manhuaren\.\w{2,4}\/v\d\/public\/(?:getStartUpMessage|getStartPageAds|getShelfActivity) - reject
+^https?:\/\/.*mangaapi\.manhuaren\.\w{2,4}\/v\d\/ad - reject
+
+[Map Local]
+# B站漫画开屏、气泡、横幅与商城推广（已将上游 (?>...) 修正为 Shadowrocket 兼容的 (?:...)）
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?:Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Shop\/GetShopItems data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo data-type=text data="{}" header="Content-Type:application/json"
+
+# 快看漫画开屏与广告位
+^https?:\/\/api\.kkmh\.com\/v\d\/(?:ad\/show|advertisement\/) data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% manga.bilibili.com, api.kkmh.com, mangaapi.manhuaren.com

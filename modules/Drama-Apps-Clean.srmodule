@@ -1,0 +1,28 @@
+#!name=追剧 App 去开屏与暂停弹窗（韩剧 TV / 人人视频）
+#!desc=清理韩剧 TV 与人人视频专属开屏接口及商业广告追踪域（穿山甲/优量汇留给国产广告联盟盾 v2 返回 0ms 无填充码，不误杀正片剧集）！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 韩剧 TV 专属广告域 ===
+DOMAIN,da.bridgeturbo.com,REJECT
+DOMAIN,adx-os.bridgeturbo.com,REJECT
+
+# === 人人视频广告与追踪域 ===
+DOMAIN-SUFFIX,ad.rr.tv,REJECT
+DOMAIN-SUFFIX,ebp.renren.com,REJECT
+DOMAIN-SUFFIX,jebe.renren.com,REJECT
+
+[URL Rewrite]
+# 韩剧 TV 开屏与广告接口
+^https?:\/\/gfp\.veta\.naver\.com\/adcall\? - reject
+^https?:\/\/api\.hanju\.koudaibaobao\.com\/api\/carp\/kp\? - reject
+
+# 人人视频更新弹窗
+^https?:\/\/api\.rr\.tv\/.*?Version - reject
+
+[Map Local]
+^https?:\/\/api\.rr\.tv\/storage\/business\/rootName\/app\/homePage\?dataType=JSON data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% gfp.veta.naver.com, api.hanju.koudaibaobao.com, api.rr.tv

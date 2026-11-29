@@ -1,0 +1,103 @@
+#!name=【合集5】海外社交/购物/场景分流加速总包（8合1）
+#!desc=一键装齐 8 套海外与分流模块：Reddit/Instagram/Tumblr/9GAG/Bluesky 净化 + Amazon/eBay/AliExpress 去追踪 + 海外网盘图床去诱导弹窗 + 国服游戏直连与海外流媒体分流保底 + TestFlight/开发者加速 + Telegram 网页加速 + TikTok 美区安全免拔卡（绝不触碰 AI 家宽路由）！
+#!category=精选合集
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,alb.reddit.com,REJECT
+DOMAIN,w3-reporting.reddit.com,REJECT
+DOMAIN,events.reddit.com,REJECT
+DOMAIN,graph.instagram.com,DIRECT
+DOMAIN,ad.instagram.com,REJECT
+DOMAIN,ads.instagram.com,REJECT
+DOMAIN-SUFFIX,92x.tumblr.com,REJECT
+DOMAIN-SUFFIX,its-dori.tumblr.com,REJECT
+DOMAIN-SUFFIX,px.srvcs.tumblr.com,REJECT
+DOMAIN,ad.9gag.com,REJECT
+DOMAIN,metrics.9gag.com,REJECT
+DOMAIN,telemetry.bsky.app,REJECT
+DOMAIN,logging.threads.net,REJECT
+DOMAIN,an.facebook.com,REJECT
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,mads.amazon.com,REJECT
+DOMAIN-SUFFIX,fls-na.amazon.com,REJECT
+DOMAIN-SUFFIX,fls-eu.amazon.com,REJECT
+DOMAIN-SUFFIX,unagi.amazon.com,REJECT
+DOMAIN,pulsar.ebay.com,REJECT
+DOMAIN,adservice.ebay.com,REJECT
+DOMAIN,log.aliexpress.com,REJECT
+DOMAIN-SUFFIX,popads.net,REJECT
+DOMAIN-SUFFIX,popcash.net,REJECT
+DOMAIN-SUFFIX,propellerads.com,REJECT
+DOMAIN-SUFFIX,exoclick.com,REJECT
+DOMAIN-SUFFIX,juicyads.com,REJECT
+DOMAIN-SUFFIX,trafficjunky.net,REJECT
+DOMAIN-SUFFIX,adsterra.com,REJECT
+DOMAIN-SUFFIX,clickadu.com,REJECT
+DOMAIN-SUFFIX,hilltopads.net,REJECT
+DOMAIN,metrics.imgur.com,REJECT
+DOMAIN,p.imgur.com,REJECT
+DOMAIN,ad.mediafire.com,REJECT
+DOMAIN-SUFFIX,df.qq.com,DIRECT
+DOMAIN-SUFFIX,deltaforce.qq.com,DIRECT
+DOMAIN-SUFFIX,zzzmap.com,DIRECT
+DOMAIN-SUFFIX,game.qq.com,DIRECT
+DOMAIN-SUFFIX,wegame.com.cn,DIRECT
+DOMAIN-SUFFIX,mihoyo.com,DIRECT
+DOMAIN-SUFFIX,miyoushe.com,DIRECT
+DOMAIN-SUFFIX,kurogames.com,DIRECT
+DOMAIN-SUFFIX,hypergryph.com,DIRECT
+DOMAIN-SUFFIX,nie.netease.com,DIRECT
+DOMAIN-SUFFIX,steamcontent.com,DIRECT
+DOMAIN-SUFFIX,steamserver.net,DIRECT
+DOMAIN-SUFFIX,netflix.com,PROXY
+DOMAIN-SUFFIX,nflxvideo.net,PROXY
+DOMAIN-SUFFIX,nflximg.net,PROXY
+DOMAIN-SUFFIX,disneyplus.com,PROXY
+DOMAIN-SUFFIX,bamgrid.com,PROXY
+DOMAIN-SUFFIX,spotify.com,PROXY
+DOMAIN-SUFFIX,scdn.co,PROXY
+DOMAIN-SUFFIX,hulu.com,PROXY
+DOMAIN-SUFFIX,hbomax.com,PROXY
+DOMAIN-SUFFIX,max.com,PROXY
+DOMAIN-SUFFIX,crunchyroll.com,PROXY
+DOMAIN,testflight.apple.com,PROXY
+DOMAIN-SUFFIX,beta.apple.com,PROXY
+DOMAIN-SUFFIX,developer.apple.com,PROXY
+DOMAIN-SUFFIX,devimages-cdn.apple.com,PROXY
+DOMAIN-SUFFIX,cocoapods.org,PROXY
+DOMAIN-SUFFIX,brew.sh,PROXY
+DOMAIN-SUFFIX,ghcr.io,PROXY
+DOMAIN-SUFFIX,npmjs.org,PROXY
+DOMAIN-SUFFIX,pypi.org,PROXY
+DOMAIN-SUFFIX,crates.io,PROXY
+DOMAIN,t.me,PROXY
+DOMAIN,telegram.me,PROXY
+DOMAIN,telegram.dog,PROXY
+DOMAIN-SUFFIX,telesco.pe,PROXY
+DOMAIN-SUFFIX,telegra.ph,PROXY
+DOMAIN-SUFFIX,cdn-telegram.org,PROXY
+DOMAIN-SUFFIX,telegram.org,PROXY
+IP-CIDR,91.108.4.0/22,PROXY,no-resolve
+IP-CIDR,91.108.8.0/22,PROXY,no-resolve
+IP-CIDR,91.108.56.0/22,PROXY,no-resolve
+IP-CIDR,149.154.160.0/20,PROXY,no-resolve
+
+[URL Rewrite]
+^https?:\/\/i\.instagram\.com\/api\/v1\/ads\/ - reject
+^https?:\/\/i\.instagram\.com\/api\/v1\/feed\/injected_reels_media\/ - reject
+(?<=_region=)CN(?=&) US 307
+(?<=&mcc_mnc=)4 2 307
+^(https?:\/\/(tnc|dm)[\w-]+\.\w+\.com\/.+)(\?)(.+) $1$3 302
+(^https?:\/\/.+\.\w{4}okv\.com\/.+&.+)(\d{2}\.3\.\d)(.+) $118.0$3 302
+
+[Map Local]
+^https?:\/\/(?:api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/recommend data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/(?:api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/config\/getUpdatePopupConfig data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/(?:api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/content\/widget\/(?:popup|floatingWindow) data-type=text data="{}" header="Content-Type:application/json"
+
+[Script]
+Reddit-Ad-Clean = type=http-response, pattern=^https?:\/\/gql(?:-fed)?\.reddit\.com, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/reddit-clean.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com, i.instagram.com, api-cslp-emt.amazon.cn, api.globalstore.amazon.cn, *.tiktokv.com, *.byteoversea.com, *.tik-tokapi.com

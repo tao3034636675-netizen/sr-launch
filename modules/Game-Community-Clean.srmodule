@@ -1,0 +1,49 @@
+#!name=游戏社区去开屏 & 信息流广告（小黑盒 / TapTap / 贴吧 / NGA / 虎扑）
+#!desc=专为游戏玩家整合：小黑盒去开屏与热点信息流推广（纯 JSC 自研净化脚本）、TapTap 去开屏、百度贴吧 App 去开屏与广告流、NGA 玩家社区去弹窗广告、虎扑去开屏与广告接口（已修复上游正则错误）；零外部脚本依赖，绝不与浏览器模块冲突！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 百度贴吧 HTTPDNS ===
+IP-CIDR,180.76.76.200/32,REJECT,no-resolve
+
+# === 虎扑广告域 ===
+DOMAIN-SUFFIX,adx.hupu.com,REJECT
+DOMAIN-SUFFIX,adx-api.hupu.com,REJECT
+DOMAIN-SUFFIX,goblin.hupu.com,REJECT
+DOMAIN-SUFFIX,orz.hupu.com,REJECT
+DOMAIN-SUFFIX,cc.dace.hupu.com,REJECT
+
+# === NGA 广告域 ===
+DOMAIN,ad.nga.cn,REJECT
+
+[URL Rewrite]
+# 虎扑接口广告
+^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/(?:interfaceAdMonitor|interfaceAd)\/ - reject
+^https?:\/\/games\.mobileapi\.hupu\.com\/\d\/(?:\d\.){2}\d\/status\/init - reject
+
+# NGA 玩家社区 App 广告接口
+^https?:\/\/(?:ngabbs\.com|bbs\.nga\.cn|nga\.178\.com)\/nuke\.php\?__lib=app_inter&__act=get_ad - reject
+^https?:\/\/(?:ngabbs\.com|bbs\.nga\.cn|nga\.178\.com)\/app_api\.php\?__lib=ad - reject
+
+[Map Local]
+# 小黑盒开屏与配置广告
+^https?:\/\/api\.xiaoheihe\.cn\/account\/get_ads_info data-type=text data="{}" header="Content-Type:application/json"
+
+# TapTap 开屏广告
+^https?:\/\/api\.taptapdada\.com\/startup-logo\/v\d\/combo\? data-type=text data="{}" header="Content-Type:application/json"
+
+# 百度贴吧 App 开屏、信息流与批量广告接口
+^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/c\/f\/ad\/(?:getSplashAd|getFeedAd) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/tiebaads\/commonbatch\? data-type=text data="{}" header="Content-Type:application/json"
+
+# 虎扑开屏图与热词广告
+^https?:\/\/du\.hupucdn\.com\/\w+h\d{4} data-type=tiny-gif
+^https?:\/\/i\d\.hoopchina\.com\.cn\/blogfile\/.+_\d{3}x\d{4} data-type=tiny-gif
+
+[Script]
+# 小黑盒热点板块信息流广告净化（纯 JSC 自研）
+HeyBox-Feed-Clean = type=http-response, pattern=^https?:\/\/api\.xiaoheihe\.cn\/bbs\/app\/feeds\/news, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/game-community-clean.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% api.xiaoheihe.cn, api.taptapdada.com, tiebac.baidu.com, c.tieba.baidu.com, games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, ngabbs.com, bbs.nga.cn, nga.178.com
