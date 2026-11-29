@@ -478,28 +478,40 @@
     function downloadFile(url, filename, btn) {
       if (btn) {
         btn.disabled = true;
-        btn.textContent = "下载中...";
+        btn.textContent = "拉取中...";
       }
+      var isImg = /\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(filename || url);
+      var mime = isImg ? "image/jpeg" : "video/mp4";
       fetch(url, { mode: "cors" })
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.blob();
         })
         .then(function (blob) {
+          // 1. iOS Edge / Safari 优先唤起原生分享面板 -> 点「存储视频 / 存储图像」直接进相册！
+          try {
+            var file = new File([blob], filename || (isImg ? "douyin.jpg" : "douyin.mp4"), { type: blob.type || mime });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              if (btn) { btn.disabled = false; btn.textContent = "📲 呼出存相册"; }
+              return navigator.share({ files: [file], title: filename || "无水印保存" }).catch(function () {});
+            }
+          } catch (e) {}
+          // 2. 兜底触发 blob 下载
           var bUrl = URL.createObjectURL(blob);
           var a = document.createElement("a");
           a.href = bUrl;
-          a.download = filename;
+          a.download = filename || "douyin_media.mp4";
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(bUrl); }, 5000);
+          setTimeout(function () { URL.revokeObjectURL(bUrl); }, 8000);
           if (btn) { btn.disabled = false; btn.textContent = "已触发下载"; }
         })
         .catch(function () {
-          // 跨域 CDN 拒绝 fetch 时自动新标签打开，iOS Safari 可直接点底部共享→存储视频/长按存图！
+          // 跨域 CDN 拒绝直接拉流时，自动复制直链并提示（Edge 内若跳播放页请点右下角 ≡ -> 分享 -> 存储到文件，或回「工具箱 dy.html」点直接下载！）
+          copyText(url, null);
+          if (btn) { btn.disabled = false; btn.textContent = "已复制直链(点工具箱直下)"; }
           window.open(url, "_blank");
-          if (btn) { btn.disabled = false; btn.textContent = "已新页打开"; }
         });
     }
 
