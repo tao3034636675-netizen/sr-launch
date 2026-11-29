@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <title>抖音无水印解析保存（防跳 App · Edge/Safari 通用）</title>
+  <title>全网无水印保存工具箱（抖音 / 小红书 / B站 / 推特X）</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -13,7 +13,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
       background: #070b14;
       color: #f1f5f9;
-      padding: calc(18px + env(safe-area-inset-top, 0px)) 15px calc(42px + env(safe-area-inset-bottom, 0px));
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 15px calc(44px + env(safe-area-inset-bottom, 0px));
       display: flex;
       justify-content: center;
     }
@@ -26,10 +26,12 @@
       margin-bottom: 12px;
     }
     .hero h1 { margin: 0 0 6px; font-size: 18.5px; color: #fff; }
-    .hero p { margin: 0; font-size: 12.8px; color: #94a3b8; line-height: 1.55; }
+    .hero p { margin: 0; font-size: 12.6px; color: #94a3b8; line-height: 1.55; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pill { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.09); color: #e2e8f0; }
     textarea {
       width: 100%;
-      min-height: 98px;
+      min-height: 94px;
       background: #0f172a;
       color: #f8fafc;
       border: 1px solid rgba(148, 163, 184, 0.28);
@@ -62,8 +64,9 @@
     .btn.pink { background: linear-gradient(135deg, #fe2c55, #e11d48); box-shadow: 0 8px 22px rgba(254, 44, 85, 0.32); }
     .btn.blue { background: linear-gradient(135deg, #2563eb, #0284c7); }
     .btn.green { background: linear-gradient(135deg, #10b981, #059669); }
-    .btn.ghost { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; font-size: 13px; padding: 10px 12px; }
-    .btn.sm { width: auto; flex: 1; padding: 10px 12px; font-size: 13px; margin-bottom: 0; }
+    .btn.ghost { background: rgba(255, 255, 255, 0.09); color: #e2e8f0; font-size: 13px; padding: 10px 12px; }
+    .btn.sm { width: auto; flex: 1; min-width: 120px; padding: 10px 12px; font-size: 13px; margin-bottom: 0; }
+    .btn:disabled { opacity: 0.65; cursor: wait; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .status {
       min-height: 22px;
@@ -110,11 +113,17 @@
 <body>
   <div class="wrap">
     <div class="hero">
-      <h1>📥 抖音无水印解析保存（绝不跳 App）</h1>
-      <p>后台静默解开 v.douyin.com 短链，彻底避开 iOS 强跳抖音 App！直接在这里出 1080P 无水印视频、图集原图、实况视频与背景原声，一键进网页版抓评论区图片和视频。</p>
+      <h1>📦 全网无水印保存工具箱（绝不跳 App）</h1>
+      <p>后台静默解短链，Edge / Safari 通用！支持强制触发 iPhone 下载弹窗与一键唤起「存储视频到相册」系统菜单。</p>
+      <div class="pills">
+        <span class="pill">🎵 抖音视频/图集/评论</span>
+        <span class="pill">📕 小红书原图/实况/视频</span>
+        <span class="pill">📺 B站封面/无水印MP4</span>
+        <span class="pill">🐦 推特X 4K图/视频</span>
+      </div>
     </div>
 
-    <textarea id="raw" placeholder="粘贴整段抖音分享口令（无需删汉字），例如：&#10;6.84 复制打开抖音，看看【某某的作品】 https://v.douyin.com/xxxxx/ ..."></textarea>
+    <textarea id="raw" placeholder="直接粘贴整段分享口令或链接（无需删汉字）：&#10;· 抖音：https://v.douyin.com/...&#10;· 小红书：http://xhslink.com/...&#10;· B站：https://b23.tv/...&#10;· 推特/X：https://x.com/.../status/..."></textarea>
 
     <button class="btn pink" id="pasteGo" type="button">📋 一键读取剪贴板并无水印解析</button>
     <div class="row" style="margin-top:0;margin-bottom:10px;">
@@ -126,11 +135,10 @@
     <div id="result"></div>
 
     <div class="tip">
-      <b>💡 收藏到 Edge 首页的 2 步极速用法：</b><br/>
-      1. 抖音里点 <b>分享 → 复制链接</b>（什么汉字都不用删）<br/>
-      2. 打开 Edge 点本页 → 点粉色按钮 <b>「一键读取剪贴板并无水印解析」</b>：<br/>
-      · <b>主视频 / 图集 / 实况</b> 会直接显示在下面（完全不跳抖音 App！）<br/>
-      · 想存 <b>评论区图片 / 评论区视频</b>：点解析结果里的 <b>「💬 去网页版抓评论区素材」</b>（自动桌面版永不跳 App），往下刷评论后点右下角 <b>「⬇️ 无水印保存」</b> 即可！
+      <b>💡 iPhone Edge 怎么把视频真正存进相册？</b><br/>
+      1. 优先点粉色 <b>「📲 一键存到相册」</b>：拉取完会自动弹出 iOS 系统共享菜单 → 点 <b>存储视频 / 存储图像</b> 直接进相册！<br/>
+      2. 或者点绿色 <b>「📥 直接下载 MP4 文件」</b>：强制弹出 Edge 原生「下载」栏，下载完成后点 Edge 右下角 <code>≡ → 下载</code> → 共享 → <b>存储视频</b>！<br/>
+      3. 图片可直接 <b>长按上方预览图 → 存储到“照片”</b>。
     </div>
   </div>
 
@@ -139,6 +147,7 @@
       var rawEl = document.getElementById("raw");
       var stEl = document.getElementById("status");
       var resEl = document.getElementById("result");
+      var isLocalLan = /^192\.168\.|^10\.|^127\.|^localhost/i.test(location.hostname);
 
       function setStatus(msg, isErr) {
         stEl.textContent = msg || "";
@@ -149,13 +158,15 @@
         return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
-      function extractDouyinUrl(text) {
+      function extractMediaUrl(text) {
         if (!text) return "";
         var s = String(text).trim();
-        var m = s.match(/https?:\/\/(?:v\.douyin\.com|www\.douyin\.com|m\.douyin\.com|www\.iesdouyin\.com|iesdouyin\.com)[^\s"'<>，。！？、）)】]*/i);
+        var m = s.match(/https?:\/\/(?:v\.douyin\.com|www\.douyin\.com|m\.douyin\.com|www\.iesdouyin\.com|iesdouyin\.com|xhslink\.com|www\.xiaohongshu\.com|b23\.tv|www\.bilibili\.com|m\.bilibili\.com|x\.com|twitter\.com|fxtwitter\.com)[^\s"'<>，。！？、）)】]*/i);
         if (m) return m[0];
         var m2 = s.match(/https?:\/\/[^\s"'<>，。！？、）)】]+/i);
         if (m2) return m2[0];
+        var bv = s.match(/\b(BV[0-9A-Za-z]{10})\b/);
+        if (bv) return "https://www.bilibili.com/video/" + bv[1];
         var idM = s.match(/\b(\d{18,20})\b/);
         if (idM) return "https://www.iesdouyin.com/share/video/" + idM[1] + "/";
         return "";
@@ -187,6 +198,52 @@
         cb();
       }
 
+      function buildProxyDlUrl(mediaUrl, fn, mode, ref) {
+        return "./api/media-dl?mode=" + encodeURIComponent(mode || "dl") +
+          "&fn=" + encodeURIComponent(fn || "media.mp4") +
+          (ref ? "&ref=" + encodeURIComponent(ref) : "") +
+          "&url=" + encodeURIComponent(mediaUrl);
+      }
+
+      function saveToAlbum(mediaUrl, fn, mime, ref, btn) {
+        if (btn) { btn.disabled = true; btn.textContent = "正在拉取文件…"; }
+        var fetchUrl = isLocalLan ? buildProxyDlUrl(mediaUrl, fn, "share", ref) : mediaUrl;
+        fetch(fetchUrl, { mode: "cors" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.blob();
+          })
+          .then(function (blob) {
+            var file = new File([blob], fn, { type: blob.type || mime });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              if (btn) { btn.disabled = false; btn.textContent = "📲 一键存到相册"; }
+              return navigator.share({ files: [file], title: fn }).catch(function () {});
+            }
+            // 不支持 Web Share 文件时，直接触发附件下载
+            var bUrl = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = bUrl;
+            a.download = fn;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(bUrl); }, 8000);
+            if (btn) { btn.disabled = false; btn.textContent = "✅ 已触发下载"; }
+          })
+          .catch(function () {
+            if (btn) { btn.disabled = false; btn.textContent = "📲 一键存到相册"; }
+            if (isLocalLan) {
+              // 局域网直走强制附件下载（Content-Disposition: attachment）弹出 Edge 原生下载栏
+              location.href = buildProxyDlUrl(mediaUrl, fn, "dl", ref);
+            } else {
+              setStatus("⚠️ 当前 5G 静态页受跨域限制无法直接封包，请用「连家里 Wi-Fi 19889/dy」触发真下载弹窗，或点下方「新页打开」后在 Edge 点右下角 ≡ → 分享 → 存储到文件！", true);
+              window.open(mediaUrl, "_blank");
+            }
+          });
+      }
+
+      var platNames = { douyin: "🎵 抖音", xiaohongshu: "📕 小红书", bilibili: "📺 B站", twitter: "🐦 推特/X" };
+
       function renderResult(data) {
         if (!data || !data.ok) {
           resEl.innerHTML = "";
@@ -194,13 +251,15 @@
           return;
         }
         var html = "";
+        var pTag = platNames[data.platform] || "📦 媒体";
+        var idSlug = (data.platform || "media") + "_" + (data.awemeId || Date.now());
 
         if (data.author || data.desc || data.awemeId) {
           html += '<div class="card">' +
-            '<div class="ctitle">' + esc(data.author ? "@" + data.author : "抖音作品 #" + (data.awemeId || "")) + '</div>' +
+            '<div class="ctitle">' + esc(pTag) + ' · ' + esc(data.author ? "@" + data.author : "#" + (data.awemeId || "")) + '</div>' +
             (data.desc ? '<div class="cmeta">' + esc(data.desc) + '</div>' : '') +
             '<div class="row">' +
-              (data.webUrl ? '<a class="btn pink sm" href="' + esc(data.webUrl) + '" rel="noreferrer">💬 去网页版抓评论区图/视频 →</a>' : '') +
+              (data.platform === "douyin" && data.webUrl ? '<a class="btn pink sm" href="' + esc(data.webUrl) + '" rel="noreferrer">💬 去网页版抓评论区图/视频 →</a>' : '') +
               (data.shareUrl ? '<a class="btn ghost sm" href="' + esc(data.shareUrl) + '" rel="noreferrer">在 Edge 内打开原页</a>' : '') +
             '</div>' +
           '</div>';
@@ -209,12 +268,17 @@
         if (Array.isArray(data.videos) && data.videos.length) {
           for (var i = 0; i < data.videos.length; i++) {
             var v = data.videos[i];
+            var vFn = idSlug + "_" + (i + 1) + ".mp4";
+            var dlHref = isLocalLan ? buildProxyDlUrl(v.url, vFn, "dl", v.referer || "") : v.url;
             html += '<div class="card">' +
               '<div class="ctitle">🎬 ' + esc(v.label || "无水印视频") + '</div>' +
-              (i === 0 ? '<video class="prev" controls playsinline preload="metadata" referrerpolicy="no-referrer"' + (data.cover ? ' poster="' + esc(data.cover) + '"' : '') + ' src="' + esc(v.url) + '"></video>' : '') +
+              (i === 0 ? '<video class="prev" controls playsinline preload="metadata" referrerpolicy="no-referrer"' + (data.cover ? ' poster="' + esc(data.cover) + '"' : '') + ' src="' + esc(isLocalLan && v.referer ? buildProxyDlUrl(v.url, vFn, "share", v.referer) : v.url) + '"></video>' : '') +
               '<div class="row">' +
-                '<a class="btn pink sm" href="' + esc(v.url) + '" target="_blank" rel="noreferrer">新页打开存相册</a>' +
-                '<button class="btn ghost sm" type="button" data-cp="' + esc(v.url) + '">复制无水印直链</button>' +
+                '<button class="btn pink sm" type="button" data-share="' + esc(v.url) + '" data-fn="' + esc(vFn) + '" data-mime="video/mp4" data-ref="' + esc(v.referer || "") + '">📲 一键存到相册</button>' +
+                (isLocalLan
+                  ? '<a class="btn green sm" href="' + esc(dlHref) + '">📥 直接下载 MP4 文件</a>'
+                  : '<a class="btn blue sm" href="' + esc(v.url) + '" target="_blank" rel="noreferrer">新页播放</a>') +
+                '<button class="btn ghost sm" type="button" data-cp="' + esc(v.url) + '">复制直链</button>' +
               '</div>' +
             '</div>';
           }
@@ -224,12 +288,14 @@
           html += '<div class="grid">';
           for (var j = 0; j < data.images.length; j++) {
             var im = data.images[j];
+            var iFn = idSlug + "_" + (j + 1) + ".jpg";
+            var lFn = idSlug + "_live_" + (j + 1) + ".mp4";
             html += '<div class="card" style="margin-bottom:0;">' +
-              '<img class="prev" style="max-height:170px;" referrerpolicy="no-referrer" src="' + esc(im.url) + '" alt="原图" />' +
+              '<img class="prev" style="max-height:175px;" referrerpolicy="no-referrer" src="' + esc(im.url) + '" alt="原图" />' +
               '<div class="cmeta">' + esc(im.label || ("第 " + (j + 1) + " 张")) + '</div>' +
               '<div class="row">' +
-                '<a class="btn pink sm" href="' + esc(im.url) + '" target="_blank" rel="noreferrer">存原图</a>' +
-                (im.liveUrl ? '<a class="btn green sm" href="' + esc(im.liveUrl) + '" target="_blank" rel="noreferrer">存实况</a>' : '') +
+                '<button class="btn pink sm" style="min-width:80px;" type="button" data-share="' + esc(im.url) + '" data-fn="' + esc(iFn) + '" data-mime="image/jpeg" data-ref="">📲 存原图</button>' +
+                (im.liveUrl ? '<button class="btn green sm" style="min-width:80px;" type="button" data-share="' + esc(im.liveUrl) + '" data-fn="' + esc(lFn) + '" data-mime="video/mp4" data-ref="">存实况</button>' : '') +
               '</div>' +
             '</div>';
           }
@@ -239,10 +305,13 @@
         if (Array.isArray(data.audios) && data.audios.length) {
           for (var k = 0; k < data.audios.length; k++) {
             var au = data.audios[k];
+            var aFn = idSlug + "_bgm.mp3";
             html += '<div class="card">' +
               '<div class="ctitle">🎵 ' + esc(au.label || "背景原声") + '</div>' +
               '<div class="row">' +
-                '<a class="btn green sm" href="' + esc(au.url) + '" target="_blank" rel="noreferrer">打开原声</a>' +
+                (isLocalLan
+                  ? '<a class="btn green sm" href="' + esc(buildProxyDlUrl(au.url, aFn, "dl", "")) + '">📥 下载原声 MP3</a>'
+                  : '<a class="btn green sm" href="' + esc(au.url) + '" target="_blank" rel="noreferrer">打开原声</a>') +
                 '<button class="btn ghost sm" type="button" data-cp="' + esc(au.url) + '">复制链接</button>' +
               '</div>' +
             '</div>';
@@ -251,28 +320,34 @@
 
         if (!((data.videos && data.videos.length) || (data.images && data.images.length))) {
           html += '<div class="card">' +
-            '<div class="ctitle">✅ 已解开短链（绝不跳抖音 App！）</div>' +
-            '<div class="cmeta">该作品需要页面内动态加载视频流，直接点上方「在 Edge 内打开原页」或「去网页版抓评论区图/视频」，进入后点右下角 <b>⬇️ 无水印保存</b> 按钮即可提取！</div>' +
+            '<div class="ctitle">✅ 已解开短链（绝不跳 App！）</div>' +
+            '<div class="cmeta">该作品需要网页内动态渲染流，点上方「在 Edge 内打开原页」或「去网页版抓评论区图/视频」，进入后点右下角 <b>⬇️ 无水印保存</b> 按钮即可！</div>' +
           '</div>';
         }
 
         resEl.innerHTML = html;
+        var shs = resEl.querySelectorAll("[data-share]");
+        for (var si = 0; si < shs.length; si++) {
+          shs[si].addEventListener("click", function () {
+            saveToAlbum(this.getAttribute("data-share"), this.getAttribute("data-fn"), this.getAttribute("data-mime"), this.getAttribute("data-ref"), this);
+          });
+        }
         var cps = resEl.querySelectorAll("[data-cp]");
         for (var ci = 0; ci < cps.length; ci++) {
           cps[ci].addEventListener("click", function () {
             copyText(this.getAttribute("data-cp"), this);
           });
         }
-        setStatus("✅ 解析完成！已避开跳转抖音 App，下方可直接无水印保存", false);
+        setStatus("✅ " + pTag + " 解析完成！点「📲 一键存到相册」或「📥 直接下载 MP4 文件」保存", false);
       }
 
       function resolveInput(text) {
-        var url = extractDouyinUrl(text);
+        var url = extractMediaUrl(text);
         if (!url) {
-          setStatus("没找到抖音链接，请先在抖音点「分享 → 复制链接」再试", true);
+          setStatus("没找到可解析链接，请粘贴抖音 / 小红书 / B站 / 推特X 的分享口令", true);
           return;
         }
-        setStatus("⏳ 正在后台静默解析短链（不跳抖音 App）…", false);
+        setStatus("⏳ 正在后台静默解析（绝不跳 App）…", false);
         resEl.innerHTML = "";
         fetch("./api/dy-resolve?url=" + encodeURIComponent(url), { cache: "no-store" })
           .then(function (r) {
@@ -281,35 +356,20 @@
           })
           .then(renderResult)
           .catch(function (err) {
-            setStatus("解析接口暂不可用（" + err.message + "）。若在 5G 下使用，请确认小火箭已开启「抖音无水印原画」模块和 HTTPS 解密。", true);
+            setStatus("解析接口暂不可用（" + err.message + "）。若在 5G 下使用，请确认小火箭已开启「全网无水印保存」模块与 HTTPS 解密。", true);
           });
       }
 
-      document.getElementById("openBox").addEventListener("click", function () {
-        resolveInput(rawEl.value);
-      });
-
+      document.getElementById("openBox").addEventListener("click", function () { resolveInput(rawEl.value); });
       document.getElementById("clearBtn").addEventListener("click", function () {
-        rawEl.value = "";
-        resEl.innerHTML = "";
-        setStatus("");
-        rawEl.focus();
+        rawEl.value = ""; resEl.innerHTML = ""; setStatus(""); rawEl.focus();
       });
-
       document.getElementById("pasteGo").addEventListener("click", function () {
-        if (rawEl.value.trim()) {
-          resolveInput(rawEl.value);
-          return;
-        }
+        if (rawEl.value.trim()) { resolveInput(rawEl.value); return; }
         if (navigator.clipboard && navigator.clipboard.readText) {
           navigator.clipboard.readText().then(function (txt) {
-            if (!txt) {
-              setStatus("剪贴板是空的，请长按上方输入框手动粘贴", true);
-              rawEl.focus();
-              return;
-            }
-            rawEl.value = txt;
-            resolveInput(txt);
+            if (!txt) { setStatus("剪贴板是空的，请长按上方输入框手动粘贴", true); rawEl.focus(); return; }
+            rawEl.value = txt; resolveInput(txt);
           }).catch(function () {
             setStatus("Edge 拦截了自动读剪贴板，请长按上方输入框粘贴后点蓝色「解析上方输入框」按钮", true);
             rawEl.focus();
@@ -319,9 +379,8 @@
           rawEl.focus();
         }
       });
-
       rawEl.addEventListener("input", function () {
-        var u = extractDouyinUrl(rawEl.value);
+        var u = extractMediaUrl(rawEl.value);
         if (u) setStatus("已识别链接：" + u + "（点下方按钮立即无水印解析）", false);
       });
     })();
