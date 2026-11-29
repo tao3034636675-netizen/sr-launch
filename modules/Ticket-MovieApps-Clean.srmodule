@@ -1,0 +1,18 @@
+#!name=票务抢票极速版（大麦 / 猫眼 / 淘票票）
+#!desc=抢演唱会票、买电影票秒进选座页：清理大麦开屏欢迎页（已剔除冲突的 amdc.m.taobao.com）、猫眼广告横幅图与淘票票开屏广告接口；严守 100% 不碰锁座、排队与付款通道！
+#!category=去广告
+#!date=2026-11-29
+
+[URL Rewrite]
+# 淘票票开屏与广告查询
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.(?:queryadvertise|queryloadingbanner)\/ - reject
+
+[Map Local]
+# 大麦开屏欢迎页（零碰 amdc，零碰抢票下单接口）
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.home\.welcome data-type=text data="{}" header="Content-Type:application/json"
+
+# 猫眼电影广告图
+^https?:\/\/p0\.pipi\.cn\/adAdmin\/\w+\.(?:jpg|png) data-type=tiny-gif
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com, p0.pipi.cn

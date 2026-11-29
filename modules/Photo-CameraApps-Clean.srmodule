@@ -1,0 +1,27 @@
+#!name=拍照修图 App 去开屏催充（美图秀秀 / 黄油相机 / 醒图 / 轻颜）
+#!desc=打开直接拍照修图：拦截美图秀秀开屏与推广统计域、黄油相机广告位以及醒图/轻颜纯广告上报（严守绝不碰相机滤镜素材下载与抖音主通道）！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 美图秀秀纯广告与统计域 ===
+DOMAIN-SUFFIX,gg.meitu.com,REJECT
+DOMAIN-SUFFIX,tuiguang.meitu.com,REJECT
+DOMAIN-SUFFIX,adui.tg.meitu.com,REJECT
+DOMAIN-SUFFIX,rabbit.tg.meitu.com,REJECT
+DOMAIN-SUFFIX,dc.meitustat.com,REJECT
+DOMAIN-SUFFIX,mdc.meitustat.com,REJECT
+DOMAIN-SUFFIX,rabbit.meitustat.com,REJECT
+
+[URL Rewrite]
+# 美图秀秀开屏
+^https?:\/\/mea\.meitudata\.com\/kaiping - reject
+
+# 黄油相机开屏与广告位
+^https?:\/\/api4\.bybutter\.com\/v\d\/app\/placements\/\d\/advertisements - reject
+
+[Map Local]
+^https?:\/\/adui\.tg\.meitu\.com data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% mea.meitudata.com, adui.tg.meitu.com, api4.bybutter.com

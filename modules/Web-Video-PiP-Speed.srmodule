@@ -1,0 +1,12 @@
+#!name=网页视频自由倍速 (0.75x~3x) + 一键 iPhone 画中画
+#!desc=Edge / Safari 通用视频外挂：在主流网页视频与海外看剧站右下角注入极简「⚡ 倍速 / 画中画」悬浮控制条，支持 0.75x / 1x / 1.25x / 1.5x / 2x / 2.5x / 3x 自由变速，以及一键开启 iPhone 原生画中画小窗（切回微信照样悬浮播放），并解除网页禁止画中画属性！与看番底座、Safari 增强、YouTube 合一 100% 互斥零冲突。
+#!category=视频增强
+#!date=2026-11-29
+
+[Script]
+Video-PiP-Req = type=http-request, pattern=^https?:\/\/(?:www\.bilibili\.com\/(?:video|bangumi)\/|v\.qq\.com\/|m\.v\.qq\.com\/|www\.iqiyi\.com\/|m\.iqiyi\.com\/|v\.youku\.com\/|m\.youku\.com\/|www\.mgtv\.com\/|m\.mgtv\.com\/|vimeo\.com\/|www\.dailymotion\.com\/|www\.twitch\.tv\/|m\.twitch\.tv\/|www\.acfun\.cn\/|m\.acfun\.cn\/|www\.ixigua\.com\/|www\.iyf\.tv\/|www\.yfsp\.tv\/|www\.duonaovod\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|flv|webm)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/video-pip-req.js, timeout=5
+
+Video-PiP-Resp = type=http-response, pattern=^https?:\/\/(?:www\.bilibili\.com\/(?:video|bangumi)\/|v\.qq\.com\/|m\.v\.qq\.com\/|www\.iqiyi\.com\/|m\.iqiyi\.com\/|v\.youku\.com\/|m\.youku\.com\/|www\.mgtv\.com\/|m\.mgtv\.com\/|vimeo\.com\/|www\.dailymotion\.com\/|www\.twitch\.tv\/|m\.twitch\.tv\/|www\.acfun\.cn\/|m\.acfun\.cn\/|www\.ixigua\.com\/|www\.iyf\.tv\/|www\.yfsp\.tv\/|www\.duonaovod\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|flv|webm)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/video-pip-speed.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% www.bilibili.com, v.qq.com, m.v.qq.com, www.iqiyi.com, m.iqiyi.com, v.youku.com, m.youku.com, www.mgtv.com, m.mgtv.com, vimeo.com, www.dailymotion.com, www.twitch.tv, m.twitch.tv, www.acfun.cn, m.acfun.cn, www.ixigua.com, www.iyf.tv, www.yfsp.tv, www.duonaovod.com

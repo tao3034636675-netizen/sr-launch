@@ -1,0 +1,11 @@
+#!name=网页下拉自动翻页无缝拼接器（网文 / 分页长文无限加载）
+#!desc=刷笔趣阁、飘天、晋江、纵横、红袖等分页网文站时，滚到底部自动抓取并无缝拼接下一章/下一页，右下角支持一键暂停或开启，彻底告别费劲戳小小「下一页」！
+#!category=效率增强
+#!date=2026-11-29
+
+[Script]
+Web-AutoPager-Req = type=http-request, pattern=^https?:\/\/(?:www\.biquge\.co\/|m\.biquge\.co\/|www\.xbiquge\.la\/|www\.piaotia\.com\/|www\.uukanshu\.com\/|www\.23us\.so\/|www\.jjwxc\.net\/|m\.jjwxc\.net\/|www\.zongheng\.com\/|book\.zongheng\.com\/|www\.hongxiu\.com\/|www\.xxsy\.net\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+Web-AutoPager-Resp = type=http-response, pattern=^https?:\/\/(?:www\.biquge\.co\/|m\.biquge\.co\/|www\.xbiquge\.la\/|www\.piaotia\.com\/|www\.uukanshu\.com\/|www\.23us\.so\/|www\.jjwxc\.net\/|m\.jjwxc\.net\/|www\.zongheng\.com\/|book\.zongheng\.com\/|www\.hongxiu\.com\/|www\.xxsy\.net\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-autopager.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% www.biquge.co, m.biquge.co, www.xbiquge.la, www.piaotia.com, www.uukanshu.com, www.23us.so, www.jjwxc.net, m.jjwxc.net, www.zongheng.com, book.zongheng.com, www.hongxiu.com, www.xxsy.net

@@ -1,0 +1,22 @@
+#!name=网页防剪贴板劫持 & 防自动跳 App Store 盾
+#!desc=纯规则 0ms 拦截常见网页「偷塞剪贴板口令 / 一键深度链接强拉 App / 强制跳转 App Store 垃圾页」的第三方归因与深度链接 SDK（OpenInstall / LinkedME / MagicWindow / Mob / OneLink 等）；零 MITM、全浏览器与应用内 WebView 通用！
+#!category=隐私保护
+#!date=2026-11-29
+
+[Rule]
+# === 常见偷读写剪贴板做安装归因 & 网页强拉 App SDK ===
+DOMAIN-SUFFIX,openinstall.io,REJECT
+DOMAIN-SUFFIX,lkme.cc,REJECT
+DOMAIN-SUFFIX,mlink.cc,REJECT
+DOMAIN-SUFFIX,mlinks.cc,REJECT
+DOMAIN,j.mob.com,REJECT
+DOMAIN,m.mob.com,REJECT
+DOMAIN,c.mob.com,REJECT
+DOMAIN,api.share.mob.com,REJECT
+DOMAIN,data.mob.com,REJECT
+DOMAIN,go.onelink.me,REJECT
+DOMAIN,app.adjust.com,REJECT
+DOMAIN,click.linksynergy.com,REJECT
+DOMAIN,ad.doubleclick.net,REJECT
+DOMAIN-SUFFIX,deep-link.cc,REJECT
+DOMAIN-SUFFIX,ul.m.taobao.com,REJECT

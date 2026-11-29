@@ -1,0 +1,14 @@
+#!name=海外社交与社区补完（Tumblr / Threads / Bluesky / 9GAG）
+#!desc=纯规则 0ms 拦截 Tumblr、9GAG、Bluesky 与 Meta 外部像素广告追踪域，零 MITM，与 Reddit / Instagram / X 模块 100% 互补零冲突！
+#!category=海外净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN-SUFFIX,92x.tumblr.com,REJECT
+DOMAIN-SUFFIX,its-dori.tumblr.com,REJECT
+DOMAIN-SUFFIX,px.srvcs.tumblr.com,REJECT
+DOMAIN,ad.9gag.com,REJECT
+DOMAIN,metrics.9gag.com,REJECT
+DOMAIN,telemetry.bsky.app,REJECT
+DOMAIN,logging.threads.net,REJECT
+DOMAIN,an.facebook.com,REJECT

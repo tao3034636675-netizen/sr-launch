@@ -1,0 +1,31 @@
+#!name=待办专注与输入法净化（滴答清单 / 百度输入法 / 搜狗 / 讯飞）
+#!desc=清理百度输入法/搜狗输入法/讯飞语音广告与皮肤推广红点，并屏蔽滴答清单开屏广告图，打字记录待办丝滑零弹窗！
+#!category=效率增强
+#!date=2026-11-29
+
+[Rule]
+DOMAIN-SUFFIX,voiceads.cn,REJECT
+DOMAIN-SUFFIX,voiceads.com,REJECT
+DOMAIN,iflyad.bj.openstorage.cn,REJECT
+DOMAIN-SUFFIX,push-service-ios.sginput.qq.com,REJECT
+DOMAIN-KEYWORD,image.bianxianmao.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/r6\.mo\.baidu\.com\/res\/file\/advertisement\/files\/.+\.jpg - reject
+^https?:\/\/res\.mi\.baidu\.com\/imeres\/ime-res\/advertisement\/files\/.+\.jpg - reject
+^https?:\/\/mime\.baidu\.com\/v\d+\/activity\/advertisementnonrealtime - reject
+^https?:\/\/mime\.baidu\.com\/v\d+\/hotpatch\/check\?hotpatch - reject
+^https?:\/\/mime\.baidu\.com\/v\d+\/IosStart\/getStartInfo - reject
+^https?:\/\/(?:ios|android)\.sogou\.com\/[^\/]+\/sogou_input_[^\/]+\/[^\/]+\/index\.html - reject
+
+[Map Local]
+^https?:\/\/mime\.baidu\.com\/v\d+\/start_screen_ads\/list data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/mime\.baidu\.com\/sapi\/v\d+\/lccorpus\/(?:applist|pannellist) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/mime\.baidu\.com\/sapi\/v\d+\/circle\/joinedlist data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/mime\.baidu\.com\/commer\/pocket_api\/enterprise_list data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/mbd\.baidu\.com\/ccs\/v\d+\/start\/confsync\?appname=baidu_input data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/h5api\.sginput\.qq\.com\/v1\/gcenter\/ios\/homepage data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/img\.admobile\.top\/admobile-adRequest\/.*\.(?:jpg|png) data-type=text data=" "
+
+[MITM]
+hostname = %APPEND% r6.mo.baidu.com, res.mi.baidu.com, mime.baidu.com, mbd.baidu.com, ios.sogou.com, android.sogou.com, h5api.sginput.qq.com, img.admobile.top

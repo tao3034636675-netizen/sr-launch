@@ -1,0 +1,32 @@
+#!name=科技资讯 App 极简版（IT之家 / 少数派 / 36氪 / 澎湃新闻）
+#!desc=四大科技与深度资讯 App 去开屏、去信息流软文与商业广告追踪域，清爽看科技新闻零干扰！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 澎湃新闻广告域 ===
+DOMAIN,admonitor.thepaper.cn,REJECT
+DOMAIN,adpai.thepaper.cn,REJECT
+DOMAIN,imgadpai.thepaper.cn,REJECT
+DOMAIN-SUFFIX,ad.thepaper.cn,REJECT
+DOMAIN-SUFFIX,imgad.thepaper.cn,REJECT
+
+# === IT之家 & 36氪 商业统计域 ===
+DOMAIN,ad.ithome.com,REJECT
+DOMAIN,adm.ithome.com,REJECT
+DOMAIN,ad.36kr.com,REJECT
+DOMAIN,stat.36kr.com,REJECT
+
+[URL Rewrite]
+# 澎湃新闻信息流广告
+^https?:\/\/adpai\.thepaper\.cn\/.+&ad= - reject
+
+[Map Local]
+# IT之家开屏与信息流横幅接口
+^https?:\/\/napi\.ithome\.com\/api\/(?:doublerow\/getad|topmenu\/getad|slide\/getad) data-type=text data="{}" header="Content-Type:application/json"
+
+# 36氪开屏广告
+^https?:\/\/gateway\.36kr\.com\/api\/mis\/(?:ad\/|splash\/) data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% adpai.thepaper.cn, napi.ithome.com, gateway.36kr.com

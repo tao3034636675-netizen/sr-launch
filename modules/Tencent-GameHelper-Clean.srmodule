@@ -1,0 +1,23 @@
+#!name=腾讯系游戏助手去开屏（王者营地 / 掌上英雄联盟 / 和平营地 / 掌火）
+#!desc=查战绩、看攻略秒开：清理王者营地、掌上英雄联盟（掌盟）、和平营地与掌上穿越火线的开屏广告图、推广流与多余追踪，不影响登录与战绩同步！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 腾讯游戏助手纯广告与曝光域 ===
+DOMAIN,ad.game.qq.com,REJECT
+DOMAIN,ams.game.qq.com,REJECT
+DOMAIN,pingfore.qq.com,REJECT
+DOMAIN,pingma.qq.com,REJECT
+
+[URL Rewrite]
+# 掌上英雄联盟推广推荐流
+^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend - reject
+
+[Map Local]
+# 掌盟 / 王者营地 / 和平营地通用开屏广告图
+^https?:\/\/ossweb-img\.qq\.com\/upload\/adw\/image\/\d{3}\/202\d{5}\/[a-z0-9]{32}\.(?:jpg|jpeg|png) data-type=tiny-gif
+^https?:\/\/kohcamp\.qq\.com\/(?:ad\/|splash\/) data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% mlol.qt.qq.com, ossweb-img.qq.com, kohcamp.qq.com

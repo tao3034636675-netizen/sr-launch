@@ -1,0 +1,18 @@
+#!name=海外视频播客补完（SoundCloud / Vimeo / Dailymotion / Crunchyroll）
+#!desc=拦截 SoundCloud 推广音频域、Vimeo 与 Dailymotion 广告遥测域，并跳过 Crunchyroll 番剧插播广告偏移量！
+#!category=海外净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN-SUFFIX,promoted.soundcloud.com,REJECT
+DOMAIN-SUFFIX,ads.soundcloud.com,REJECT
+DOMAIN,fresnel.vimeocdn.com,REJECT
+DOMAIN,telemetry.vimeo.com,REJECT
+DOMAIN,dmxleo.dailymotion.com,REJECT
+DOMAIN,advertising.dailymotion.com,REJECT
+
+[Body Rewrite]
+http-response ^https?:\/\/beta-api\.crunchyroll\.com\/cms offset_ms":\d+ offset_ms":99999999999999
+
+[MITM]
+hostname = %APPEND% beta-api.crunchyroll.com

@@ -1,0 +1,25 @@
+#!name=出行打车住宿极简版（滴滴 / 携程 / 飞猪 / 航旅纵横）
+#!desc=日常出行四大 App 清爽去广告：滴滴出行去首页推广与活动浮窗；携程仅拦纯广告域 ma-adx.ctrip.com（严守不 MITM m.ctrip.com 避免新版本图片裂图）；飞猪去开屏与营销活动；航旅纵横去开屏与礼貌广告（已修上游 http?: 正则拼写错误），绝不碰打车叫车与买票支付！
+#!category=去广告
+#!date=2026-11-29
+
+[URL Rewrite]
+# 携程纯广告追踪域（严禁 MITM m.ctrip.com 避免 8.47+ 酒店图片无法加载）
+^https?:\/\/ma-adx\.ctrip\.com\/_ma\.gif - reject
+
+# 航旅纵横开屏与广告（已修复上游 http?: 缺失 s 的正则笔误）
+^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite - reject
+^https?:\/\/(?:discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject
+
+[Map Local]
+# 滴滴出行 App 开屏活动、推广流与营销弹窗（零外部脚本，与微信小程序版互斥）
+^https?:\/\/hd\.xiaojukeji\.com\/d data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/(?:xpget|mget) data-type=text data="{}" header="Content-Type:application/json"
+
+# 飞猪开屏与活动弹窗
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(?:allresource|predict) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% ma-adx.ctrip.com, oss.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, hd.xiaojukeji.com, ct.xiaojukeji.com, res.xiaojukeji.com, acs.m.taobao.com

@@ -1,0 +1,10 @@
+#!name=全网短链防钓鱼真实网址展开器（t.cn / bit.ly / tinyurl / url.cn）
+#!desc=点陌生短链前先看清真实落地域名！纯 JSC 静默展开 t.cn / bit.ly / tinyurl / is.gd / rb.gy / cutt.ly / url.cn 并自动剥离 utm 等追踪参数，弹出安全预览页确认后再前往！
+#!category=安全隐私
+#!date=2026-11-29
+
+[Script]
+ShortLink-Expand = type=http-request, pattern=^https?:\/\/(?:t\.cn|bit\.ly|tinyurl\.com|is\.gd|rb\.gy|cutt\.ly|url\.cn)\/[A-Za-z0-9_-]{3,24}(?:\?.*)?$, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/shortlink-expand.js, timeout=8
+
+[MITM]
+hostname = %APPEND% t.cn, bit.ly, tinyurl.com, is.gd, rb.gy, cutt.ly, url.cn

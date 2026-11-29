@@ -1,0 +1,23 @@
+#!name=智能家居与 IoT 极简版（米家 / 小爱音箱 / 华为智慧生活 / 涂鸦）
+#!desc=打开米家控灯秒进设备首页：清理米家开屏/轮播推荐/我的页广告、小爱音箱会员催充与弹窗、小米/华为/涂鸦设备遥测统计域，绝不影响智能设备控制！
+#!category=生活净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,sdkconfig.ad.xiaomi.com,REJECT
+DOMAIN,mistat.xiaomi.com,REJECT
+DOMAIN,logservice.hicloud.com,REJECT
+DOMAIN,metrics.data.hicloud.com,REJECT
+DOMAIN,log.tuya.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/(?:info\.mina\.xiaoaisound|marketing-aibox\.v\.mitvos)\.com\/advertise(?!\/banner) - reject
+^https?:\/\/(?:info\.mina\.xiaoaisound|marketing-aibox\.v\.mitvos)\.com\/payGuide\/userCenter - reject
+
+[Map Local]
+^https?:\/\/home\.mi\.com\/cgi-op\/api\/v\d+\/recommendation\/(?:banner|carousel\/banners|myTab|openingBanner) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/home\.mi\.com\/cgi-op\/api\/v\d+\/resource\/realtime\/openingBanner data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/(?:info\.mina\.xiaoaisound|marketing-aibox\.v\.mitvos)\.com\/popup data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% home.mi.com, info.mina.xiaoaisound.com, marketing-aibox.v.mitvos.com

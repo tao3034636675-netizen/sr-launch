@@ -1,0 +1,12 @@
+#!name=网页专注阅读模式 + 自动去侧边栏（新闻 / 小说站纯净排版）
+#!desc=在网易新闻、腾讯新闻、新浪、搜狐、澎湃、观察者网及常见网文阅读站自动清除侧边栏/推荐流/打开 App 横幅，并在右下角提供「📖 专注阅读」一键排版开关（护眼暖纸色 / 暗黑可切、字号清晰舒适），与所有其他网页模块 100% 互斥！
+#!category=效率增强
+#!date=2026-11-29
+
+[Script]
+Web-Reader-Req = type=http-request, pattern=^https?:\/\/(?:www\.163\.com\/|3g\.163\.com\/|news\.qq\.com\/|xw\.qq\.com\/|news\.sina\.com\.cn\/|sina\.cn\/|www\.sohu\.com\/|m\.sohu\.com\/|www\.thepaper\.cn\/|m\.thepaper\.cn\/|www\.guancha\.cn\/|m\.guancha\.cn\/|www\.qimao\.com\/|www\.shuqi\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+
+Web-Reader-Resp = type=http-response, pattern=^https?:\/\/(?:www\.163\.com\/|3g\.163\.com\/|news\.qq\.com\/|xw\.qq\.com\/|news\.sina\.com\.cn\/|sina\.cn\/|www\.sohu\.com\/|m\.sohu\.com\/|www\.thepaper\.cn\/|m\.thepaper\.cn\/|www\.guancha\.cn\/|m\.guancha\.cn\/|www\.qimao\.com\/|www\.shuqi\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-reader-mode.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% www.163.com, 3g.163.com, news.qq.com, xw.qq.com, news.sina.com.cn, sina.cn, www.sohu.com, m.sohu.com, www.thepaper.cn, m.thepaper.cn, www.guancha.cn, m.guancha.cn, www.qimao.com, www.shuqi.com

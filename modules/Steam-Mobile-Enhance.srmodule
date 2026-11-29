@@ -1,0 +1,18 @@
+#!name=Steam 社区 & SteamDB 手机浏览优化
+#!desc=纯规则优化 Steam 商店/社区手机端访问：拦截冗余推广统计与弹窗遥测，同时将 Steam 静态图床与下载节点归类直连保底，减少商店封面转圈！
+#!category=游戏增强
+#!date=2026-11-29
+
+[Rule]
+# === 1. Steam / Valve 静态内容与下载直连保底（国区满速加载封面与补丁） ===
+DOMAIN-SUFFIX,steamcontent.com,DIRECT
+DOMAIN-SUFFIX,steamserver.net,DIRECT
+DOMAIN-SUFFIX,dl.steam.clngaa.com,DIRECT
+DOMAIN-SUFFIX,xz.pphimalayanrt.com,DIRECT
+DOMAIN-SUFFIX,st.dl.eccdnx.com,DIRECT
+DOMAIN-SUFFIX,st.dl.bscstorage.net,DIRECT
+DOMAIN-SUFFIX,st.dl.pinyuncloud.com,DIRECT
+
+# === 2. 拦截游戏媒体页常见追踪与推广分析 ===
+DOMAIN,metrics.steampowered.com,REJECT
+DOMAIN,crash.steampowered.com,REJECT

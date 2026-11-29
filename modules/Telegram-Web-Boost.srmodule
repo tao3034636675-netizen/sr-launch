@@ -1,0 +1,17 @@
+#!name=Telegram 网页预览 & 频道链接加速优化
+#!desc=纯规则 0ms（零 MITM）：完整覆盖 t.me / telegram.me / telegra.ph / telesco.pe / cdn-telegram.org 与 Telegram 官方 DC 网段（全部附带 no-resolve），手机浏览器点公开频道秒开不卡图！
+#!category=分流加速
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,t.me,PROXY
+DOMAIN,telegram.me,PROXY
+DOMAIN,telegram.dog,PROXY
+DOMAIN-SUFFIX,telesco.pe,PROXY
+DOMAIN-SUFFIX,telegra.ph,PROXY
+DOMAIN-SUFFIX,cdn-telegram.org,PROXY
+DOMAIN-SUFFIX,telegram.org,PROXY
+IP-CIDR,91.108.4.0/22,PROXY,no-resolve
+IP-CIDR,91.108.8.0/22,PROXY,no-resolve
+IP-CIDR,91.108.56.0/22,PROXY,no-resolve
+IP-CIDR,149.154.160.0/20,PROXY,no-resolve

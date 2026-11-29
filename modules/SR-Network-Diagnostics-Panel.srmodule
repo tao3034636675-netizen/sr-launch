@@ -1,0 +1,14 @@
+#!name=小火箭实时网络诊断面板（打开 http://net.check/ 秒测延迟与出口）
+#!desc=零后端纯 JSC 虚拟诊断页：装好后在手机 Edge / Safari 直接打开 http://net.check/ 或 http://sr.check/，一键并发测出海外代理出口 IP、国内直连 IP、Cloudflare 节点与 Google/GitHub/B站实时延迟！
+#!category=系统工具
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,net.check,DIRECT
+DOMAIN,sr.check,DIRECT
+
+[Script]
+SR-NetDiag-Panel = type=http-request, pattern=^https?:\/\/(?:net\.check|sr\.check)(?:\/|\/api\/probe(?:\?.*)?)?$, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/sr-net-diag.js, timeout=15
+
+[MITM]
+hostname = %APPEND% net.check, sr.check

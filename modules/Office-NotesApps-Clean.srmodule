@@ -1,0 +1,25 @@
+#!name=效率办公笔记去开屏（扫描全能王 / 印象笔记 / 有道云笔记 / 移动云盘）
+#!desc=办公记笔记打开直进正文：清理印象笔记广告横幅、扫描全能王推广上报、有道云笔记开屏广告与移动云盘开屏卡片，绝不影响文档云同步与扫描导出！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 办公笔记 & 移动云盘广告域 ===
+DOMAIN,ad.mcloud.139.com,REJECT
+DOMAIN,ad.intsig.net,REJECT
+DOMAIN,log.intsig.net,REJECT
+DOMAIN,dsp.youdao.com,REJECT
+
+[Map Local]
+# 印象笔记横幅广告
+^https?:\/\/app\.yinxiang\.com\/ads\/ data-type=text data="{}" header="Content-Type:application/json"
+
+# 移动云盘开屏与卡片广告
+^https?:\/\/mcmm\.caiyun\.feixin\.10086\.cn(?::80)?\/mcmm\/api\/(?:IAdvert|v\d\/getAdverts) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos data-type=text data="{}" header="Content-Type:application/json"
+
+# 扫描全能王推广横幅
+^https?:\/\/api\.intsig\.net\/(?:ad\/|splash\/) data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% app.yinxiang.com, mcmm.caiyun.feixin.10086.cn, ad.mcloud.139.com, api.intsig.net

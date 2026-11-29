@@ -1,0 +1,47 @@
+#!name=外网 Cookie 同意框 & 订阅弹窗自动秒关
+#!desc=纯规则 0ms 拦截全球 35+ 主流 Cookie 隐私同意弹窗平台（OneTrust、Cookiebot、Didomi、Quantcast、TrustArc、Sourcepoint、Osano、Usercentrics、Transcend、CookieYes、Google FundingChoices 等）与邮件订阅弹窗 SDK；零 MITM、零性能损耗、全网所有海外网站通用，绝不碰登录与支付！
+#!category=网页净化
+#!date=2026-11-29
+
+[Rule]
+# === 1. 全球主流 Cookie Consent (CMP) 弹窗脚本域 ===
+DOMAIN,cdn.cookielaw.org,REJECT
+DOMAIN,geolocation.onetrust.com,REJECT
+DOMAIN,optanon.blob.core.windows.net,REJECT
+DOMAIN,consent.cookiebot.com,REJECT
+DOMAIN,consentcdn.cookiebot.com,REJECT
+DOMAIN,sdk.privacy-center.org,REJECT
+DOMAIN,api.privacy-center.org,REJECT
+DOMAIN,cmp.quantcast.com,REJECT
+DOMAIN,quantcast.mgr.consensu.org,REJECT
+DOMAIN,consent.trustarc.com,REJECT
+DOMAIN,consent-pref.trustarc.com,REJECT
+DOMAIN,cdn.privacy-mgmt.com,REJECT
+DOMAIN,cdn.osano.com,REJECT
+DOMAIN,cmp.osano.com,REJECT
+DOMAIN,app.usercentrics.eu,REJECT
+DOMAIN,api.usercentrics.eu,REJECT
+DOMAIN,consent.transcend.io,REJECT
+DOMAIN,cdn-cookieyes.com,REJECT
+DOMAIN,log.cookieyes.com,REJECT
+DOMAIN,cdn.iubenda.com,REJECT
+DOMAIN,cs.iubenda.com,REJECT
+DOMAIN,fundingchoicesmessages.google.com,REJECT
+DOMAIN,cmp.inmobi.com,REJECT
+DOMAIN,cdn.consentmanager.net,REJECT
+DOMAIN,delivery.consentmanager.net,REJECT
+DOMAIN,consent.cmp.oath.com,REJECT
+DOMAIN,gdpr.privacymanager.io,REJECT
+DOMAIN,cdn.cookiefirst.com,REJECT
+DOMAIN,consent.cookiefirst.com,REJECT
+DOMAIN,cc.cdn.civiccomputing.com,REJECT
+DOMAIN,cmp.uniconsent.com,REJECT
+DOMAIN,cdn.evidon.com,REJECT
+DOMAIN,c.evidon.com,REJECT
+
+# === 2. 外网高频 Newsletter 邮件订阅遮罩弹窗 SDK ===
+DOMAIN,a.omappapi.com,REJECT
+DOMAIN,widget.privy.com,REJECT
+DOMAIN,load.sumo.com,REJECT
+DOMAIN,cdn.hellobar.com,REJECT
+DOMAIN,static.klaviyo.com,REJECT

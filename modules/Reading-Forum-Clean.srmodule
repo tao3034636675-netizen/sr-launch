@@ -1,0 +1,61 @@
+#!name=阅读听书 & 社区极简版（豆瓣 / 喜马拉雅 / 起点 / 七猫 / 酷安 / 什么值得买）
+#!desc=六大内容与社区常青树 App 深度净化：豆瓣去开屏与影评横幅；喜马拉雅去开屏、热搜广告与播放页推广（已移除上游 Surge 专属 jq 语法）；起点读书去开屏/书架推广/章末广告；七猫小说去专属广告域（与国产广告联盟盾 v2 零冲突）；酷安自研纯 JSC 去信息流赞助卡与开屏；什么值得买去追踪与详情推广模块！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 豆瓣广告域 ===
+DOMAIN-SUFFIX,erebor.douban.com,REJECT
+DOMAIN-SUFFIX,ad.doubanio.com,REJECT
+
+# === 喜马拉雅广告域 ===
+DOMAIN,adsehera.ximalaya.com,REJECT
+DOMAIN,adse.wsa.ximalaya.com,REJECT
+DOMAIN,adbehavior.ximalaya.com,REJECT
+DOMAIN,adbehavior.wsa.ximalaya.com,REJECT
+DOMAIN-SUFFIX,ad.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adse.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adse-v2.ximalaya.com,REJECT
+
+# === 七猫小说专属广告域（穿山甲/快手/优量汇留给国产广告联盟盾 v2 0ms 无填充） ===
+DOMAIN,cdn-new-ad.wtzw.com,REJECT
+DOMAIN,a-remad.qm989.com,REJECT
+
+# === 什么值得买广告与统计域 ===
+DOMAIN,aaid.uyunad.com,REJECT
+DOMAIN,analytics-api.smzdm.com,REJECT
+DOMAIN-SUFFIX,res-ga.smzdm.com,REJECT
+
+[URL Rewrite]
+# 豆瓣广告图与电影横幅
+^https?:\/\/img\d\.doubanio\.com\/view\/dale-online\/dale_ad\/ - reject
+^https?:\/\/frodo\.douban\.com\/api\/v2\/movie\/banner - reject
+
+# 起点读书开屏、书架广告与批量广告接口
+^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d\/client\/getsplashscreen - reject
+^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v\d\/(?:client\/iosad|bookshelf\/getad|client\/getsplashscreen|adv\/getadvlistbatch) - reject
+
+# 七猫小说专属广告配置
+^https?:\/\/api-cfg\.wtzw\.com\/v1\/(?:adv|reward|operation) - reject
+
+[Map Local]
+# 豆瓣 App 广告接口
+^https?:\/\/api\.douban\.com\/v\d\/app_ads\/ data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/api\.douban\.com\/b.*\/common_ads\? data-type=text data="{}" header="Content-Type:application/json"
+
+# 喜马拉雅热词、弹窗推广、播放页推荐广告
+^https?:\/\/(?:search|searchwsa)\.ximalaya\.com\/hub\/(?:guideWord|hotWord)V\d\/ data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/(?:mobile|mobilehera|mobwsa)\.ximalaya\.com\/(?:discovery-feed\/v\d\/scene\/listen\/refresh\?|mobile-playpage\/playpage\/recommendContentV\d\/|mobile-playpage\/playpage\/recommend\/resource\/allocation\/|business-sale-promotion-guide-mobile-web\/popup\/|subscribe\/v\d\/subscribe\/recommend\?|mobile-user\/v\d\/purchased\/recommend\/) data-type=text data="{}" header="Content-Type:application/json"
+
+# 起点读书章末广告与书架置顶推广
+^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/(?:adv|bookshelf\/getTopOperation) data-type=text data="{}" header="Content-Type:application/json"
+
+# 什么值得买详情页推荐广告模块
+^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul\? data-type=text data="{}" header="Content-Type:application/json"
+
+[Script]
+# 酷安信息流、评论区赞助卡与开屏净化（纯 JSC 自研，零外部依赖）
+Coolapk-Ad-Clean = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/(?:feed\/(?:detail|replyList)\?|main\/(?:dataList|indexV8|init)|page\/dataList\?), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/coolapk-clean.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% img*.doubanio.com, frodo.douban.com, api.douban.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, mage.if.qidian.com, magev6.if.qidian.com, api-cfg.wtzw.com, haojia.m.smzdm.com, api.coolapk.com

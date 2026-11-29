@@ -1,0 +1,17 @@
+#!name=海外流媒体体验净化（Netflix / Disney+ / Apple TV+ 去遥测）
+#!desc=配合海外节点看剧优化：纯规则 0ms 拦截 Netflix、Disney+ 与 Paramount+ 的广告归因与多余行为埋点上报（绝不碰视频流、DRM 密钥与字幕接口），减少缓冲与风控上报！
+#!category=视频增强
+#!date=2026-11-29
+
+[Rule]
+# === Netflix / Disney+ / Hulu 广告与遥测上报域（绝不碰 nflxvideo / bamgrid 正片流） ===
+DOMAIN,customerevents.netflix.com,REJECT
+DOMAIN,ichnaea.netflix.com,REJECT
+DOMAIN,nrdp.nccp.netflix.com,DIRECT
+DOMAIN,ad.disneyplus.com,REJECT
+DOMAIN,ads.disneyplus.com,REJECT
+DOMAIN,sanalytics.disneyplus.com,REJECT
+DOMAIN,ads-e-darwin.hulustream.com,REJECT
+DOMAIN,ads-v-darwin.hulustream.com,REJECT
+DOMAIN,t2.hulu.com,REJECT
+DOMAIN,metrics.hulu.com,REJECT

@@ -1,0 +1,12 @@
+#!name=网页全页高清原图嗅探器（壁纸站 / 图集 / 设计站一键存图）
+#!desc=在 Unsplash、Pexels、Wallhaven、Pixiv、ArtStation、Dribbble、Behance、花瓣、站酷、堆糖等图集壁纸站右下角注入「🖼️ 原图嗅探」抽屉，一键提取整页高清大图，支持 iOS 原生分享直存相册与复制原图直链！
+#!category=效率增强
+#!date=2026-11-29
+
+[Script]
+Web-ImgSniff-Req = type=http-request, pattern=^https?:\/\/(?:unsplash\.com\/|www\.pexels\.com\/|wallhaven\.cc\/|www\.pixiv\.net\/|www\.artstation\.com\/|dribbble\.com\/|www\.behance\.net\/|500px\.com\/|huaban\.com\/|www\.zcool\.com\.cn\/|m\.zcool\.com\.cn\/|www\.duitang\.com\/|m\.duitang\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+
+Web-ImgSniff-Resp = type=http-response, pattern=^https?:\/\/(?:unsplash\.com\/|www\.pexels\.com\/|wallhaven\.cc\/|www\.pixiv\.net\/|www\.artstation\.com\/|dribbble\.com\/|www\.behance\.net\/|500px\.com\/|huaban\.com\/|www\.zcool\.com\.cn\/|m\.zcool\.com\.cn\/|www\.duitang\.com\/|m\.duitang\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-img-sniffer.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% unsplash.com, www.pexels.com, wallhaven.cc, www.pixiv.net, www.artstation.com, dribbble.com, www.behance.net, 500px.com, huaban.com, www.zcool.com.cn, m.zcool.com.cn, www.duitang.com, m.duitang.com

@@ -1,0 +1,15 @@
+#!name=Twitch 海外游戏直播去广告与追踪优化
+#!desc=纯规则 0ms 屏蔽 Twitch 商业广告统计与第三方贴片追踪域名（fan.twitch.tv / spade.twitch.tv / amazon-adsystem 等），减轻看海外游戏直播时的广告干扰与流量消耗！
+#!category=视频增强
+#!date=2026-11-29
+
+[Rule]
+# === Twitch 广告追踪与统计上报域（保留直播视频流与聊天室） ===
+DOMAIN-SUFFIX,fan.twitch.tv,REJECT
+DOMAIN-SUFFIX,spade.twitch.tv,REJECT
+DOMAIN,countess.twitch.tv,REJECT
+DOMAIN,science.twitch.tv,REJECT
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
+DOMAIN,c.amazon-adsystem.com,REJECT
+DOMAIN,aax.amazon-adsystem.com,REJECT
+DOMAIN,mads.amazon-adsystem.com,REJECT

@@ -1,0 +1,22 @@
+#!name=海外电商纯净比价版（Amazon / eBay / AliExpress 去追踪）
+#!desc=拦截亚马逊广告联盟与弹窗推荐接口（已修上游原子组正则）、eBay 与速卖通广告追踪域，海淘比价更轻快，绝不碰购物车与结账支付！
+#!category=海外净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,mads.amazon.com,REJECT
+DOMAIN-SUFFIX,fls-na.amazon.com,REJECT
+DOMAIN-SUFFIX,fls-eu.amazon.com,REJECT
+DOMAIN-SUFFIX,unagi.amazon.com,REJECT
+DOMAIN,pulsar.ebay.com,REJECT
+DOMAIN,adservice.ebay.com,REJECT
+DOMAIN,log.aliexpress.com,REJECT
+
+[Map Local]
+^https?:\/\/(?:api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/recommend data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/(?:api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/config\/getUpdatePopupConfig data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/(?:api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/content\/widget\/(?:popup|floatingWindow) data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% api-cslp-emt.amazon.cn, api.globalstore.amazon.cn

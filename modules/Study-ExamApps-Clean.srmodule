@@ -1,0 +1,18 @@
+#!name=语言与刷题补完（多邻国 / 墨墨 / 扇贝 / 粉笔）
+#!desc=清理粉笔公考开屏与弹窗助手、多邻国遥测广告域、扇贝与墨墨背单词追踪统计域，100% 保留做题、听力和背词同步（与有道/词霸/百词斩零冲突）！
+#!category=学习效率
+#!date=2026-11-29
+
+[Rule]
+DOMAIN-SUFFIX,excess.duolingo.com,REJECT
+DOMAIN-SUFFIX,metrics.duolingo.com,REJECT
+DOMAIN,ad.shanbay.com,REJECT
+DOMAIN,metrics.shanbay.com,REJECT
+DOMAIN,log.maimemo.com,REJECT
+
+[Map Local]
+^https?:\/\/tiku\.fenbi\.com\/activity\/app\/(?:launcher|versions) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/market-api\.fenbi\.com\/iphone\/v\d+\/assistant\/entrance\/show data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% tiku.fenbi.com, market-api.fenbi.com

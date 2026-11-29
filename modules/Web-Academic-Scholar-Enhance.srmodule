@@ -1,0 +1,11 @@
+#!name=学术论文阅读增强（ResearchGate / Semantic Scholar / Google Scholar）
+#!desc=逛学术论文站一键去登录遮罩，并在右下角注入「📄 直达 PDF」与「📋 复制标题+链接」悬浮按钮（涵盖 ResearchGate / Semantic Scholar / Google Scholar / PubMed / PapersWithCode / OpenReview，与 arXiv 双语模块零冲突）！
+#!category=效率增强
+#!date=2026-11-29
+
+[Script]
+Web-Academic-Req = type=http-request, pattern=^https?:\/\/(?:www\.researchgate\.net\/|www\.semanticscholar\.org\/|scholar\.google\.com\/|pubmed\.ncbi\.nlm\.nih\.gov\/|paperswithcode\.com\/|openreview\.net\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+Web-Academic-Resp = type=http-response, pattern=^https?:\/\/(?:www\.researchgate\.net\/|www\.semanticscholar\.org\/|scholar\.google\.com\/|pubmed\.ncbi\.nlm\.nih\.gov\/|paperswithcode\.com\/|openreview\.net\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-academic-enhance.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% www.researchgate.net, www.semanticscholar.org, scholar.google.com, pubmed.ncbi.nlm.nih.gov, paperswithcode.com, openreview.net

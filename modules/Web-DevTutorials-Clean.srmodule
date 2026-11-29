@@ -1,0 +1,11 @@
+#!name=外网编程教程与文档站净化（GFG / W3Schools / Baeldung）
+#!desc=手机查代码教程神器：一键清除 GeeksforGeeks、W3Schools、Tutorialspoint、Javatpoint、Programiz、Baeldung 与 DigitalOcean 社区的满屏横幅广告与强制登录弹窗！
+#!category=网页净化
+#!date=2026-11-29
+
+[Script]
+Web-DevDocs-Req = type=http-request, pattern=^https?:\/\/(?:www\.geeksforgeeks\.org\/|www\.w3schools\.com\/|www\.tutorialspoint\.com\/|www\.javatpoint\.com\/|www\.programiz\.com\/|www\.baeldung\.com\/|www\.digitalocean\.com\/community\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+Web-DevDocs-Resp = type=http-response, pattern=^https?:\/\/(?:www\.geeksforgeeks\.org\/|www\.w3schools\.com\/|www\.tutorialspoint\.com\/|www\.javatpoint\.com\/|www\.programiz\.com\/|www\.baeldung\.com\/|www\.digitalocean\.com\/community\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-devdocs-clean.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% www.geeksforgeeks.org, www.w3schools.com, www.tutorialspoint.com, www.javatpoint.com, www.programiz.com, www.baeldung.com, www.digitalocean.com

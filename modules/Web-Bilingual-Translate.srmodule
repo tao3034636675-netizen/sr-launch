@@ -1,0 +1,12 @@
+#!name=网页一键中英双语对照翻译（小火箭版沉浸式翻译）
+#!desc=Edge / Safari 逛海外开发者文档、技术博客与论文站（Apple Dev / MDN / React / Next.js / Node.js / Python / Rust / Go / TypeScript / web.dev / HackerNews / dev.to / HuggingFace / arXiv）时，右下角提供「🌐 双语对照」开关，点一下每段英文下方自动插入柔和中文译文，保留代码块原样，严守零碰 Claude / OpenAI / Gemini 登录与聊天域！
+#!category=效率增强
+#!date=2026-11-29
+
+[Script]
+Web-Bilingual-Req = type=http-request, pattern=^https?:\/\/(?:developer\.apple\.com\/|developer\.mozilla\.org\/|nextjs\.org\/|react\.dev\/|nodejs\.org\/|docs\.python\.org\/|news\.ycombinator\.com\/|dev\.to\/|huggingface\.co\/|arxiv\.org\/|web\.dev\/|www\.rust-lang\.org\/|go\.dev\/|www\.typescriptlang\.org\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|pdf)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+
+Web-Bilingual-Resp = type=http-response, pattern=^https?:\/\/(?:developer\.apple\.com\/|developer\.mozilla\.org\/|nextjs\.org\/|react\.dev\/|nodejs\.org\/|docs\.python\.org\/|news\.ycombinator\.com\/|dev\.to\/|huggingface\.co\/|arxiv\.org\/|web\.dev\/|www\.rust-lang\.org\/|go\.dev\/|www\.typescriptlang\.org\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|pdf)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-bilingual-translate.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% developer.apple.com, developer.mozilla.org, nextjs.org, react.dev, nodejs.org, docs.python.org, news.ycombinator.com, dev.to, huggingface.co, arxiv.org, web.dev, www.rust-lang.org, go.dev, www.typescriptlang.org

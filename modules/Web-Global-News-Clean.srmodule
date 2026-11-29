@@ -1,0 +1,18 @@
+#!name=海外主流新闻站净化（BBC / Reuters / CNN / Guardian / TechRadar）
+#!desc=拦截海外主流新闻媒体广告与推荐流追踪（BBC / CNN / Reuters / Guardian / TechRadar / ArsTechnica / Engadget），并清除粘性视频广告与 Taboola/Outbrain 垃圾推荐，与登录墙清理模块 100% 互斥！
+#!category=网页净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN-SUFFIX,visualscience.external.bbc.co.uk,REJECT
+DOMAIN-SUFFIX,customad.cnn.com,REJECT
+DOMAIN-SUFFIX,gdyn.cnn.com,REJECT
+DOMAIN-SUFFIX,metrics.cnn.com,REJECT
+DOMAIN,ophan.theguardian.com,REJECT
+
+[Script]
+Web-GlobalNews-Req = type=http-request, pattern=^https?:\/\/(?:www\.bbc\.com\/|www\.bbc\.co\.uk\/|www\.reuters\.com\/|www\.cnn\.com\/|edition\.cnn\.com\/|www\.theguardian\.com\/|www\.techradar\.com\/|arstechnica\.com\/|www\.engadget\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+Web-GlobalNews-Resp = type=http-response, pattern=^https?:\/\/(?:www\.bbc\.com\/|www\.bbc\.co\.uk\/|www\.reuters\.com\/|www\.cnn\.com\/|edition\.cnn\.com\/|www\.theguardian\.com\/|www\.techradar\.com\/|arstechnica\.com\/|www\.engadget\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-globalnews-clean.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% www.bbc.com, www.bbc.co.uk, www.reuters.com, www.cnn.com, edition.cnn.com, www.theguardian.com, www.techradar.com, arstechnica.com, www.engadget.com

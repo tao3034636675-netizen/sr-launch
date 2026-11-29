@@ -1,0 +1,22 @@
+#!name=播客与有声电台净化（小宇宙 / 蜻蜓 FM / 荔枝）
+#!desc=听播客必备极简版：去掉小宇宙开屏广告（已剔除上游误杀搜索与分类的规则）、蜻蜓 FM 开屏广告域、荔枝广告与上报域，纯净听播客零干扰！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === 蜻蜓 FM 广告域 ===
+DOMAIN,ad.qingting.fm,REJECT
+DOMAIN,adlaunch.qingting.fm,REJECT
+DOMAIN,ad-cdn.qingting.fm,REJECT
+
+# === 荔枝 FM 广告域 ===
+DOMAIN,ad.lizhi.fm,REJECT
+DOMAIN,ads.lizhi.fm,REJECT
+DOMAIN,log.lizhi.fm,REJECT
+
+[Map Local]
+# 小宇宙仅拦截开屏 flash（保留搜索、AI、分类与全部播客节目正常加载！）
+^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash data-type=text data="{}" header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% api.xiaoyuzhoufm.com

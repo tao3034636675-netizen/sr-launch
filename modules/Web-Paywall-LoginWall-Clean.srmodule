@@ -1,0 +1,21 @@
+#!name=外网登录墙 & 订阅遮罩清理（Quora / Pinterest / 外媒文章）
+#!desc=拦截全球主流付费墙/订阅遮罩 SDK（Piano / Tinypass / Pelcro / Zephr），并自动清除 Quora、Pinterest、NYTimes、Wired、TheVerge、Forbes 等外网强制登录弹窗并解锁页面滚动；与护眼暗黑模块 100% 互斥零冲突！
+#!category=网页净化
+#!date=2026-11-29
+
+[Rule]
+# 全球外媒主流订阅弹窗 / 软付费墙 SDK 域
+DOMAIN-SUFFIX,tinypass.com,REJECT
+DOMAIN-SUFFIX,piano.io,REJECT
+DOMAIN-SUFFIX,pelcro.com,REJECT
+DOMAIN-SUFFIX,zephr.com,REJECT
+DOMAIN-SUFFIX,evolok.net,REJECT
+DOMAIN-SUFFIX,cxense.com,REJECT
+
+[Script]
+Web-Wall-Req = type=http-request, pattern=^https?:\/\/(?:www\.quora\.com\/|www\.pinterest\.com\/|www\.nytimes\.com\/|www\.bloomberg\.com\/|www\.economist\.com\/|www\.wsj\.com\/|www\.ft\.com\/|www\.wired\.com\/|www\.theverge\.com\/|techcrunch\.com\/|www\.forbes\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+
+Web-Wall-Resp = type=http-response, pattern=^https?:\/\/(?:www\.quora\.com\/|www\.pinterest\.com\/|www\.nytimes\.com\/|www\.bloomberg\.com\/|www\.economist\.com\/|www\.wsj\.com\/|www\.ft\.com\/|www\.wired\.com\/|www\.theverge\.com\/|techcrunch\.com\/|www\.forbes\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-wall-clean.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% www.quora.com, www.pinterest.com, www.nytimes.com, www.bloomberg.com, www.economist.com, www.wsj.com, www.ft.com, www.wired.com, www.theverge.com, techcrunch.com, www.forbes.com

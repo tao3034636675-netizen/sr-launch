@@ -1,0 +1,15 @@
+#!name=防外网强制跳转残缺中文站（维基自动简中 + 文档语言标准化）
+#!desc=纯 URL Rewrite 0ms 重定向（零脚本零冲突）：访问中文维基百科自动锁定大陆简体中文（zh-cn），不再出现港台繁体混排；同时阻止 MDN、Microsoft Learn 等技术文档被强跳繁中页！
+#!category=效率增强
+#!date=2026-11-29
+
+[URL Rewrite]
+# 中文维基百科自动锁定大陆简体中文 (/wiki/ -> /zh-cn/)
+^https?:\/\/zh\.(?:m\.)?wikipedia\.org\/wiki\/(.+) https://zh.m.wikipedia.org/zh-cn/$1 302
+
+# MDN / Microsoft Learn 繁中强跳自动标准化为简体中文
+^https?:\/\/developer\.mozilla\.org\/zh-TW\/(.+) https://developer.mozilla.org/zh-CN/$1 302
+^https?:\/\/learn\.microsoft\.com\/zh-tw\/(.+) https://learn.microsoft.com/zh-cn/$1 302
+
+[MITM]
+hostname = %APPEND% zh.wikipedia.org, zh.m.wikipedia.org, developer.mozilla.org, learn.microsoft.com

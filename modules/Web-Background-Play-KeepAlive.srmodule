@@ -1,0 +1,11 @@
+#!name=网页视频/音频后台播放防暂停守护（Page Visibility 伪装）
+#!desc=手机切后台或锁屏听网页公开课、播客、有声书和音乐站（网易云/QQ音乐网页版、喜马拉雅、小宇宙、中国大学MOOC、Coursera、Udemy、TED、SoundCloud）时，伪装前台可见防止自动暂停！
+#!category=效率增强
+#!date=2026-11-29
+
+[Script]
+Web-BgPlay-Req = type=http-request, pattern=^https?:\/\/(?:music\.163\.com\/|y\.music\.163\.com\/|y\.qq\.com\/|www\.ximalaya\.com\/|m\.ximalaya\.com\/|www\.xiaoyuzhoufm\.com\/|open\.163\.com\/|www\.icourse163\.org\/|www\.coursera\.org\/|www\.edx\.org\/|www\.udemy\.com\/|www\.ted\.com\/|soundcloud\.com\/|m\.soundcloud\.com\/|podcasts\.apple\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+Web-BgPlay-Resp = type=http-response, pattern=^https?:\/\/(?:music\.163\.com\/|y\.music\.163\.com\/|y\.qq\.com\/|www\.ximalaya\.com\/|m\.ximalaya\.com\/|www\.xiaoyuzhoufm\.com\/|open\.163\.com\/|www\.icourse163\.org\/|www\.coursera\.org\/|www\.edx\.org\/|www\.udemy\.com\/|www\.ted\.com\/|soundcloud\.com\/|m\.soundcloud\.com\/|podcasts\.apple\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-bg-play.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% music.163.com, y.music.163.com, y.qq.com, www.ximalaya.com, m.ximalaya.com, www.xiaoyuzhoufm.com, open.163.com, www.icourse163.org, www.coursera.org, www.edx.org, www.udemy.com, www.ted.com, soundcloud.com, m.soundcloud.com, podcasts.apple.com

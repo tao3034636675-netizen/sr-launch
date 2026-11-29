@@ -1,0 +1,11 @@
+#!name=老旧网站字体美化 & 舒适行距排版器（NGA / Chiphell / 吾爱破解等）
+#!desc=专为字号过小、没做手机适配的老牌极客/数码/游戏论坛（NGA / 虎扑论坛 / Chiphell / 吾爱破解 / Stage1 / 恩山 / Hostloc / 远景）优化苹方字体、行距防溢出，右下角一键切换标准/舒适/大字号！
+#!category=效率增强
+#!date=2026-11-29
+
+[Script]
+Web-Typo-Req = type=http-request, pattern=^https?:\/\/(?:bbs\.nga\.cn\/|nga\.178\.com\/|bbs\.hupu\.com\/|www\.chiphell\.com\/|www\.52pojie\.cn\/|bbs\.saraba1st\.com\/|www\.right\.com\.cn\/|www\.hostloc\.com\/|www\.koolcenter\.com\/|bbs\.pcbeta\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+Web-Typo-Resp = type=http-response, pattern=^https?:\/\/(?:bbs\.nga\.cn\/|nga\.178\.com\/|bbs\.hupu\.com\/|www\.chiphell\.com\/|www\.52pojie\.cn\/|bbs\.saraba1st\.com\/|www\.right\.com\.cn\/|www\.hostloc\.com\/|www\.koolcenter\.com\/|bbs\.pcbeta\.com\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-typography.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% bbs.nga.cn, nga.178.com, bbs.hupu.com, www.chiphell.com, www.52pojie.cn, bbs.saraba1st.com, www.right.com.cn, www.hostloc.com, www.koolcenter.com, bbs.pcbeta.com

@@ -1,0 +1,25 @@
+#!name=海外社区去广告（Reddit 去 Promoted 推广 + Instagram 净化）
+#!desc=挂海外节点刷社区必备：Reddit 通过自研纯 JSC 脚本实时过滤信息流与评论区全部 Promoted 推广帖（同时关闭 NSFW 强制遮挡提示）；Instagram 拦截广告日志与商业推广埋点接口（不触碰私信、动态加载与视频播放），与 X/YouTube/TikTok 凑齐海外社交全家桶！
+#!category=去广告
+#!date=2026-11-29
+
+[Rule]
+# === Reddit & Instagram 纯广告/商业追踪域 ===
+DOMAIN,alb.reddit.com,REJECT
+DOMAIN,w3-reporting.reddit.com,REJECT
+DOMAIN,events.reddit.com,REJECT
+DOMAIN,graph.instagram.com,DIRECT
+DOMAIN,ad.instagram.com,REJECT
+DOMAIN,ads.instagram.com,REJECT
+
+[URL Rewrite]
+# Instagram 商业广告拉取与曝光回传接口（仅精准拦截广告路径，不影响刷图与 Reels）
+^https?:\/\/i\.instagram\.com\/api\/v1\/ads\/ - reject
+^https?:\/\/i\.instagram\.com\/api\/v1\/feed\/injected_reels_media\/ - reject
+
+[Script]
+# Reddit GraphQL 推广帖 (AdPost / AdMetadataCell / commentsPageAds) 精准过滤（纯 JSC 自研）
+Reddit-Ad-Clean = type=http-response, pattern=^https?:\/\/gql(?:-fed)?\.reddit\.com, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/reddit-clean.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com, i.instagram.com

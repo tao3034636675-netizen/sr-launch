@@ -1,0 +1,21 @@
+#!name=Edge / 浏览器搜索净化（百度 / 必应 / Google 去推广广告）
+#!desc=专为手机 Edge / Safari 打造：彻底清除百度（手机/桌面）、必应（cn/www.bing.com）与 Google 搜索结果里的「广告 / 推广 / 赞助」卡片及百度强跳 App 弹窗，仅处理 HTML 搜索结果页，静态资源 0ms 跳过，与 Safari 防强跳模块 100% 互斥零冲突！
+#!category=网页净化
+#!date=2026-11-29
+
+[Rule]
+# 屏蔽百度与必应搜索推广点击追踪域（绝不碰正常搜索建议与百科）
+DOMAIN,eclick.baidu.com,REJECT
+DOMAIN,a.baidu.com,REJECT
+DOMAIN,bzclk.baidu.com,REJECT
+DOMAIN,cpro.baidu.com,REJECT
+DOMAIN,cpro.baidustatic.com,REJECT
+DOMAIN,bat.bing.com,REJECT
+
+[Script]
+Search-Clean-Req = type=http-request, pattern=^https?:\/\/(?:www\.baidu\.com\/s\b|m\.baidu\.com\/s\b|cn\.bing\.com\/search\b|www\.bing\.com\/search\b|www\.google\.com\/search\b)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/search-clean-req.js, timeout=5
+
+Search-Clean-Resp = type=http-response, pattern=^https?:\/\/(?:www\.baidu\.com\/s\b|m\.baidu\.com\/s\b|cn\.bing\.com\/search\b|www\.bing\.com\/search\b|www\.google\.com\/search\b)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/search-clean.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% www.baidu.com, m.baidu.com, cn.bing.com, www.bing.com, www.google.com

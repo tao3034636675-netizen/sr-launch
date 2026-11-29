@@ -1,0 +1,21 @@
+#!name=视频剪辑与相机进阶版（剪映 / B612 / 无他相机 / 必剪）
+#!desc=屏蔽无他相机广告树与缓存、B612/Snow 商业推广统计与剪映纯广告子域，严守绝不碰滤镜素材下载与抖音主通道（与美图/醒图/轻颜模块零冲突）！
+#!category=生活净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN,ad.b612kaji.com,REJECT
+DOMAIN,log.b612kaji.com,REJECT
+DOMAIN,ad.snow.me,REJECT
+DOMAIN,analytics.snow.me,REJECT
+DOMAIN,ad.capcut.com,REJECT
+DOMAIN,bcut-log.bilibili.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/res-release\.wuta-cam\.com\/json\/ads_component_cache - reject
+
+[Map Local]
+^https?:\/\/api-release\.wuta-cam\.com\/ad_tree data-type=text data=" "
+
+[MITM]
+hostname = %APPEND% api-release.wuta-cam.com, res-release.wuta-cam.com

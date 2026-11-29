@@ -1,0 +1,32 @@
+#!name=场景分流保底模块（国服游戏直连 + 海外流媒体加速）
+#!desc=纯规则 0ms 场景分流增强包（零 MITM）：保障国服热门游戏（三角洲行动 / 腾讯游戏 / 网易游戏 / 米哈游国服 / Steam 国区下载）100% 强制直连不绕路不丢包，同时为海外主流流媒体（Netflix / Disney+ / Spotify / Hulu / HBO Max）提供清晰独立分流兜底；严守绝不触碰 AI 域名，完整保留主配置美国家宽 AI 专属路由！
+#!category=分流加速
+#!date=2026-11-29
+
+[Rule]
+# === 1. 国服游戏 & 高频游戏社区强制直连（防错走代理高延迟/丢包） ===
+DOMAIN-SUFFIX,df.qq.com,DIRECT
+DOMAIN-SUFFIX,deltaforce.qq.com,DIRECT
+DOMAIN-SUFFIX,zzzmap.com,DIRECT
+DOMAIN-SUFFIX,game.qq.com,DIRECT
+DOMAIN-SUFFIX,wegame.com.cn,DIRECT
+DOMAIN-SUFFIX,mihoyo.com,DIRECT
+DOMAIN-SUFFIX,miyoushe.com,DIRECT
+DOMAIN-SUFFIX,kurogames.com,DIRECT
+DOMAIN-SUFFIX,hypergryph.com,DIRECT
+DOMAIN-SUFFIX,nie.netease.com,DIRECT
+DOMAIN-SUFFIX,steamcontent.com,DIRECT
+DOMAIN-SUFFIX,steamserver.net,DIRECT
+
+# === 2. 海外主流流媒体稳定走代理（绝不触碰 AI 域名，不覆盖主配置家宽路由） ===
+DOMAIN-SUFFIX,netflix.com,PROXY
+DOMAIN-SUFFIX,nflxvideo.net,PROXY
+DOMAIN-SUFFIX,nflximg.net,PROXY
+DOMAIN-SUFFIX,disneyplus.com,PROXY
+DOMAIN-SUFFIX,bamgrid.com,PROXY
+DOMAIN-SUFFIX,spotify.com,PROXY
+DOMAIN-SUFFIX,scdn.co,PROXY
+DOMAIN-SUFFIX,hulu.com,PROXY
+DOMAIN-SUFFIX,hbomax.com,PROXY
+DOMAIN-SUFFIX,max.com,PROXY
+DOMAIN-SUFFIX,crunchyroll.com,PROXY

@@ -1,0 +1,11 @@
+#!name=网页文章/表格一键复制 Markdown 源码（喂 AI 神器）
+#!desc=逛知乎、少数派、掘金、InfoQ、微软/GitHub 文档、百度百科、BWiki、萌娘百科时，右下角一键把整篇文章与 HTML 数据表格转为干净的 Markdown 复制到剪贴板，直接喂给 AI 分析超省心！
+#!category=效率增强
+#!date=2026-11-29
+
+[Script]
+Web-MdExport-Req = type=http-request, pattern=^https?:\/\/(?:www\.zhihu\.com\/|zhuanlan\.zhihu\.com\/|sspai\.com\/post\/|juejin\.cn\/post\/|www\.infoq\.cn\/|cloud\.tencent\.com\/developer\/|developer\.aliyun\.com\/article\/|learn\.microsoft\.com\/|docs\.github\.com\/|baike\.baidu\.com\/|wiki\.biligame\.com\/|moegirl\.org\.cn\/|zh\.moegirl\.org\.cn\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/html-identity-req.js, timeout=5
+Web-MdExport-Resp = type=http-response, pattern=^https?:\/\/(?:www\.zhihu\.com\/|zhuanlan\.zhihu\.com\/|sspai\.com\/post\/|juejin\.cn\/post\/|www\.infoq\.cn\/|cloud\.tencent\.com\/developer\/|developer\.aliyun\.com\/article\/|learn\.microsoft\.com\/|docs\.github\.com\/|baike\.baidu\.com\/|wiki\.biligame\.com\/|moegirl\.org\.cn\/|zh\.moegirl\.org\.cn\/)(?!.*\.(?:js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|ico|json|mp4|m3u8|ts|pdf|zip)(?:\?|$)), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/web-md-export.js, requires-body=true, max-size=2097152, timeout=10
+
+[MITM]
+hostname = %APPEND% www.zhihu.com, zhuanlan.zhihu.com, sspai.com, juejin.cn, www.infoq.cn, cloud.tencent.com, developer.aliyun.com, learn.microsoft.com, docs.github.com, baike.baidu.com, wiki.biligame.com, moegirl.org.cn, zh.moegirl.org.cn

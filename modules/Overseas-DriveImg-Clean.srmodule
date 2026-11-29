@@ -1,0 +1,18 @@
+#!name=海外网盘 & 图床去诱导弹窗盾（Mega / MediaFire / Imgur / Gofile）
+#!desc=纯规则 0ms（零 MITM）：封杀海外网盘与图床下载页常用的 PopAds / PopCash / PropellerAds / ExoClick / Adsterra / Clickadu 等诱导跳转与倒计时垃圾弹窗联盟！
+#!category=海外净化
+#!date=2026-11-29
+
+[Rule]
+DOMAIN-SUFFIX,popads.net,REJECT
+DOMAIN-SUFFIX,popcash.net,REJECT
+DOMAIN-SUFFIX,propellerads.com,REJECT
+DOMAIN-SUFFIX,exoclick.com,REJECT
+DOMAIN-SUFFIX,juicyads.com,REJECT
+DOMAIN-SUFFIX,trafficjunky.net,REJECT
+DOMAIN-SUFFIX,adsterra.com,REJECT
+DOMAIN-SUFFIX,clickadu.com,REJECT
+DOMAIN-SUFFIX,hilltopads.net,REJECT
+DOMAIN,metrics.imgur.com,REJECT
+DOMAIN,p.imgur.com,REJECT
+DOMAIN,ad.mediafire.com,REJECT
