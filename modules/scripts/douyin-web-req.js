@@ -26,21 +26,11 @@
     return;
   }
 
-  var url = String(req.url || "");
-  var isPcDouyin = /^https?:\/\/www\.douyin\.com\/(?!share\/)/i.test(url);
-
   var headers = {};
   for (var h in srcHeaders) {
-    var lh = h.toLowerCase();
-    if (lh === "accept-encoding") continue;
-    if (isPcDouyin && (lh === "user-agent" || lh === "sec-ch-ua-mobile" || lh === "sec-ch-ua-platform")) {
-      continue;
-    }
+    if (h.toLowerCase() === "accept-encoding") continue;
     headers[h] = srcHeaders[h];
   }
   headers["Accept-Encoding"] = "identity";
-  if (isPcDouyin) {
-    headers["User-Agent"] = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15";
-  }
   $done({ headers: headers });
 })();
