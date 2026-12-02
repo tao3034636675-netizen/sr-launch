@@ -1,0 +1,43 @@
+#!name=B站 (哔哩哔哩) 深度去广告（小火箭纯 JSC 原生修复版）
+#!desc=彻底替代失效的第三方 Surge jq 版模块！内置强制拦截 B站 API 域 QUIC (UDP/443) 防止绕过 HTTPS 解密 + 100% 纯 iOS JSC 清理开屏广告(锁1年不拉新)、首页推荐流广告、竖屏 Story 广告、播放页/动态页/搜索页/评论区置顶 gRPC Protobuf 广告、青少年弹窗、直播间带货浮窗与顶底栏推广！绝不碰 bilivideo.com 4K 视频流！
+#!category=视频增强
+#!date=2026-12-02
+
+[Rule]
+# 关键：仅对 B站 API / gRPC 域名禁 QUIC (UDP/443)，防止被主配置 bilibili.com DIRECT 放行 UDP 导致 MITM 失效（绝不碰 bilivideo.com 视频流！）
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,app.bilibili.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,api.bilibili.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,grpc.biliapi.net)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,api.live.bilibili.com)),REJECT
+
+# 屏蔽 B站绕过 MITM 的备用域名、纯广告子域与 P2P 穿透
+DOMAIN,api.biliapi.com,REJECT
+DOMAIN,app.biliapi.com,REJECT
+DOMAIN,api.biliapi.net,REJECT
+DOMAIN,app.biliapi.net,REJECT
+DOMAIN-SUFFIX,ad.bilibili.com,REJECT
+DOMAIN-SUFFIX,adcommon.bilibili.com,REJECT
+DOMAIN-SUFFIX,cm.game.bilibili.com,REJECT
+DOMAIN-SUFFIX,track.biligame.bilibili.com,REJECT
+DOMAIN,adtrack.qianwen.com,REJECT
+DOMAIN,ad-api.morefreegame.com,REJECT
+AND,((DOMAIN-SUFFIX,chat.bilibili.com),(OR,((DOMAIN-KEYWORD,stun),(DOMAIN-KEYWORD,tracker)))),REJECT
+
+[Map Local]
+# 直播间购物小黄车 / 直播大卡广告 / 活动弹窗 / 满意度调研 / 开屏视频直链
+^https?:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v\d\/ecommerce-user\/get_shopping_info\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ap[ip]\.bilibili\.com\/x\/(?:resource\/(?:top\/activity|patch\/tab(?:\/v2)?)|vip\/ads\/materials)\? data-type=text data="{"code":-404,"message":"-404","ttl":1,"data":null}" header="Content-Type:application/json"
+^https?:\/\/api\.bilibili\.com\/pgc\/activity\/deliver data-type=text data="{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}" header="Content-Type:application/json"
+^https?:\/\/api\.bilibili\.com\/x\/(?:v2\/dm\/qoe\/show|mengqi\/v\d\/resource)\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/upos-sz-static\.bilivideo\.com\/ssaxcode\/\w{2}\/\w{2}\/\w{32}-1-SPLASH data-type=text data=" "
+
+[Script]
+# 1. B站全系 JSON 接口去开屏、首页推荐流、竖屏 Story、搜索热词、顶底栏、我的页、番剧页与直播间（纯 JSC，零 jq 依赖）
+Bilibili-JSON-Clean = type=http-response, pattern=^https?:\/\/(?:app\.bilibili\.com\/x\/(?:v\d\/(?:splash\/(?:list|show|brand\/list|event\/list2)|feed\/index(?:\/story)?|search\/square|account\/(?:mine(?:\/ipad)?|myinfo))|resource\/show\/(?:tab\/v\d|skin))|api\.bilibili\.com\/pgc\/(?:page\/(?:bangumi|cinema\/tab|channel)|view\/v2\/app\/season)|api\.live\.bilibili\.com\/xlive\/app-room\/v\d\/index\/getInfoByRoom)\?, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/bilibili-json-clean.js, requires-body=true, max-size=2097152, timeout=10
+
+# 2. B站全系 gRPC Protobuf 去播放页广告、评论区置顶广告、动态广告、搜索广告、弹幕互动广告与青少年弹窗（自带纯 JS TextDecoder & gzip）
+Bilibili-Proto-Clean = type=http-response, pattern=^https?:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.(?:app\.(?:dynamic\.v\d\.Dynamic\/DynAll|interface\.v\d\.Teenagers\/ModeStatus|view(?:unite)?\.v\d\.View\/(?:View|ViewProgress))|community\.service\.dm\.v\d\.DM\/DmView|main\.community\.reply\.v\d\.Reply\/MainList|polymer\.app\.search\.v\d\.Search\/SearchAll)$, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/bilibili-proto-clean.js, requires-body=true, binary-body-mode=true, max-size=4194304, timeout=10
+
+[MITM]
+hostname = %APPEND% app.bilibili.com, api.bilibili.com, grpc.biliapi.net, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, upos-sz-static.bilivideo.com

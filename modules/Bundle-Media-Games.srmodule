@@ -1,9 +1,24 @@
-#!name=【合集3】影音短剧 + 直播漫画 + 游戏社区总包（17合1）
-#!desc=一键装齐 17 套娱乐净化：番茄/红果短剧 + 爱优腾芒 + 韩剧TV/人人视频 + Netflix/Disney+/Hulu + 斗鱼/虎牙/B站直播 + Twitch + 网易云/QQ/Spotify/酷狗/酷我/汽水 + 小宇宙/蜻蜓/荔枝 + B站漫画/快看/漫画人 + 禁漫v6 + 微信读书/晋江/书旗/纵横 + 小黑盒/TapTap/贴吧/NGA/虎扑 + 米游社/库街区/森空岛 + 王者/掌盟/和平营地 + Steam优化 + SoundCloud/Crunchyroll！
+#!name=【合集3】影音短剧 + B站 + 直播漫画 + 游戏社区总包（18合1）
+#!desc=一键装齐 18 套娱乐净化：B站小火箭纯JSC深度去广告 + 番茄/红果短剧 + 爱优腾芒 + 韩剧TV/人人视频 + Netflix/Disney+/Hulu + 斗鱼/虎牙/B站直播 + Twitch + 网易云/QQ/Spotify/酷狗/酷我/汽水 + 小宇宙/蜻蜓/荔枝 + B站漫画/快看/漫画人 + 禁漫v6 + 微信读书/晋江/书旗/纵横 + 小黑盒/TapTap/贴吧/NGA/虎扑 + 米游社/库街区/森空岛 + 王者/掌盟/和平营地 + Steam优化 + SoundCloud/Crunchyroll！
 #!category=精选合集
 #!date=2026-11-29
 
 [Rule]
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,app.bilibili.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,api.bilibili.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,grpc.biliapi.net)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,api.live.bilibili.com)),REJECT
+DOMAIN,api.biliapi.com,REJECT
+DOMAIN,app.biliapi.com,REJECT
+DOMAIN,api.biliapi.net,REJECT
+DOMAIN,app.biliapi.net,REJECT
+DOMAIN-SUFFIX,ad.bilibili.com,REJECT
+DOMAIN-SUFFIX,adcommon.bilibili.com,REJECT
+DOMAIN-SUFFIX,cm.game.bilibili.com,REJECT
+DOMAIN-SUFFIX,track.biligame.bilibili.com,REJECT
+DOMAIN,adtrack.qianwen.com,REJECT
+DOMAIN,ad-api.morefreegame.com,REJECT
+AND,((DOMAIN-SUFFIX,chat.bilibili.com),(OR,((DOMAIN-KEYWORD,stun),(DOMAIN-KEYWORD,tracker)))),REJECT
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,api-access.pangolin-sdk-toutiao.com)),REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
@@ -272,6 +287,12 @@ DOMAIN,advertising.dailymotion.com,REJECT
 ^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend - reject
 
 [Map Local]
+^https?:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v\d\/ecommerce-user\/get_shopping_info\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ap[ip]\.bilibili\.com\/x\/(?:resource\/(?:top\/activity|patch\/tab(?:\/v2)?)|vip\/ads\/materials)\? data-type=text data="{"code":-404,"message":"-404","ttl":1,"data":null}" header="Content-Type:application/json"
+^https?:\/\/api\.bilibili\.com\/pgc\/activity\/deliver data-type=text data="{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}" header="Content-Type:application/json"
+^https?:\/\/api\.bilibili\.com\/x\/(?:v2\/dm\/qoe\/show|mengqi\/v\d\/resource)\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/upos-sz-static\.bilivideo\.com\/ssaxcode\/\w{2}\/\w{2}\/\w{32}-1-SPLASH data-type=text data=" "
 ^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api(?:\/v\d)?\/show data-type=text data="{}" header="Content-Type:application/json"
 ^https?:\/\/iface2\.iqiyi\.com\/ivos\/interact\/video\/data\? data-type=text data="{}" header="Content-Type:application/json"
 ^https?:\/\/iface2\.iqiyi\.com\/video\/3\.0\/v_interface_proxy\? data-type=text data="{}" header="Content-Type:application/json"
@@ -313,10 +334,12 @@ DOMAIN,advertising.dailymotion.com,REJECT
 http-response ^https?:\/\/beta-api\.crunchyroll\.com\/cms offset_ms":\d+ offset_ms":99999999999999
 
 [Script]
+Bilibili-JSON-Clean = type=http-response, pattern=^https?:\/\/(?:app\.bilibili\.com\/x\/(?:v\d\/(?:splash\/(?:list|show|brand\/list|event\/list2)|feed\/index(?:\/story)?|search\/square|account\/(?:mine(?:\/ipad)?|myinfo))|resource\/show\/(?:tab\/v\d|skin))|api\.bilibili\.com\/pgc\/(?:page\/(?:bangumi|cinema\/tab|channel)|view\/v2\/app\/season)|api\.live\.bilibili\.com\/xlive\/app-room\/v\d\/index\/getInfoByRoom)\?, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/bilibili-json-clean.js, requires-body=true, max-size=2097152, timeout=10
+Bilibili-Proto-Clean = type=http-response, pattern=^https?:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.(?:app\.(?:dynamic\.v\d\.Dynamic\/DynAll|interface\.v\d\.Teenagers\/ModeStatus|view(?:unite)?\.v\d\.View\/(?:View|ViewProgress))|community\.service\.dm\.v\d\.DM\/DmView|main\.community\.reply\.v\d\.Reply\/MainList|polymer\.app\.search\.v\d\.Search\/SearchAll)$, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/bilibili-proto-clean.js, requires-body=true, binary-body-mode=true, max-size=4194304, timeout=10
 JMComic-App-NoAds = type=http-request, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/jmcomic-api-noads.js, pattern=^https?:\/\/(www\.)?(cdn[a-z0-9-]+\.(cc|net|club|me|org|vip|xyz)|(18comic|jmcomic|jm-comic|jm18c|comic18j|jmapp)[a-z0-9.-]*)\/(v[0-9]+\/)?(ad_content_all|advertise_all|advertise|ad_content)(\?.*)?$, timeout=5, enable=true
 JMComic-Web-Req = type=http-request, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/jmcomic-req.js, pattern=^https?:\/\/(www\.)?(jmapp[0-9]*\.cc|18comic[0-9]*\.(vip|org|ink|biz|tw)|jmcomic[0-9]*\.(me|cc|asia)|jmcomic-zzz\.(one|org)|jmcomicvv\.site|jm-uu\.cc|jm-comic[0-9]*\.cc|jm18c-[a-z0-9]+\.(org|net|cc|vip|club)|comic18j-[a-z0-9]+\.(cc|me|com|work))\/(?!(cdn-cgi|media|static|templates|ajax)\/)(?!.*\.(js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|otf|ico|json|mp4|m3u8|ts)(\?|$)), timeout=5, enable=true
 JMComic-Web-NoAds = type=http-response, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/jmcomic-noads.js, pattern=^https?:\/\/(www\.)?(jmapp[0-9]*\.cc|18comic[0-9]*\.(vip|org|ink|biz|tw)|jmcomic[0-9]*\.(me|cc|asia)|jmcomic-zzz\.(one|org)|jmcomicvv\.site|jm-uu\.cc|jm-comic[0-9]*\.cc|jm18c-[a-z0-9]+\.(org|net|cc|vip|club)|comic18j-[a-z0-9]+\.(cc|me|com|work))\/(?!(cdn-cgi|media|static|templates|ajax)\/)(?!.*\.(js|css|jpg|jpeg|png|webp|gif|svg|woff|woff2|ttf|otf|ico|json|mp4|m3u8|ts)(\?|$)), requires-body=true, max-size=-1, timeout=10, enable=true
 HeyBox-Feed-Clean = type=http-response, pattern=^https?:\/\/api\.xiaoheihe\.cn\/bbs\/app\/feeds\/news, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/game-community-clean.js, requires-body=true, timeout=10
 
 [MITM]
-hostname = %APPEND% api-access.pangolin-sdk-toutiao.com, act.vip.iqiyi.com, iface2.iqiyi.com, acs.youku.com, gfp.veta.naver.com, api.hanju.koudaibaobao.com, api.rr.tv, daoyu.sdo.com, staticlive.douyucdn.cn, rtbapi.douyucdn.cn, capi.douyucdn.cn, cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, live-ads.huya.com, api.live.bilibili.com, interface*.music.163.com, ipv4.music.163.com, y.gtimg.cn, music.y.qq.com, *-spclient.spotify.com, spclient.wg.spotify.com, audiobookpay.kuwo.cn, api.xiaoyuzhoufm.com, manga.bilibili.com, api.kkmh.com, mangaapi.manhuaren.com, jmapp3.cc, *.jmapp3.cc, jmapp.cc, jmapp2.cc, jmapp4.cc, 18comic.vip, *.18comic.vip, 18comic.org, *.18comic.org, 18comic.ink, *.18comic.ink, 18comic.biz, *.18comic.biz, jmcomic.me, *.jmcomic.me, jmcomic1.me, *.jmcomic1.me, jmcomic.asia, *.jmcomic.asia, jmcomic-zzz.one, *.jmcomic-zzz.one, jmcomic-zzz.org, *.jmcomic-zzz.org, jmcomicvv.site, *.jmcomicvv.site, jm-uu.cc, *.jm-uu.cc, jm-comic.cc, *.jm-comic.cc, jm-comic1.cc, *.jm-comic1.cc, jm-comic2.cc, *.jm-comic2.cc, jm-comic3.cc, *.jm-comic3.cc, jm18c-dfg.org, *.jm18c-dfg.org, comic18j-rita.cc, *.comic18j-rita.cc, comic18j-rita.me, *.comic18j-rita.me, comic18j-bubu.com, *.comic18j-bubu.com, comic18j-fufi.com, *.comic18j-fufi.com, comic18j-kiki.com, *.comic18j-kiki.com, comic18j-susu.com, *.comic18j-susu.com, comic18j-ada.work, *.comic18j-ada.work, cdnbtd.cc, www.cdnbtd.cc, cdnutc.cc, www.cdnutc.cc, cdngwc.net, www.cdngwc.net, cdngwc.club, www.cdngwc.club, cdnutc.me, www.cdnutc.me, cdnhjk.net, www.cdnhjk.net, cdngwc.cc, www.cdngwc.cc, sq.sljkj.com, ocean.shuqireader.com, img-tailor.11222.cn, message.shuqireader.com, ios.jjwxc.com, i.weread.qq.com, api.xiaoheihe.cn, api.taptapdada.com, tiebac.baidu.com, c.tieba.baidu.com, games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, ngabbs.com, bbs.nga.cn, nga.178.com, bbs-api.miyoushe.com, mlol.qt.qq.com, ossweb-img.qq.com, kohcamp.qq.com, beta-api.crunchyroll.com
+hostname = %APPEND% app.bilibili.com, api.bilibili.com, grpc.biliapi.net, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, upos-sz-static.bilivideo.com, api-access.pangolin-sdk-toutiao.com, act.vip.iqiyi.com, iface2.iqiyi.com, acs.youku.com, gfp.veta.naver.com, api.hanju.koudaibaobao.com, api.rr.tv, daoyu.sdo.com, staticlive.douyucdn.cn, rtbapi.douyucdn.cn, capi.douyucdn.cn, cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, live-ads.huya.com, interface*.music.163.com, ipv4.music.163.com, y.gtimg.cn, music.y.qq.com, *-spclient.spotify.com, spclient.wg.spotify.com, audiobookpay.kuwo.cn, api.xiaoyuzhoufm.com, manga.bilibili.com, api.kkmh.com, mangaapi.manhuaren.com, jmapp3.cc, *.jmapp3.cc, jmapp.cc, jmapp2.cc, jmapp4.cc, 18comic.vip, *.18comic.vip, 18comic.org, *.18comic.org, 18comic.ink, *.18comic.ink, 18comic.biz, *.18comic.biz, jmcomic.me, *.jmcomic.me, jmcomic1.me, *.jmcomic1.me, jmcomic.asia, *.jmcomic.asia, jmcomic-zzz.one, *.jmcomic-zzz.one, jmcomic-zzz.org, *.jmcomic-zzz.org, jmcomicvv.site, *.jmcomicvv.site, jm-uu.cc, *.jm-uu.cc, jm-comic.cc, *.jm-comic.cc, jm-comic1.cc, *.jm-comic1.cc, jm-comic2.cc, *.jm-comic2.cc, jm-comic3.cc, *.jm-comic3.cc, jm18c-dfg.org, *.jm18c-dfg.org, comic18j-rita.cc, *.comic18j-rita.cc, comic18j-rita.me, *.comic18j-rita.me, comic18j-bubu.com, *.comic18j-bubu.com, comic18j-fufi.com, *.comic18j-fufi.com, comic18j-kiki.com, *.comic18j-kiki.com, comic18j-susu.com, *.comic18j-susu.com, comic18j-ada.work, *.comic18j-ada.work, cdnbtd.cc, www.cdnbtd.cc, cdnutc.cc, www.cdnutc.cc, cdngwc.net, www.cdngwc.net, cdngwc.club, www.cdngwc.club, cdnutc.me, www.cdnutc.me, cdnhjk.net, www.cdnhjk.net, cdngwc.cc, www.cdngwc.cc, sq.sljkj.com, ocean.shuqireader.com, img-tailor.11222.cn, message.shuqireader.com, ios.jjwxc.com, i.weread.qq.com, api.xiaoheihe.cn, api.taptapdada.com, tiebac.baidu.com, c.tieba.baidu.com, games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, ngabbs.com, bbs.nga.cn, nga.178.com, bbs-api.miyoushe.com, mlol.qt.qq.com, ossweb-img.qq.com, kohcamp.qq.com, beta-api.crunchyroll.com
