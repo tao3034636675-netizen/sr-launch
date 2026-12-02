@@ -4,142 +4,158 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <title>全网无水印保存工具箱（抖音 / 小红书 / B站 / 推特X）</title>
+  <title>无水印保存 · 抖音 / 小红书 / B站 / X</title>
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #f5f6fa;
+      --border: rgba(15, 23, 42, 0.08);
+      --text: #1c1c1e;
+      --sub: #6e6e73;
+      --accent: #fe2c55;
+      --blue: #007aff;
+      --green: #16a34a;
+      --danger: #dc2626;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --surface-2: #2c2c2e;
+        --border: rgba(255, 255, 255, 0.11);
+        --text: #f5f5f7;
+        --sub: #98989d;
+        --blue: #0a84ff;
+        --green: #30d158;
+        --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-      background: #070b14;
-      color: #f1f5f9;
-      padding: calc(18px + env(safe-area-inset-top, 0px)) 15px calc(44px + env(safe-area-inset-bottom, 0px));
-      display: flex;
-      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(44px + env(safe-area-inset-bottom, 0px));
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { width: 100%; max-width: 500px; }
-    .hero {
-      background: linear-gradient(145deg, #111827, #1e1b4b);
-      border: 1px solid rgba(254, 44, 85, 0.35);
-      border-radius: 20px;
-      padding: 18px 16px;
-      margin-bottom: 12px;
+    .wrap { max-width: 560px; margin: 0 auto; }
+    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+    .top h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .top p { margin: 2px 0 0; font-size: 12.5px; color: var(--sub); }
+    .back-link {
+      text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--blue);
+      background: var(--surface); border: 1px solid var(--border); padding: 7px 11px; border-radius: 999px; white-space: nowrap;
     }
-    .hero h1 { margin: 0 0 6px; font-size: 18.5px; color: #fff; }
-    .hero p { margin: 0; font-size: 12.6px; color: #94a3b8; line-height: 1.55; }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .pill { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.09); color: #e2e8f0; }
-    textarea {
-      width: 100%;
-      min-height: 94px;
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 16px;
-      padding: 13px;
-      font-size: 14px;
-      line-height: 1.5;
-      outline: none;
-      resize: vertical;
-      margin-bottom: 10px;
-      -webkit-appearance: none;
-    }
-    textarea:focus { border-color: #fe2c55; box-shadow: 0 0 0 3px rgba(254, 44, 85, 0.18); }
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      margin-bottom: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-    .btn.pink { background: linear-gradient(135deg, #fe2c55, #e11d48); box-shadow: 0 8px 22px rgba(254, 44, 85, 0.32); }
-    .btn.blue { background: linear-gradient(135deg, #2563eb, #0284c7); }
-    .btn.green { background: linear-gradient(135deg, #10b981, #059669); }
-    .btn.ghost { background: rgba(255, 255, 255, 0.09); color: #e2e8f0; font-size: 13px; padding: 10px 12px; }
-    .btn.sm { width: auto; flex: 1; min-width: 120px; padding: 10px 12px; font-size: 13px; margin-bottom: 0; }
-    .btn:disabled { opacity: 0.65; cursor: wait; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .status {
-      min-height: 22px;
-      font-size: 13px;
-      color: #38bdf8;
-      text-align: center;
-      margin: 4px 0 12px;
-      line-height: 1.45;
-      word-break: break-all;
-    }
-    .status.err { color: #fb7185; }
     .card {
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
     }
-    .ctitle { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 6px; line-height: 1.4; }
-    .cmeta { font-size: 12.5px; color: #94a3b8; line-height: 1.5; margin-bottom: 8px; word-break: break-word; }
+    .input-wrap { position: relative; }
+    textarea {
+      width: 100%; min-height: 88px; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      font-size: 15px; line-height: 1.45; outline: none; resize: none; -webkit-appearance: none;
+    }
+    textarea:focus { border-color: var(--accent); background: var(--surface); }
+    .hint-auto { font-size: 12px; color: var(--sub); margin: 6px 2px 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      flex: 1; min-width: 110px; border: 0; border-radius: 12px; padding: 12px 14px;
+      font-size: 14.5px; font-weight: 700; color: #fff; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
+      transition: transform .1s, opacity .1s;
+    }
+    .btn:active { transform: scale(0.985); opacity: .9; }
+    .btn:disabled { opacity: .6; cursor: wait; }
+    .btn.primary { background: var(--accent); }
+    .btn.green { background: var(--green); }
+    .btn.blue { background: var(--blue); }
+    .btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
+    .btn.sm { padding: 10px 12px; font-size: 13px; min-width: 92px; }
+    .status {
+      min-height: 20px; font-size: 13px; font-weight: 600; color: var(--blue);
+      text-align: center; margin: 2px 0 12px; line-height: 1.45; word-break: break-word;
+    }
+    .status.err { color: var(--danger); }
+    .status.ok { color: var(--green); }
+    .meta-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .author { font-size: 15px; font-weight: 700; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--sub); }
+    .desc { font-size: 13px; color: var(--sub); line-height: 1.5; margin-bottom: 10px; word-break: break-word; }
     video.prev, img.prev {
-      width: 100%;
-      max-height: 360px;
-      border-radius: 12px;
-      background: #020617;
-      display: block;
-      object-fit: contain;
-      margin-bottom: 8px;
+      width: 100%; max-height: 380px; border-radius: 12px; background: #000;
+      display: block; object-fit: contain; margin-bottom: 10px;
     }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .tip {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 14px;
-      padding: 13px 14px;
-      font-size: 12.5px;
-      color: #bae6fd;
-      line-height: 1.65;
-      margin-top: 6px;
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .grid .card { margin-bottom: 0; padding: 10px; }
+    .grid img.prev { max-height: 185px; background: var(--surface-2); margin-bottom: 6px; }
+    .sec-h { font-size: 13px; font-weight: 700; color: var(--sub); margin: 14px 4px 8px; }
+    details.sc-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+      overflow: hidden; margin-top: 10px; box-shadow: var(--shadow);
     }
-    .tip b { color: #fff; }
+    details.sc-card summary {
+      list-style: none; padding: 13px 14px; font-size: 13.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+    }
+    details.sc-card summary::-webkit-details-marker { display: none; }
+    details.sc-card summary::after { content: "▾"; color: var(--sub); }
+    details.sc-card[open] summary::after { transform: rotate(180deg); }
+    .sc-body { padding: 0 14px 14px; font-size: 12.5px; color: var(--sub); line-height: 1.65; border-top: 1px solid var(--border); padding-top: 11px; }
+    .sc-body ol { margin: 0 0 10px; padding-left: 18px; }
+    .sc-body b { color: var(--text); }
+    .code-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; word-break: break-all; color: var(--text); margin: 6px 0 10px;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hero">
-      <h1>📦 全网无水印保存工具箱（绝不跳 App）</h1>
-      <p>后台静默解短链，Edge / Safari 通用！支持强制触发 iPhone 下载弹窗与一键唤起「存储视频到相册」系统菜单。</p>
-      <div class="pills">
-        <span class="pill">🎵 抖音视频/图集/评论</span>
-        <span class="pill">📕 小红书原图/实况/视频</span>
-        <span class="pill">📺 B站封面/无水印MP4</span>
-        <span class="pill">🐦 推特X 4K图/视频</span>
+    <div class="top">
+      <div>
+        <h1>无水印原画保存</h1>
+        <p>粘贴即自动解析 · 1080P 原画有声 MP4 · 绝不跳 App</p>
       </div>
+      <a class="back-link" href="./" id="backHub">← 模块中心</a>
     </div>
 
-    <textarea id="raw" placeholder="直接粘贴整段分享口令或链接（无需删汉字）：&#10;· 抖音：https://v.douyin.com/...&#10;· 小红书：http://xhslink.com/...&#10;· B站：https://b23.tv/...&#10;· 推特/X：https://x.com/.../status/..."></textarea>
-
-    <button class="btn pink" id="pasteGo" type="button">📋 一键读取剪贴板并无水印解析</button>
-    <div class="row" style="margin-top:0;margin-bottom:10px;">
-      <button class="btn blue sm" id="openBox" type="button">🚀 解析上方输入框</button>
-      <button class="btn ghost sm" id="clearBtn" type="button">清空</button>
+    <div class="card">
+      <div class="input-wrap">
+        <textarea id="raw" placeholder="长按此处点「粘贴」即可自动开始解析（不用删汉字）：&#10;支持 抖音 / 小红书 / B站 / 推特X"></textarea>
+      </div>
+      <div class="hint-auto" id="hintAuto">直接粘贴整段抖音分享口令，松手后自动解析（约 1~2 秒）</div>
+      <div class="row">
+        <button class="btn primary" id="goBtn" type="button">🚀 立即无水印解析</button>
+        <button class="btn ghost" id="clipBtn" type="button" style="display:none;flex:0 0 auto;">📋 读剪贴板</button>
+        <button class="btn ghost" id="clearBtn" type="button" style="flex:0 0 74px;min-width:74px;">清空</button>
+      </div>
     </div>
 
     <div class="status" id="status"></div>
     <div id="result"></div>
 
-    <div class="tip">
-      <b>💡 iPhone Edge 怎么把视频真正存进相册？</b><br/>
-      1. 优先点粉色 <b>「📲 一键存到相册」</b>：拉取完会自动弹出 iOS 系统共享菜单 → 点 <b>存储视频 / 存储图像</b> 直接进相册！<br/>
-      2. 或者点绿色 <b>「📥 直接下载 MP4 文件」</b>：强制弹出 Edge 原生「下载」栏，下载完成后点 Edge 右下角 <code>≡ → 下载</code> → 共享 → <b>存储视频</b>！<br/>
-      3. 图片可直接 <b>长按上方预览图 → 存储到“照片”</b>。
-    </div>
+    <details class="sc-card" id="scCard">
+      <summary>⚡ 终极懒人法：3 步做个 iPhone 快捷指令（点分享 2 秒直接进相册！）</summary>
+      <div class="sc-body">
+        <p style="margin-top:0;">不想每次开浏览器？在 iPhone 自带 <b>「快捷指令」App</b> 里点右上角 <code>+</code> 建一个 3 步指令，以后在抖音里点 <b>分享 → 复制链接 → 点快捷指令</b>，2 秒直接静默存进系统相册：</p>
+        <ol>
+          <li>添加操作：<b>「URL 编码」</b>（输入选 <b>剪贴板</b>）</li>
+          <li>添加操作：<b>「获取 URL 内容」</b>，URL 填下面地址后面紧跟 <b>「URL 编码后的文本」</b>：</li>
+        </ol>
+        <div class="code-box" id="scUrlBox"></div>
+        <button class="btn blue sm" type="button" id="copyScUrl" style="width:100%;margin-bottom:10px;">📋 一键复制快捷指令专用接口</button>
+        <ol start="3">
+          <li>添加操作：<b>「存储到相簿」</b>（输入选上一步的 <b>URL 内容</b>，目标选 <b>最近项目</b>）</li>
+        </ol>
+        <p style="margin-bottom:0;">小技巧：点快捷指令顶部名称 → <b>添加到主屏幕</b> 或 <b>iPhone 轻点背面两下触发</b>，刷抖音存无水印比点收藏还快！</p>
+      </div>
+    </details>
   </div>
 
   <script>
@@ -147,18 +163,33 @@
       var rawEl = document.getElementById("raw");
       var stEl = document.getElementById("status");
       var resEl = document.getElementById("result");
+      var goBtn = document.getElementById("goBtn");
+      var clipBtn = document.getElementById("clipBtn");
+      var clearBtn = document.getElementById("clearBtn");
       var isLocalLan = /^192\.168\.|^10\.|^127\.|^localhost/i.test(location.hostname);
+      var canReadClip = !!(window.isSecureContext && navigator.clipboard && navigator.clipboard.readText);
+      var canShareFile = !!(window.isSecureContext && navigator.canShare && navigator.share);
 
-      function setStatus(msg, isErr) {
-        stEl.textContent = msg || "";
-        stEl.className = isErr ? "status err" : "status";
+      if (!isLocalLan) {
+        document.getElementById("backHub").style.display = "none";
+        document.getElementById("scCard").style.display = "none";
+      } else {
+        var scBase = location.origin + "/api/dy-mp4?url=";
+        document.getElementById("scUrlBox").textContent = scBase;
+        document.getElementById("copyScUrl").addEventListener("click", function () {
+          copyText(scBase, this);
+        });
       }
+      if (canReadClip) clipBtn.style.display = "inline-flex";
 
+      function setStatus(msg, cls) {
+        stEl.textContent = msg || "";
+        stEl.className = cls ? ("status " + cls) : "status";
+      }
       function esc(s) {
         return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
-
-      function extractMediaUrl(text) {
+      function extractUrl(text) {
         if (!text) return "";
         var s = String(text).trim();
         var m = s.match(/https?:\/\/(?:v\.douyin\.com|www\.douyin\.com|m\.douyin\.com|www\.iesdouyin\.com|iesdouyin\.com|xhslink\.com|www\.xiaohongshu\.com|b23\.tv|www\.bilibili\.com|m\.bilibili\.com|x\.com|twitter\.com|fxtwitter\.com)[^\s"'<>，。！？、）)】]*/i);
@@ -168,15 +199,14 @@
         var bv = s.match(/\b(BV[0-9A-Za-z]{10})\b/);
         if (bv) return "https://www.bilibili.com/video/" + bv[1];
         var idM = s.match(/\b(\d{18,20})\b/);
-        if (idM) return "https://www.iesdouyin.com/share/video/" + idM[1] + "/";
+        if (idM) return "https://www.douyin.com/video/" + idM[1];
         return "";
       }
-
       function copyText(txt, btn) {
         var done = function () {
           if (!btn) return;
           var old = btn.textContent;
-          btn.textContent = "已复制";
+          btn.textContent = "✓ 已复制";
           setTimeout(function () { btn.textContent = old; }, 1400);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -185,99 +215,99 @@
           fallbackCopy(txt, done);
         }
       }
-
       function fallbackCopy(txt, cb) {
         var ta = document.createElement("textarea");
-        ta.value = txt;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
+        ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
         try { document.execCommand("copy"); } catch (e) {}
         document.body.removeChild(ta);
         cb();
       }
-
-      function buildProxyDlUrl(mediaUrl, fn, mode, ref) {
-        return "./api/media-dl?mode=" + encodeURIComponent(mode || "dl") +
-          "&fn=" + encodeURIComponent(fn || "media.mp4") +
+      function proxyUrl(u, fn, mode, ref) {
+        return "./api/media-dl?mode=" + encodeURIComponent(mode) +
+          "&fn=" + encodeURIComponent(fn) +
           (ref ? "&ref=" + encodeURIComponent(ref) : "") +
-          "&url=" + encodeURIComponent(mediaUrl);
+          "&url=" + encodeURIComponent(u);
       }
 
-      function saveToAlbum(mediaUrl, fn, mime, ref, btn) {
-        if (btn) { btn.disabled = true; btn.textContent = "正在拉取文件…"; }
-        var fetchUrl = isLocalLan ? buildProxyDlUrl(mediaUrl, fn, "share", ref) : mediaUrl;
-        fetch(fetchUrl, { mode: "cors" })
-          .then(function (r) {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.blob();
+      function saveToPc(u, fn, ref, btn) {
+        var old = btn.textContent;
+        btn.disabled = true; btn.textContent = "正在存到电脑…";
+        fetch("./api/dy-save-pc?fn=" + encodeURIComponent(fn) + (ref ? "&ref=" + encodeURIComponent(ref) : "") + "&url=" + encodeURIComponent(u))
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            btn.disabled = false;
+            if (d && d.ok) {
+              btn.textContent = "✓ 已存电脑 (" + d.sizeMb + "MB)";
+              setStatus("✅ 已保存到电脑 成品/抖音无水印/" + fn + "（" + d.sizeMb + " MB）", "ok");
+            } else {
+              btn.textContent = old;
+              setStatus("存电脑失败：" + ((d && d.error) || "未知错误"), "err");
+            }
           })
+          .catch(function (e) {
+            btn.disabled = false; btn.textContent = old;
+            setStatus("存电脑失败：" + e.message, "err");
+          });
+      }
+
+      function shareFile(u, fn, mime, ref, btn) {
+        var old = btn.textContent;
+        btn.disabled = true; btn.textContent = "拉取中…";
+        var fUrl = isLocalLan ? proxyUrl(u, fn, "stream", ref) : u;
+        fetch(fUrl, { mode: "cors" })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); })
           .then(function (blob) {
             var file = new File([blob], fn, { type: blob.type || mime });
+            btn.disabled = false; btn.textContent = old;
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              if (btn) { btn.disabled = false; btn.textContent = "📲 一键存到相册"; }
               return navigator.share({ files: [file], title: fn }).catch(function () {});
             }
-            // 不支持 Web Share 文件时，直接触发附件下载
-            var bUrl = URL.createObjectURL(blob);
-            var a = document.createElement("a");
-            a.href = bUrl;
-            a.download = fn;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(function () { URL.revokeObjectURL(bUrl); }, 8000);
-            if (btn) { btn.disabled = false; btn.textContent = "✅ 已触发下载"; }
+            location.href = isLocalLan ? proxyUrl(u, fn, "dl", ref) : u;
           })
           .catch(function () {
-            if (btn) { btn.disabled = false; btn.textContent = "📲 一键存到相册"; }
-            if (isLocalLan) {
-              // 局域网直走强制附件下载（Content-Disposition: attachment）弹出 Edge 原生下载栏
-              location.href = buildProxyDlUrl(mediaUrl, fn, "dl", ref);
-            } else {
-              setStatus("⚠️ 当前 5G 静态页受跨域限制无法直接封包，请用「连家里 Wi-Fi 19889/dy」触发真下载弹窗，或点下方「新页打开」后在 Edge 点右下角 ≡ → 分享 → 存储到文件！", true);
-              window.open(mediaUrl, "_blank");
-            }
+            btn.disabled = false; btn.textContent = old;
+            location.href = isLocalLan ? proxyUrl(u, fn, "dl", ref) : u;
           });
       }
 
       var platNames = { douyin: "🎵 抖音", xiaohongshu: "📕 小红书", bilibili: "📺 B站", twitter: "🐦 推特/X" };
+      var lastParsedUrl = "";
 
       function renderResult(data) {
         if (!data || !data.ok) {
           resEl.innerHTML = "";
-          setStatus((data && data.error) || "解析失败，请检查链接是否有效", true);
+          setStatus((data && data.error) || "解析失败，请检查链接是否有效", "err");
           return;
         }
-        var html = "";
         var pTag = platNames[data.platform] || "📦 媒体";
         var idSlug = (data.platform || "media") + "_" + (data.awemeId || Date.now());
+        var msNote = data.elapsedMs ? (" · " + (data.elapsedMs / 1000).toFixed(1) + "秒") : (data.cached ? " · 秒出缓存" : "");
+        var html = "";
 
-        if (data.author || data.desc || data.awemeId) {
+        if (data.author || data.desc) {
           html += '<div class="card">' +
-            '<div class="ctitle">' + esc(pTag) + ' · ' + esc(data.author ? "@" + data.author : "#" + (data.awemeId || "")) + '</div>' +
-            (data.desc ? '<div class="cmeta">' + esc(data.desc) + '</div>' : '') +
-            '<div class="row">' +
-              (data.platform === "douyin" && data.webUrl ? '<a class="btn pink sm" href="' + esc(data.webUrl) + '" rel="noreferrer">💬 去网页版抓评论区图/视频 →</a>' : '') +
-              (data.shareUrl ? '<a class="btn ghost sm" href="' + esc(data.shareUrl) + '" rel="noreferrer">在 Edge 内打开原页</a>' : '') +
-            '</div>' +
+            '<div class="meta-head"><span class="author">' + esc(pTag) + ' · ' + esc(data.author || ("#" + data.awemeId)) + '</span>' +
+            '<span class="badge">' + (data.images && data.images.length ? (data.images.length + "张无水印图") : "无水印原画") + esc(msNote) + '</span></div>' +
+            (data.desc ? '<div class="desc">' + esc(data.desc) + '</div>' : '') +
           '</div>';
         }
 
         if (Array.isArray(data.videos) && data.videos.length) {
           for (var i = 0; i < data.videos.length; i++) {
             var v = data.videos[i];
-            var vFn = idSlug + "_" + (i + 1) + ".mp4";
-            var dlHref = isLocalLan ? buildProxyDlUrl(v.url, vFn, "dl", v.referer || "") : v.url;
+            var vFn = idSlug + (i === 0 ? "" : ("_" + (i + 1))) + ".mp4";
+            var streamSrc = isLocalLan ? proxyUrl(v.url, vFn, "stream", v.referer || "") : v.url;
+            var dlHref = isLocalLan ? proxyUrl(v.url, vFn, "dl", v.referer || "") : v.url;
             html += '<div class="card">' +
-              '<div class="ctitle">🎬 ' + esc(v.label || "无水印视频") + '</div>' +
-              (i === 0 ? '<video class="prev" controls playsinline preload="metadata" referrerpolicy="no-referrer"' + (data.cover ? ' poster="' + esc(data.cover) + '"' : '') + ' src="' + esc(isLocalLan && v.referer ? buildProxyDlUrl(v.url, vFn, "share", v.referer) : v.url) + '"></video>' : '') +
+              '<div class="meta-head"><span class="author">🎬 ' + esc(v.label || "无水印视频") + '</span></div>' +
+              (i === 0 ? '<video class="prev" controls playsinline preload="metadata" referrerpolicy="no-referrer"' + (data.cover ? ' poster="' + esc(data.cover) + '"' : '') + ' src="' + esc(streamSrc) + '"></video>' : '') +
               '<div class="row">' +
-                '<button class="btn pink sm" type="button" data-share="' + esc(v.url) + '" data-fn="' + esc(vFn) + '" data-mime="video/mp4" data-ref="' + esc(v.referer || "") + '">📲 一键存到相册</button>' +
-                (isLocalLan
-                  ? '<a class="btn green sm" href="' + esc(dlHref) + '">📥 直接下载 MP4 文件</a>'
-                  : '<a class="btn blue sm" href="' + esc(v.url) + '" target="_blank" rel="noreferrer">新页播放</a>') +
+                '<a class="btn green" href="' + esc(dlHref) + '">📥 下载无水印 MP4（存文件/相册）</a>' +
+                (canShareFile ? '<button class="btn primary sm" type="button" data-share="' + esc(v.url) + '" data-fn="' + esc(vFn) + '" data-mime="video/mp4" data-ref="' + esc(v.referer || "") + '">📲 存相册</button>' : '') +
+              '</div>' +
+              '<div class="row" style="margin-top:8px;">' +
+                (isLocalLan ? '<button class="btn ghost sm" type="button" data-pc="' + esc(v.url) + '" data-fn="' + esc(vFn) + '" data-ref="' + esc(v.referer || "") + '">💾 存一份到电脑</button>' : '') +
                 '<button class="btn ghost sm" type="button" data-cp="' + esc(v.url) + '">复制直链</button>' +
               '</div>' +
             '</div>';
@@ -285,21 +315,35 @@
         }
 
         if (Array.isArray(data.images) && data.images.length) {
-          html += '<div class="grid">';
+          html += '<div class="sec-h">🖼️ 无水印原图（长按图片直接「存储到“照片”」）</div><div class="grid">';
           for (var j = 0; j < data.images.length; j++) {
             var im = data.images[j];
             var iFn = idSlug + "_" + (j + 1) + ".jpg";
             var lFn = idSlug + "_live_" + (j + 1) + ".mp4";
-            html += '<div class="card" style="margin-bottom:0;">' +
-              '<img class="prev" style="max-height:175px;" referrerpolicy="no-referrer" src="' + esc(im.url) + '" alt="原图" />' +
-              '<div class="cmeta">' + esc(im.label || ("第 " + (j + 1) + " 张")) + '</div>' +
+            html += '<div class="card">' +
+              '<img class="prev" referrerpolicy="no-referrer" src="' + esc(im.url) + '" alt="原图" />' +
+              '<div class="desc" style="margin-bottom:6px;font-size:11.5px;">' + esc(im.label || ("第 " + (j + 1) + " 张")) + '</div>' +
               '<div class="row">' +
-                '<button class="btn pink sm" style="min-width:80px;" type="button" data-share="' + esc(im.url) + '" data-fn="' + esc(iFn) + '" data-mime="image/jpeg" data-ref="">📲 存原图</button>' +
-                (im.liveUrl ? '<button class="btn green sm" style="min-width:80px;" type="button" data-share="' + esc(im.liveUrl) + '" data-fn="' + esc(lFn) + '" data-mime="video/mp4" data-ref="">存实况</button>' : '') +
+                '<a class="btn green sm" style="min-width:60px;" href="' + esc(isLocalLan ? proxyUrl(im.url, iFn, "dl", "") : im.url) + '">下载图</a>' +
+                (im.liveUrl ? '<a class="btn blue sm" style="min-width:60px;" href="' + esc(isLocalLan ? proxyUrl(im.liveUrl, lFn, "dl", "") : im.liveUrl) + '">下实况</a>' : '') +
               '</div>' +
             '</div>';
           }
-          html += '</div><div style="height:12px;"></div>';
+          html += '</div>';
+        }
+
+        if (Array.isArray(data.comments) && data.comments.length) {
+          html += '<div class="sec-h">💬 评论区原图 & 表情包（共 ' + data.comments.length + ' 张，长按存相册）</div><div class="grid">';
+          for (var ci = 0; ci < data.comments.length; ci++) {
+            var cm = data.comments[ci];
+            var cFn = idSlug + "_c" + (ci + 1) + ".jpg";
+            html += '<div class="card">' +
+              '<img class="prev" referrerpolicy="no-referrer" src="' + esc(cm.url) + '" alt="评论图" />' +
+              '<div class="desc" style="margin-bottom:6px;font-size:11.5px;">' + esc(cm.label || "评论图") + '</div>' +
+              '<a class="btn ghost sm" style="width:100%;" href="' + esc(isLocalLan ? proxyUrl(cm.url, cFn, "dl", "") : cm.url) + '">下载原图</a>' +
+            '</div>';
+          }
+          html += '</div>';
         }
 
         if (Array.isArray(data.audios) && data.audios.length) {
@@ -307,11 +351,9 @@
             var au = data.audios[k];
             var aFn = idSlug + "_bgm.mp3";
             html += '<div class="card">' +
-              '<div class="ctitle">🎵 ' + esc(au.label || "背景原声") + '</div>' +
+              '<div class="meta-head"><span class="author">🎵 ' + esc(au.label || "背景原声") + '</span></div>' +
               '<div class="row">' +
-                (isLocalLan
-                  ? '<a class="btn green sm" href="' + esc(buildProxyDlUrl(au.url, aFn, "dl", "")) + '">📥 下载原声 MP3</a>'
-                  : '<a class="btn green sm" href="' + esc(au.url) + '" target="_blank" rel="noreferrer">打开原声</a>') +
+                '<a class="btn blue sm" href="' + esc(isLocalLan ? proxyUrl(au.url, aFn, "dl", "") : au.url) + '">📥 下载原声 MP3</a>' +
                 '<button class="btn ghost sm" type="button" data-cp="' + esc(au.url) + '">复制链接</button>' +
               '</div>' +
             '</div>';
@@ -319,69 +361,76 @@
         }
 
         if (!((data.videos && data.videos.length) || (data.images && data.images.length))) {
-          html += '<div class="card">' +
-            '<div class="ctitle">✅ 已解开短链（绝不跳 App！）</div>' +
-            '<div class="cmeta">该作品需要网页内动态渲染流，点上方「在 Edge 内打开原页」或「去网页版抓评论区图/视频」，进入后点右下角 <b>⬇️ 无水印保存</b> 按钮即可！</div>' +
-          '</div>';
+          html += '<div class="card"><div class="desc" style="margin:0;">未提取到可下载的视频或图片（可能是私密作品或直播回放）。</div></div>';
         }
 
         resEl.innerHTML = html;
         var shs = resEl.querySelectorAll("[data-share]");
         for (var si = 0; si < shs.length; si++) {
           shs[si].addEventListener("click", function () {
-            saveToAlbum(this.getAttribute("data-share"), this.getAttribute("data-fn"), this.getAttribute("data-mime"), this.getAttribute("data-ref"), this);
+            shareFile(this.getAttribute("data-share"), this.getAttribute("data-fn"), this.getAttribute("data-mime"), this.getAttribute("data-ref"), this);
+          });
+        }
+        var pcs = resEl.querySelectorAll("[data-pc]");
+        for (var pi = 0; pi < pcs.length; pi++) {
+          pcs[pi].addEventListener("click", function () {
+            saveToPc(this.getAttribute("data-pc"), this.getAttribute("data-fn"), this.getAttribute("data-ref"), this);
           });
         }
         var cps = resEl.querySelectorAll("[data-cp]");
-        for (var ci = 0; ci < cps.length; ci++) {
-          cps[ci].addEventListener("click", function () {
+        for (var xi = 0; xi < cps.length; xi++) {
+          cps[xi].addEventListener("click", function () {
             copyText(this.getAttribute("data-cp"), this);
           });
         }
-        setStatus("✅ " + pTag + " 解析完成！点「📲 一键存到相册」或「📥 直接下载 MP4 文件」保存", false);
+        setStatus("✅ 解析完成！点绿色「下载无水印 MP4」弹出下载栏，下载完点共享 → 存储视频即可进相册", "ok");
       }
 
+      var busy = false;
       function resolveInput(text) {
-        var url = extractMediaUrl(text);
+        var url = extractUrl(text);
         if (!url) {
-          setStatus("没找到可解析链接，请粘贴抖音 / 小红书 / B站 / 推特X 的分享口令", true);
+          setStatus("没找到链接，请粘贴完整的抖音 / 小红书 / B站 / X 分享口令", "err");
           return;
         }
-        setStatus("⏳ 正在后台静默解析（绝不跳 App）…", false);
+        if (busy) return;
+        busy = true;
+        lastParsedUrl = url;
+        goBtn.disabled = true;
+        goBtn.textContent = "⏳ 解析中（约 1~2 秒）…";
+        setStatus("⏳ 正在提取 1080P 无水印原画…", "");
         resEl.innerHTML = "";
         fetch("./api/dy-resolve?url=" + encodeURIComponent(url), { cache: "no-store" })
-          .then(function (r) {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.json();
-          })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .then(renderResult)
           .catch(function (err) {
-            setStatus("解析接口暂不可用（" + err.message + "）。若在 5G 下使用，请确认小火箭已开启「全网无水印保存」模块与 HTTPS 解密。", true);
+            setStatus("解析失败：" + err.message, "err");
+          })
+          .finally(function () {
+            busy = false;
+            goBtn.disabled = false;
+            goBtn.textContent = "🚀 立即无水印解析";
           });
       }
 
-      document.getElementById("openBox").addEventListener("click", function () { resolveInput(rawEl.value); });
-      document.getElementById("clearBtn").addEventListener("click", function () {
-        rawEl.value = ""; resEl.innerHTML = ""; setStatus(""); rawEl.focus();
+      goBtn.addEventListener("click", function () { resolveInput(rawEl.value); });
+      clearBtn.addEventListener("click", function () {
+        rawEl.value = ""; lastParsedUrl = ""; resEl.innerHTML = ""; setStatus("", ""); rawEl.focus();
       });
-      document.getElementById("pasteGo").addEventListener("click", function () {
-        if (rawEl.value.trim()) { resolveInput(rawEl.value); return; }
-        if (navigator.clipboard && navigator.clipboard.readText) {
-          navigator.clipboard.readText().then(function (txt) {
-            if (!txt) { setStatus("剪贴板是空的，请长按上方输入框手动粘贴", true); rawEl.focus(); return; }
-            rawEl.value = txt; resolveInput(txt);
-          }).catch(function () {
-            setStatus("Edge 拦截了自动读剪贴板，请长按上方输入框粘贴后点蓝色「解析上方输入框」按钮", true);
-            rawEl.focus();
-          });
-        } else {
-          setStatus("请长按上方输入框粘贴后点蓝色按钮解析", true);
-          rawEl.focus();
-        }
+      clipBtn.addEventListener("click", function () {
+        navigator.clipboard.readText().then(function (t) {
+          if (t) { rawEl.value = t; resolveInput(t); }
+        }).catch(function () { rawEl.focus(); });
       });
+
+      // Paste -> auto-resolve immediately! Zero extra taps!
+      var autoTimer = 0;
       rawEl.addEventListener("input", function () {
-        var u = extractMediaUrl(rawEl.value);
-        if (u) setStatus("已识别链接：" + u + "（点下方按钮立即无水印解析）", false);
+        clearTimeout(autoTimer);
+        var u = extractUrl(rawEl.value);
+        if (u && u !== lastParsedUrl) {
+          autoTimer = setTimeout(function () { resolveInput(rawEl.value); }, 180);
+        }
       });
     })();
   </script>

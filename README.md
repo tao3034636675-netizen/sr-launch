@@ -1,14 +1,14 @@
 # 🚀 Shadowrocket 零冲突精选模块库 (`sr-launch`)
 
 [![Platform](https://img.shields.io/badge/Platform-iOS%20Shadowrocket-0a84ff?style=flat-square)](https://apps.apple.com/app/shadowrocket/id932747118)
-[![AllInOne](https://img.shields.io/badge/1--Click%20Mega%20Bundle-89%20in%201%20Zero%20Conflict-007aff?style=flat-square)](#-一键全部添加推荐免去逐个点装)
-[![Modules](https://img.shields.io/badge/Open--Source-91%20Modules%20%2B%206%20Bundles%20%2B%2049%20JSC-6366f1?style=flat-square)](#-全部-91-套独立模块明细按需单装)
-[![Conflicts](https://img.shields.io/badge/Cross--Module%20Matrix-77%2F77%20Zero%20Conflict-10b981?style=flat-square)](#核心工程特性)
+[![AllInOne](https://img.shields.io/badge/1--Click%20Mega%20Bundle-90%20in%201%20Zero%20Conflict-007aff?style=flat-square)](#-一键全部添加推荐免去逐个点装)
+[![Modules](https://img.shields.io/badge/Open--Source-92%20Modules%20%2B%206%20Bundles%20%2B%2051%20JSC-6366f1?style=flat-square)](#-全部-92-套独立模块明细按需单装)
+[![Conflicts](https://img.shields.io/badge/Cross--Module%20Matrix-82%2F82%20Zero%20Conflict-10b981?style=flat-square)](#核心工程特性)
 [![License](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](LICENSE)
 
-一套面向 **iOS Shadowrocket（小火箭）** 深度重构、经过 **严格纯 JavaScriptCore 沙盒测试（49/49 脚本通过）** 与 **跨模块冲突矩阵实测（77/77 + 旗舰总包 76/76 零冲突）** 的开源去广告与体验增强模块库。
+一套面向 **iOS Shadowrocket（小火箭）** 深度重构、经过 **严格纯 JavaScriptCore 沙盒测试（51/51 脚本通过）** 与 **跨模块冲突矩阵实测（82/82 + 旗舰总包 81/81 零冲突）** 的开源去广告与体验增强模块库。
 
-> 💡 **懒人福音**：支持 **1 次点击导入 89 合 1 旗舰全量总包**，或按需选装 **5 大零重叠场景合集包**，彻底告别一个个点装！全库托管在 GitHub Pages 静态纯 HTTPS，**零密钥、零节点、零私密配置、零后端依赖**。
+> 💡 **懒人福音**：支持 **1 次点击导入 90 合 1 旗舰全量总包**（已内置最新小火箭纯 JSC 原生 B站深度去广告，彻底替代失效的 Surge `http-response-jq` 版），或按需选装 **5 大零重叠场景合集包**，彻底告别一个个点装！全库托管在 GitHub Pages 静态纯 HTTPS，**零密钥、零节点、零私密配置、零后端依赖**。
 
 ---
 
@@ -16,27 +16,27 @@
 
 | 合集包名称 | 包含规模 | 核心内容 | 安装方式 |
 | :--- | :--- | :--- | :--- |
-| **⚡ 一键全部添加 · 旗舰全量总包** | `旗舰总包 · 89合1` | 1 次点击装完本库全部 89 套零冲突模块（846 规则 · 69 脚本 · 640 MITM 全去重） | [⚡ 一键安装](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E4%B8%80%E9%94%AE%E5%85%A8%E9%83%A8%E6%B7%BB%E5%8A%A0%20%C2%B7%20%E6%97%97%E8%88%B0%E5%85%A8%E9%87%8F%E6%80%BB%E5%8C%85&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FBundle-AllInOne-Full.srmodule) · [源码](modules/Bundle-AllInOne-Full.srmodule) |
+| **⚡ 一键全部添加 · 旗舰全量总包** | `旗舰总包 · 90合1` | 1 次点击装完本库全部 90 套零冲突模块（861 规则 · 71 脚本 · 644 MITM 全去重，含新版 B站深度去广告） | [⚡ 一键安装](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E4%B8%80%E9%94%AE%E5%85%A8%E9%83%A8%E6%B7%BB%E5%8A%A0%20%C2%B7%20%E6%97%97%E8%88%B0%E5%85%A8%E9%87%8F%E6%80%BB%E5%8C%85&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FBundle-AllInOne-Full.srmodule) · [源码](modules/Bundle-AllInOne-Full.srmodule) |
 | **🛡️ 核心去广告 + 隐私防泄露** | `14合1` | YouTube双语 / 微信小程序v2 / 广告联盟盾 / 隐私小游戏 / 挖矿 / DNS / 指纹 / 邮件像素 / 网络诊断 | [⚡ 一键安装](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E6%A0%B8%E5%BF%83%E5%8E%BB%E5%B9%BF%E5%91%8A%20%2B%20%E9%9A%90%E7%A7%81%E9%98%B2%E6%B3%84%E9%9C%B2&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FBundle-Core-Privacy.srmodule) · [源码](modules/Bundle-Core-Privacy.srmodule) |
 | **🌐 浏览器黑科技全能包** | `23合1` | 全网无水印 / 搜索净化 / 防强跳 / 倍速画中画 / 暗黑复制 / GitHub / 双语 / 原图 / Markdown / 后台播放 | [⚡ 一键安装](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E6%B5%8F%E8%A7%88%E5%99%A8%E9%BB%91%E7%A7%91%E6%8A%80%E5%85%A8%E8%83%BD%E5%8C%85&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FBundle-Web-SuperPower.srmodule) · [源码](modules/Bundle-Web-SuperPower.srmodule) |
-| **🎬 影音短剧 + 直播漫画 + 游戏** | `17合1` | 番茄短剧 / 爱优腾芒 / 斗鱼虎牙 / 音乐播客 / 漫画禁漫 / 网文补完 / 小黑盒米游社王者营地 / Steam | [⚡ 一键安装](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E5%BD%B1%E9%9F%B3%E7%9F%AD%E5%89%A7%20%2B%20%E7%9B%B4%E6%92%AD%E6%BC%AB%E7%94%BB%20%2B%20%E6%B8%B8%E6%88%8F&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FBundle-Media-Games.srmodule) · [源码](modules/Bundle-Media-Games.srmodule) |
+| **🎬 影音短剧 + 直播漫画 + 游戏** | `18合1` | B站深度去广告 / 番茄短剧 / 爱优腾芒 / 斗鱼虎牙 / 音乐播客 / 漫画禁漫 / 网文补完 / 小黑盒米游社 / Steam | [⚡ 一键安装](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E5%BD%B1%E9%9F%B3%E7%9F%AD%E5%89%A7%20%2B%20%E7%9B%B4%E6%92%AD%E6%BC%AB%E7%94%BB%20%2B%20%E6%B8%B8%E6%88%8F&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FBundle-Media-Games.srmodule) · [源码](modules/Bundle-Media-Games.srmodule) |
 | **📱 国内生活 / 出行 / 办公 / 车控** | `27合1` | 小红书 / 高德百度腾讯地图 / 闲鱼淘京东 / 菜鸟顺丰外卖 / 滴滴携程12306 / 米家比亚迪小鹏 / 运营商 | [⚡ 一键安装](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E5%9B%BD%E5%86%85%E7%94%9F%E6%B4%BB%20%2F%20%E5%87%BA%E8%A1%8C%20%2F%20%E5%8A%9E%E5%85%AC%20%2F%20%E8%BD%A6%E6%8E%A7&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FBundle-CN-LifeApps.srmodule) · [源码](modules/Bundle-CN-LifeApps.srmodule) |
 | **🌍 海外净化 + 场景分流加速** | `8合1` | Reddit/Ins/海淘去追踪 / 国服游戏直连+海外流媒体 / TestFlight开发者 / Telegram网页 / TikTok美区 | [⚡ 一键安装](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E6%B5%B7%E5%A4%96%E5%87%80%E5%8C%96%20%2B%20%E5%9C%BA%E6%99%AF%E5%88%86%E6%B5%81%E5%8A%A0%E9%80%9F&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FBundle-Overseas-Boost.srmodule) · [源码](modules/Bundle-Overseas-Boost.srmodule) |
 
-> ⚠️ **防重复提示**：装了 **「⚡ 一键全部添加 · 旗舰全量总包（89合1）」** 就不要再重复勾选下方 5 个分类分包或单个模块；如果想按需单独开关某一类，可直接任选 5 个分类分包（5 个分包彼此 0 重叠，可任意组合开启）。
+> ⚠️ **防重复提示**：装了 **「⚡ 一键全部添加 · 旗舰全量总包（90合1）」** 就不要再重复勾选下方 5 个分类分包或单个模块；如果想按需单独开关某一类，可直接任选 5 个分类分包（5 个分包彼此 0 重叠，可任意组合开启）。
 
 ---
 
 ## 核心工程特性
 
-1. **100% 纯 iOS JavaScriptCore（JSC）原生兼容**：49 个配套脚本全部在禁用 `URL` / `TextDecoder` / `DOMParser` / `fetch` 的严格 JSC 沙盒下跑通实时单元测试；逐一修复上游 Surge / Quantumult X 语法与 PCRE `(?>...)` 原子组正则及危险误杀。
-2. **跨模块零冲突设计（77/77 路由矩阵 + 89 合 1 总包 76/76 独立复测通过）**：全部 MITM 模块严格使用 `hostname = %APPEND%`，全部 `IP-CIDR`/`GEOIP` 附带 `no-resolve`；23 套浏览器 HTML 增强模块域名 100% 物理互斥。
-3. **严格安全与零误伤红线**：绝不触碰银行 / 保险 / 支付宝 / 京东金融 / `api.m.jd.com` / 微信聊天 MMTLS / 微信支付 / App Store 正常下载 / iCloud / 主流 AI 服务域名（Claude / OpenAI / ChatGPT） / 抖音与短剧正片流（`douyinvod.com`）。
+1. **100% 纯 iOS JavaScriptCore（JSC）原生兼容**：51 个配套脚本全部在禁用 `URL` / `TextDecoder` / `DOMParser` / `fetch` 的严格 JSC 沙盒下跑通实时单元测试；逐一修复上游 Surge `http-response-jq` 失效问题、Quantumult X 语法、PCRE `(?>...)` 原子组正则及危险误杀。
+2. **跨模块零冲突设计（82/82 路由矩阵 + 90 合 1 总包 81/81 独立复测通过）**：全部 MITM 模块严格使用 `hostname = %APPEND%`，全部 `IP-CIDR`/`GEOIP` 附带 `no-resolve`；23 套浏览器 HTML 增强模块域名 100% 物理互斥。
+3. **严格安全与零误伤红线**：绝不触碰银行 / 保险 / 支付宝 / 京东金融 / `api.m.jd.com` / 微信聊天 MMTLS / 微信支付 / App Store 正常下载 / iCloud / 主流 AI 服务域名（Claude / OpenAI / ChatGPT） / 抖音与短剧正片流（`douyinvod.com`）与 B站 4K 视频流（`bilivideo.com` 仅定向清 `-1-SPLASH` 静态开屏）。
 4. **配套无水印工具箱 & 实时诊断页**：内置 [全网无水印保存工具箱 (`dy.html`)](https://tao3034636675-netizen.github.io/sr-launch/dy.html) 与零后端小火箭网络诊断面板（安装后直接访问 `http://net.check/` 秒测直连/代理 IP 与延迟）。
 
 ---
 
-## 📦 全部 91 套独立模块明细（按需单装）
+## 📦 全部 92 套独立模块明细（按需单装）
 
 ### 一、🛡️ 核心去广告与隐私防泄露（14 套）
 
@@ -85,10 +85,11 @@
 | **网页强制允许双指缩放 + 解除右键/打印屏蔽** | 破除豆瓣/微博/IT之家/36氪/值得买写死 user-scalable=no 无法放大痛点 | [一键导入](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E7%BD%91%E9%A1%B5%E5%BC%BA%E5%88%B6%E5%85%81%E8%AE%B8%E5%8F%8C%E6%8C%87%E7%BC%A9%E6%94%BE%20%2B%20%E8%A7%A3%E9%99%A4%E5%8F%B3%E9%94%AE%2F%E6%89%93%E5%8D%B0%E5%B1%8F%E8%94%BD&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FWeb-ForceZoom-UnlockAll.srmodule) · [源码](modules/Web-ForceZoom-UnlockAll.srmodule) |
 | **网页视频 / 音频后台播放防暂停守护** | 伪装 Page Visibility 前台可见，切后台或锁屏听播客/网课不自动暂停 | [一键导入](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E7%BD%91%E9%A1%B5%E8%A7%86%E9%A2%91%20%2F%20%E9%9F%B3%E9%A2%91%E5%90%8E%E5%8F%B0%E6%92%AD%E6%94%BE%E9%98%B2%E6%9A%82%E5%81%9C%E5%AE%88%E6%8A%A4&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FWeb-Background-Play-KeepAlive.srmodule) · [源码](modules/Web-Background-Play-KeepAlive.srmodule) |
 
-### 三、🎬 影音短剧、直播漫画与游戏（17 套）
+### 三、🎬 影音短剧、直播漫画与游戏（18 套）
 
 | 模块名称 | 核心功能 | 安装方式 |
 | :--- | :--- | :--- |
+| **B站 (哔哩哔哩) 深度去广告（小火箭纯 JSC 原生版）** | 纯 JSC 替换失效 Surge jq + 内置 API QUIC 阻断 + gRPC 动态/播放页/评论推广净化（绝不碰 4K 视频流） | [一键导入](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=B%E7%AB%99%E6%B7%B1%E5%BA%A6%E5%8E%BB%E5%B9%BF%E5%91%8A%EF%BC%88%E5%B0%8F%E7%81%AB%E7%AE%AD%E7%BA%AFJSC%E5%8E%9F%E7%94%9F%E7%89%88%EF%BC%89&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FBilibili-AllInOne-Clean.srmodule) · [源码](modules/Bilibili-AllInOne-Clean.srmodule) |
 | **番茄短剧 / 红果短剧 & 番茄小说去插播** | 精准拦截广告视频素材域与摇一摇，绝不碰正片视频流 | [一键导入](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E7%95%AA%E8%8C%84%E7%9F%AD%E5%89%A7%20%2F%20%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7%20%26%20%E7%95%AA%E8%8C%84%E5%B0%8F%E8%AF%B4%E5%8E%BB%E6%8F%92%E6%92%AD&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FFanqie-Hongguo-Clean.srmodule) · [源码](modules/Fanqie-Hongguo-Clean.srmodule) |
 | **国产长视频去开屏 & 暂停弹窗** | 爱奇艺 / 优酷 / 芒果TV / 腾讯视频 去开屏摇一摇与暂停广告 | [一键导入](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E5%9B%BD%E4%BA%A7%E9%95%BF%E8%A7%86%E9%A2%91%E5%8E%BB%E5%BC%80%E5%B1%8F%20%26%20%E6%9A%82%E5%81%9C%E5%BC%B9%E7%AA%97&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FCN-VideoApps-Clean.srmodule) · [源码](modules/CN-VideoApps-Clean.srmodule) |
 | **追剧 App 去开屏与暂停弹窗（韩剧TV / 人人视频）** | 清理韩剧TV与人人视频专属开屏接口与商业追踪域 | [一键导入](https://tao3034636675-netizen.github.io/sr-launch/?mode=module&title=%E8%BF%BD%E5%89%A7%20App%20%E5%8E%BB%E5%BC%80%E5%B1%8F%E4%B8%8E%E6%9A%82%E5%81%9C%E5%BC%B9%E7%AA%97%EF%BC%88%E9%9F%A9%E5%89%A7TV%20%2F%20%E4%BA%BA%E4%BA%BA%E8%A7%86%E9%A2%91%EF%BC%89&url=https%3A%2F%2Ftao3034636675-netizen.github.io%2Fsr-launch%2Fmodules%2FDrama-Apps-Clean.srmodule) · [源码](modules/Drama-Apps-Clean.srmodule) |
@@ -157,14 +158,14 @@
 
 | 模块名称 | 说明 | 源码 |
 | :--- | :--- | :--- |
-| **YouTube 纯双语字幕独立模块（兼容版）** | 仅钩子 `/api/timedtext`，供已安装其他 YouTube 去广告模块的用户单独搭配使用（不包含在 89 合 1 总包内） | [源码](modules/YouTube-DualSubs-v1.6.srmodule) |
+| **YouTube 纯双语字幕独立模块（兼容版）** | 仅钩子 `/api/timedtext`，供已安装其他 YouTube 去广告模块的用户单独搭配使用（不包含在 90 合 1 总包内） | [源码](modules/YouTube-DualSubs-v1.6.srmodule) |
 
 ---
 
 ## 🛠️ 快速上手
 
 1. **开启 HTTPS 解密并信任证书**：Shadowrocket → `配置` → 点击当前配置右侧 `ⓘ` → 开启 **HTTPS 解密** → 生成并安装 CA 证书 → 前往 iOS `设置 → 通用 → 关于本机 → 证书信任设置` 完全信任。
-2. **推荐直接点上方「⚡ 一键全部添加（89合1）」**：拉起小火箭确认下载并勾选后，彻底上滑杀掉目标 App 重开即可生效。
+2. **推荐直接点上方「⚡ 一键全部添加（90合1）」**：拉起小火箭确认下载并勾选后，彻底上滑杀掉目标 App 重开即可生效（若之前装过旧版第三方 fmz200 B站模块，请先删除旧模块再重开 B站 App）。
 3. **实时测速诊断**：装完后手机浏览器打开 `http://net.check/` 即可一键测出当前直连 IP、代理出口 IP 与延迟。
 
 ---
