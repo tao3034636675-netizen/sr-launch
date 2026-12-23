@@ -29,19 +29,19 @@ AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,rnote.com)),REJECT
 
 [Script]
 # 开屏配置净化
-XHS-Splash = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/(config\?|splash_config), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, timeout=15
+XHS-Splash = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/(config\?|splash_config), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, max-size=1048576, timeout=15
 
 # 搜索页热搜与赞助结果过滤
-XHS-Search = type=http-response, pattern=^https?:\/\/(so|edith)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(banner_list|hot_list|hint|trending\?|notes\?), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, timeout=15
+XHS-Search = type=http-response, pattern=^https?:\/\/(so|edith)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(banner_list|hot_list|hint|trending\?|notes\?), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, max-size=1048576, timeout=15
 
 # 详情页小部件与关注推荐过滤
-XHS-Widgets = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/(note\/widgets|recommend\/user\/follow_recommend|user\/followings\/followfeed), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, timeout=15
+XHS-Widgets = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/(note\/widgets|recommend\/user\/follow_recommend|user\/followings\/followfeed), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, max-size=1048576, timeout=15
 
 # 首页/关注信息流去广告 + 图文/视频/LivePhoto 去水印与解除保存复制限制
-XHS-Feed-NoWM = type=http-response, pattern=^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/(v\d+\/note\/(imagefeed|live_photo\/save)|v\d+\/(followfeed|homefeed)\?|v2\/note\/feed\?|v3\/note\/videofeed\?|v4\/note\/videofeed\?|v10\/note\/video\/save\?), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, timeout=15
+XHS-Feed-NoWM = type=http-response, pattern=^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/(v\d+\/note\/(imagefeed|live_photo\/save)|v\d+\/(followfeed|homefeed)\?|v2\/note\/feed\?|v3\/note\/videofeed\?|v4\/note\/videofeed\?|v10\/note\/video\/save\?), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, max-size=2097152, timeout=15
 
 # 评论区图片/LivePhoto/视频无水印下载
-XHS-Comment-NoWM = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/(v5\/note\/comment\/list|v3\/note\/comment\/sub_comments|v1\/interaction\/comment\/video\/download)\?, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, timeout=15
+XHS-Comment-NoWM = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/(v5\/note\/comment\/list|v3\/note\/comment\/sub_comments|v1\/interaction\/comment\/video\/download)\?, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/xhs-clean.js, requires-body=true, max-size=2097152, timeout=15
 
 [MITM]
 hostname = %APPEND% edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com

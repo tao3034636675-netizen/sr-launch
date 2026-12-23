@@ -41,7 +41,7 @@
     "var rootDom=location.hostname.split('.').slice(-2).join('.');" +
     "function isSameSite(u){" +
     '  if(!u||u.indexOf("/")===0||u.indexOf("#")===0||u.indexOf("javascript:")===0)return true;' +
-    "  try{var h=new URL(u,location.href).hostname;return h===location.hostname||h.endsWith('.'+rootDom);}catch(e){return false;}" +
+    "  var m=String(u).match(/^(?:https?:)?\/\/([^\/?#:]+)/i);if(!m)return true;var h=m[1].toLowerCase();return h===location.hostname||h.slice(-(rootDom.length+1))==='.'+rootDom;" +
     "}" +
     // 1. 拦截点播放键弹新标签页的第三方劫持弹窗
     "var origOpen=window.open;" +

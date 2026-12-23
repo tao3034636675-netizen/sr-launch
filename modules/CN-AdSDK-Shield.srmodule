@@ -1,9 +1,13 @@
-#!name=国产广告联盟 + 摇一摇开屏轻量通杀盾 v2
-#!desc=精准拦截穿山甲、GroMore、优量汇(广点通)、快手联盟、百度百青藤、Sigmob、Beizi(倍孜)、AnyThink、TradPlus、Hubcloud、讯飞等摇一摇开屏广告与安全精简 HTTPDNS；已补齐 is.snssdk.com MITM，严格避开微信聊天/支付、抖音视频 CDN、淘宝下单、银行与 Claude，极简轻量不爆内存。
+#!name=国产广告联盟 + 摇一摇开屏轻量通杀盾 v2.1
+#!desc=精准拦截穿山甲(全集群)、GroMore、优量汇(广点通)、快手联盟、百度百青藤、Sigmob、Beizi(倍孜)、AnyThink、TradPlus、Hubcloud、讯飞等摇一摇开屏广告与安全精简 HTTPDNS；新增五大广告网关防 QUIC (UDP/443) 绕过 + 本地 0.1ms Base64 无填充秒跳，严格避开微信聊天/支付、抖音视频 CDN、淘宝下单、银行与 AI！
 #!category=去广告
-#!date=2026-11-28
+#!date=2026-12-20
 
 [Rule]
+# === 0. 强制国内三大广告联盟拉取网关回退标准 HTTPS（防止走 HTTP/3 QUIC 绕过本地无填充秒跳） ===
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,pangolin-sdk-toutiao.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(OR,((DOMAIN,is.snssdk.com),(DOMAIN,is-hl.snssdk.com),(DOMAIN,is-lq.snssdk.com),(DOMAIN,is-lf.snssdk.com),(DOMAIN,mi.gdt.qq.com),(DOMAIN,open.e.kuaishou.com),(DOMAIN,open.e.kuaishou.cn)))),REJECT
+
 # === 1. 安全精简 HTTPDNS 拦截（已剔除微信/微信支付/淘宝AMDC/银行域名，确保微信秒收与下单正常） ===
 DOMAIN,httpdns.alicdn.com,REJECT
 DOMAIN,httpdns-api.aliyuncs.com,REJECT
@@ -97,9 +101,16 @@ DOMAIN,bid.adview.cn,REJECT
 DOMAIN,img.admobile.top,REJECT
 DOMAIN-KEYWORD,iflyad.bj.openstorage.cn,REJECT
 
+[Map Local]
+# 腾讯优量汇/广点通 0.1ms 无填充（ret=102006）
+^https?:\/\/mi\.gdt\.qq\.com\/gdt_mview\.fcg\? data-type=base64 data="eyJyZXQiOjEwMjAwNiwiZGF0YSI6e319" header="Content-Type:application/json"
+# 穿山甲全集群本地 0.1ms 无填充（status_code=20001），零脚本内存占用
+^https?:\/\/(?:api-access(?:-[a-z0-9]+)?\.pangolin-sdk-toutiao\.com|is(?:-[a-z0-9]+)?\.snssdk\.com)\/api\/ad\/union\/sdk\/get_ads\/ data-type=base64 data="eyJyZXF1ZXN0X2lkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAwIiwic3RhdHVzX2NvZGUiOjIwMDAxLCJyZWFzb24iOjExMiwiZGVzYyI6Im5vIGFkIGZpbGwifQ==" header="Content-Type:application/json"
+^https?:\/\/is(?:-[a-z0-9]+)?\.snssdk\.com\/api\/ad\/(?:v\d\/)?splash\/ data-type=base64 data="eyJjb2RlIjowLCJtZXNzYWdlIjoic3VjY2VzcyIsImRhdGEiOnt9fQ==" header="Content-Type:application/json"
+
 [Script]
-# 穿山甲 / 优量汇 / 快手联盟：返回官方「无广告填充」标准错误码，0ms 秒跳开屏不转圈、零弹窗打扰
-AdSDK-NoFill = type=http-response, pattern=^https?:\/\/(api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/get_ads|is\.snssdk\.com\/api\/ad\/union\/sdk\/get_ads|open\.e\.kuaishou\.(com|cn)\/rest\/e\/v3\/open\/univ(\?.*)?$|mi\.gdt\.qq\.com\/gdt_mview\.fcg\?), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/ad-sdk-clean.js, requires-body=true, timeout=10
+# 优量汇 (ret=102006) / 快手联盟 (result=40003) / 穿山甲兜底无填充秒跳
+AdSDK-NoFill = type=http-response, pattern=^https?:\/\/(?:api-access(?:-[a-z0-9]+)?\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/get_ads|is(?:-[a-z0-9]+)?\.snssdk\.com\/api\/ad\/union\/sdk\/get_ads|open\.e\.kuaishou\.(?:com|cn)\/rest\/e\/v3\/open\/univ(?:\?.*)?$), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/ad-sdk-clean.js, requires-body=true, max-size=1048576, timeout=10
 
 [MITM]
-hostname = %APPEND% api-access.pangolin-sdk-toutiao.com, is.snssdk.com, mi.gdt.qq.com, open.e.kuaishou.com, open.e.kuaishou.cn
+hostname = %APPEND% *.pangolin-sdk-toutiao.com, is.snssdk.com, is-hl.snssdk.com, is-lq.snssdk.com, is-lf.snssdk.com, mi.gdt.qq.com, open.e.kuaishou.com, open.e.kuaishou.cn

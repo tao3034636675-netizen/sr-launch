@@ -19,7 +19,7 @@ DOMAIN,ads.instagram.com,REJECT
 
 [Script]
 # Reddit GraphQL 推广帖 (AdPost / AdMetadataCell / commentsPageAds) 精准过滤（纯 JSC 自研）
-Reddit-Ad-Clean = type=http-response, pattern=^https?:\/\/gql(?:-fed)?\.reddit\.com, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/reddit-clean.js, requires-body=true, timeout=10
+Reddit-Ad-Clean = type=http-response, pattern=^https?:\/\/gql(?:-fed)?\.reddit\.com, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/reddit-clean.js, requires-body=true, max-size=2097152, timeout=10
 
 [MITM]
 hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com, i.instagram.com

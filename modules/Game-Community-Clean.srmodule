@@ -43,7 +43,7 @@ DOMAIN,ad.nga.cn,REJECT
 
 [Script]
 # 小黑盒热点板块信息流广告净化（纯 JSC 自研）
-HeyBox-Feed-Clean = type=http-response, pattern=^https?:\/\/api\.xiaoheihe\.cn\/bbs\/app\/feeds\/news, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/game-community-clean.js, requires-body=true, timeout=10
+HeyBox-Feed-Clean = type=http-response, pattern=^https?:\/\/api\.xiaoheihe\.cn\/bbs\/app\/feeds\/news, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/game-community-clean.js, requires-body=true, max-size=2097152, timeout=10
 
 [MITM]
 hostname = %APPEND% api.xiaoheihe.cn, api.taptapdada.com, tiebac.baidu.com, c.tieba.baidu.com, games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, ngabbs.com, bbs.nga.cn, nga.178.com

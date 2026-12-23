@@ -1,7 +1,7 @@
-#!name=【合集5】海外社交/购物/场景分流加速总包（8合1）
-#!desc=一键装齐 8 套海外与分流模块：Reddit/Instagram/Tumblr/9GAG/Bluesky 净化 + Amazon/eBay/AliExpress 去追踪 + 海外网盘图床去诱导弹窗 + 国服游戏直连与海外流媒体分流保底 + TestFlight/开发者加速 + Telegram 网页加速 + TikTok 美区安全免拔卡（绝不触碰 AI 家宽路由）！
-#!category=精选合集
-#!date=2026-11-29
+#!name=海外社区净化 · 场景分流加速合集（9合1）
+#!desc=一键集成 9 套零冲突模块（88 条规则 · 1 个 100% 内存限流脚本 · 8 个净选 MITM 域名，已自动剔除冗余规则与无效解密）
+#!category=一键合集
+#!date=2026-12-20
 
 [Rule]
 DOMAIN,alb.reddit.com,REJECT
@@ -90,6 +90,7 @@ IP-CIDR,149.154.160.0/20,PROXY,no-resolve
 (?<=&mcc_mnc=)4 2 307
 ^(https?:\/\/(tnc|dm)[\w-]+\.\w+\.com\/.+)(\?)(.+) $1$3 302
 (^https?:\/\/.+\.\w{4}okv\.com\/.+&.+)(\d{2}\.3\.\d)(.+) $118.0$3 302
+(?<=_region=)CN(?=&) JP 307
 
 [Map Local]
 ^https?:\/\/(?:api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/recommend data-type=text data="{}" header="Content-Type:application/json"
@@ -97,7 +98,7 @@ IP-CIDR,149.154.160.0/20,PROXY,no-resolve
 ^https?:\/\/(?:api-cslp-emt|api\.globalstore)\.amazon\.cn\/gateway\/content\/widget\/(?:popup|floatingWindow) data-type=text data="{}" header="Content-Type:application/json"
 
 [Script]
-Reddit-Ad-Clean = type=http-response, pattern=^https?:\/\/gql(?:-fed)?\.reddit\.com, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/reddit-clean.js, requires-body=true, timeout=10
+Reddit-Ad-Clean = type=http-response, pattern=^https?:\/\/gql(?:-fed)?\.reddit\.com, script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/reddit-clean.js, requires-body=true, max-size=2097152, timeout=10
 
 [MITM]
 hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com, i.instagram.com, api-cslp-emt.amazon.cn, api.globalstore.amazon.cn, *.tiktokv.com, *.byteoversea.com, *.tik-tokapi.com

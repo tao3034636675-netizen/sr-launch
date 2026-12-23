@@ -58,7 +58,7 @@ DOMAIN-SUFFIX,newton-api.ele.me,REJECT
 
 [Script]
 # 菜鸟首页/取件页/物流详情页/我的页深度去广告与精简（纯 JSC 自研）
-Cainiao-App-Clean = type=http-response, pattern=^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/(?:mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show\.cn|mtop\.cainiao\.nbpresentation\.(?:pickup\.empty\.page|protocol\.homepage)\.get\.cn|mtop\.nbfriend\.message\.conversation\.list|mtop\.cainiao\.app\.mine\.main), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/cainiao-clean.js, requires-body=true, timeout=10
+Cainiao-App-Clean = type=http-response, pattern=^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/(?:mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show\.cn|mtop\.cainiao\.nbpresentation\.(?:pickup\.empty\.page|protocol\.homepage)\.get\.cn|mtop\.nbfriend\.message\.conversation\.list|mtop\.cainiao\.app\.mine\.main), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/cainiao-clean.js, requires-body=true, max-size=1048576, timeout=10
 
 [MITM]
 hostname = %APPEND% cn-acs.m.cainiao.com, guide-acs.m.taobao.com, wmapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, fuss10.elemecdn.com, cube.elemecdn.com, nr-op.elemecdn.com

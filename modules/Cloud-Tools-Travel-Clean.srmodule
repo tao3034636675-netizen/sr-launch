@@ -43,7 +43,7 @@ DOMAIN-SUFFIX,fds.api.moji.com,REJECT
 
 [Script]
 # 夸克开放 CMS 横幅净化 + 12306 仅限铁路自身广告 Operation-Type 拦截（绝不碰任何银行！）
-Cloud-Tools-Clean = type=http-response, pattern=^https?:\/\/(?:open-cms-api\.(?:quark|uc)\.cn\/open-cms|mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/tools-clean.js, requires-body=true, timeout=10
+Cloud-Tools-Clean = type=http-response, pattern=^https?:\/\/(?:open-cms-api\.(?:quark|uc)\.cn\/open-cms|mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/tools-clean.js, requires-body=true, max-size=1048576, timeout=10
 
 [MITM]
 hostname = %APPEND% pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, update.pan.baidu.com, huichuan.sm.cn, stars.shuqireader.com, open-cms-api.quark.cn, open-cms-api.uc.cn, ios.wps.cn, api.caiyunapp.com, wrapper.cyapi.cn, mobile.12306.cn

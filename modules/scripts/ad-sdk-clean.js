@@ -1,9 +1,8 @@
 /**
- * 国产三大广告联盟（穿山甲 / 优量汇 / 快手联盟）无填充秒跳脚本
- * 改进自 app2smile/adsense.js：
- * - 修复缺失 return 与未保护 JSON.parse 导致的偶发报错
- * - 彻底移除烦人的系统弹窗通知 ($notification.post)
- * - 返回各广告 SDK 官方「无广告填充」状态码，让宿主 App 0ms 直接跳过开屏不等超时
+ * 国产三大广告联盟（穿山甲全集群 / 优量汇 / 快手联盟）无填充秒跳脚本 v2.1
+ * - 支持 api-access(-hl/-lq/-lf).pangolin-sdk-toutiao.com 与 is(-hl/-lq/-lf).snssdk.com 全集群
+ * - 兼容穿山甲 cypher 加密响应 (body.message) 与 v6 明文响应 (body.creatives / status_code=20000)
+ * - 返回各广告 SDK 官方「无广告填充」状态码，让宿主 App 0ms 直接跳过开屏与集间插播
  */
 (function () {
   var req = typeof $request !== "undefined" ? $request : {};
@@ -32,13 +31,12 @@
 
   var modified = false;
 
-  // 1. 穿山甲 (Pangolin) - 官方无填充错误码 20001
+  // 1. 穿山甲 (Pangolin 全集群) - 官方无填充错误码 20001
   if (
-    (url.indexOf("api-access.pangolin-sdk-toutiao.com/api/ad/union/sdk") !== -1 ||
-      url.indexOf("is.snssdk.com/api/ad/union/sdk") !== -1) &&
-    method === "POST"
+    /\/api\/ad\/union\/sdk\/get_ads/i.test(url) &&
+    (method === "POST" || method === "GET")
   ) {
-    if (body.message) {
+    if (body.message || body.creatives || body.status_code === 20000) {
       body = {
         request_id: body.request_id || "00000000-0000-4000-8000-000000000000",
         status_code: 20001,
@@ -58,8 +56,7 @@
   }
   // 3. 快手联盟 - 官方无广告填充 result=40003
   else if (
-    (url.indexOf("open.e.kuaishou.com/rest/e/v3/open/univ") !== -1 ||
-      url.indexOf("open.e.kuaishou.cn/rest/e/v3/open/univ") !== -1) &&
+    /open\.e\.kuaishou\.(?:com|cn)\/rest\/e\/v3\/open\/univ/i.test(url) &&
     method === "POST"
   ) {
     if (body.result === 1) {

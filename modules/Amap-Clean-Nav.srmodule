@@ -41,7 +41,7 @@ DOMAIN-SUFFIX,page.amap.com,REJECT
 
 [Script]
 # 精准净化开屏响应、首页营销卡片、搜索热词、打车页活动、消息角标与「我的」页冗余推广
-Amap-Clean = type=http-response, pattern=^https?:\/\/(m5|m5-zb|center|ai|amap-aos-info-nogw)\.amap\.com\/ws\/(valueadded\/alimama\/splash_screen|faas\/amap-navigation\/main-page|shield\/frogserver\/aocs\/updatable|shield\/search\/(new_hotword|nearbyrec_smart)|msgbox\/pull|message\/notice\/list|promotion-web\/resource|shield\/dsp\/profile\/index\/nodefaas), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/amap-clean.js, requires-body=true, timeout=10
+Amap-Clean = type=http-response, pattern=^https?:\/\/(m5|m5-zb|center|ai|amap-aos-info-nogw)\.amap\.com\/ws\/(valueadded\/alimama\/splash_screen|faas\/amap-navigation\/main-page|shield\/frogserver\/aocs\/updatable|shield\/search\/(new_hotword|nearbyrec_smart)|msgbox\/pull|message\/notice\/list|promotion-web\/resource|shield\/dsp\/profile\/index\/nodefaas), script-path=https://tao3034636675-netizen.github.io/sr-launch/modules/scripts/amap-clean.js, requires-body=true, max-size=1048576, timeout=10
 
 [MITM]
 hostname = %APPEND% m5.amap.com, m5-zb.amap.com, center.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com, optimus-ads.amap.com

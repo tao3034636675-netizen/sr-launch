@@ -1,43 +1,64 @@
-#!name=番茄短剧 / 红果免费短剧 & 番茄小说去插播广告
-#!desc=整合 2026-10 HongGuo Lite 与 2026-11 番茄净化库，专为番茄短剧、红果免费短剧与番茄小说优化：精准拦截穿山甲全系广告视频素材域（pglstatp-toutiao）、DSP、摇一摇跳转域（zlink.ugsdk.cn）、广告签名图域与番茄埋点；零 MITM 不触发字节系证书绑定，绝不碰正片视频流（ixigua/douyinvod）与抖音/豆包！配合「国产广告联盟盾 v2」可 0ms 返回穿山甲无填充码跳过开屏与集间插播广告。
+#!name=番茄免费小说 & 红果免费短剧 深度去广告 v2（开屏 / 章末插页 / 集间插播 / 摇一摇）
+#!desc=专为番茄免费小说、红果免费短剧、番茄畅听与番茄短剧深度调优：补齐字节 TTNet 全集群（is/is-hl/is-lq/is-lf 与 *.pangolin-sdk-toutiao.com）防 QUIC 绕过 + 本地 0.1ms Base64 返回官方 20001 无广告填充码秒跳开屏与集间/章末插播 + 精准封杀广告视频素材与摇一摇跳转；零触碰 *.fqnovel.com / *.changdunovel.com 证书绑定主域与 douyinvod/ixigua 正片视频流！
 #!category=去广告
-#!date=2026-11-28
+#!date=2026-12-20
 
 [Rule]
-# === 1. 强制穿山甲广告拉取接口回退标准 HTTPS，确保「国产广告联盟盾 v2」的 0ms 无填充码 100% 命中 ===
-AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,api-access.pangolin-sdk-toutiao.com)),REJECT
+# === 1. 防字节 TTNet HTTP/3 QUIC (UDP/443) 绕过解密（强制广告拉取回退标准 HTTPS 命中本地 0.1ms 无填充码） ===
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,pangolin-sdk-toutiao.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(OR,((DOMAIN,is.snssdk.com),(DOMAIN,is-hl.snssdk.com),(DOMAIN,is-lq.snssdk.com),(DOMAIN,is-lf.snssdk.com)))),REJECT
 
-# === 2. 穿山甲 / Pangle 全系广告视频素材与 DSP 域名（绝不碰短剧正片 CDN ixigua / douyinvod） ===
+# === 2. 穿山甲 / GroMore 全系广告视频素材与 DSP 域名（绝不碰短剧正片 CDN ixigua / douyinvod 与小说封面） ===
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,365pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-dsp-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN,pangolin.snssdk.com,REJECT
+DOMAIN,bds.snssdk.com,REJECT
+DOMAIN,ether-pack.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,gromore.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,log-api.pangolin-sdk-toutiao.com,REJECT
 
-# === 3. 广告素材签名域、广告跳转域与字节广告子域 ===
+# === 3. 番茄/红果专属广告签名图床、广告视频切片、摇一摇跳转与字节首方广告网关 ===
 DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+AND,((DOMAIN-KEYWORD,-ad.),(OR,((DOMAIN-SUFFIX,bytecdn.cn),(DOMAIN-SUFFIX,bytevod.com)))),REJECT
+DOMAIN,ad.zijieapi.com,REJECT
+DOMAIN,ad-ag.awemeughun.com,REJECT
+DOMAIN,activity-ag.awemeughun.com,REJECT
 DOMAIN,zlink.ugsdk.cn,REJECT
 AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,normal),(DOMAIN-SUFFIX,zijieapi.com)),REJECT
+AND,((DOMAIN-KEYWORD,ad),(DOMAIN-SUFFIX,fqnovel.com)),REJECT
+AND,((DOMAIN-KEYWORD,ad),(DOMAIN-SUFFIX,changdunovel.com)),REJECT
 
-# === 4. 番茄小说 / 红果短剧专属广告与上报域（严格剔除 tnc/security/i.snssdk 以免影响登录与抖音） ===
+# === 4. 番茄免费小说 / 红果免费短剧广告遥测与预加载上报域（不盲封 is-lq 主域，确保看书刷剧零卡顿） ===
 DOMAIN-KEYWORD,applog.fqnovel.com,REJECT
+DOMAIN-KEYWORD,rtlog.fqnovel.com,REJECT
 DOMAIN-KEYWORD,-misc.fqnovel.com,REJECT
+DOMAIN,mon.fqnovel.com,REJECT
 DOMAIN-KEYWORD,applog.changdunovel.com,REJECT
+DOMAIN-KEYWORD,rtlog.changdunovel.com,REJECT
 DOMAIN-KEYWORD,-misc.changdunovel.com,REJECT
+DOMAIN,mon.changdunovel.com,REJECT
 DOMAIN,mon.toutiaocloud.net,REJECT
 DOMAIN,mon.toutiaocloud.com,REJECT
-DOMAIN,i-lq.snssdk.com,REJECT
-DOMAIN,is-lq.snssdk.com,REJECT
 DOMAIN,mcs.snssdk.com,REJECT
 DOMAIN,dig.bdurl.net,REJECT
 DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
-DOMAIN,activity-ag.awemeughun.com,REJECT
 DOMAIN-SUFFIX,byteorge.com,REJECT
 
 [URL Rewrite]
-# 仅针对穿山甲纯广告 SDK 的统计与配置下发接口拦截（不碰 get_ads，留给「国产广告联盟盾 v2」返回标准 20001 无填充码秒跳！）
-^https?:\/\/[^/]*\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(?:stats|settings)\/ - reject
+# 穿山甲全子域统计与广告策略下发直接本地拒绝
+^https?:\/\/[^/]*\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(?:stats|settings|batch_stats)\/ - reject
+
+[Map Local]
+# 1. 穿山甲与字节内嵌广告网关全集群 get_ads：本地 0.1ms 直接返回官方 20001 无广告填充 JSON（零脚本开销、独立安装即生效！）
+^https?:\/\/(?:api-access(?:-[a-z0-9]+)?\.pangolin-sdk-toutiao\.com|is(?:-[a-z0-9]+)?\.snssdk\.com)\/api\/ad\/union\/sdk\/get_ads\/ data-type=base64 data="eyJyZXF1ZXN0X2lkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAwIiwic3RhdHVzX2NvZGUiOjIwMDAxLCJyZWFzb24iOjExMiwiZGVzYyI6Im5vIGFkIGZpbGwifQ==" header="Content-Type:application/json"
+
+# 2. 字节系 App 开屏广告列表：本地 0.1ms 返回空 data 秒进书架/剧集页
+^https?:\/\/is(?:-[a-z0-9]+)?\.snssdk\.com\/api\/ad\/(?:v\d\/)?splash\/ data-type=base64 data="eyJjb2RlIjowLCJtZXNzYWdlIjoic3VjY2VzcyIsImRhdGEiOnt9fQ==" header="Content-Type:application/json"
 
 [MITM]
-hostname = %APPEND% api-access.pangolin-sdk-toutiao.com
+hostname = %APPEND% *.pangolin-sdk-toutiao.com, is.snssdk.com, is-hl.snssdk.com, is-lq.snssdk.com, is-lf.snssdk.com

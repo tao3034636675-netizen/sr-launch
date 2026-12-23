@@ -1,9 +1,20 @@
-#!name=音乐 App 极简去广告（网易云音乐 / QQ 音乐 / Spotify）
-#!desc=纯原生规则与本地空响应（零外部脚本崩溃风险、绝不碰歌曲音频流）：网易云去开屏/播放页直播挂件/歌单推广/评论横幅/商城红点；QQ 音乐去开屏与广告域（已修上游拼写错误并收窄误杀）；Spotify 去广告请求与横幅弹窗！
+#!name=音乐 App 极简去广告（网易云音乐 / QQ 音乐 / Spotify 双重加固版）
+#!desc=纯原生规则与本地空响应（零外部脚本崩溃风险、绝不碰歌曲音频流）：Spotify 新增 API 域防 QUIC 绕过 + 带横杠区域节点正则修复 + 全系广告遥测拦截；网易云去开屏/播放页直播挂件/歌单推广/评论横幅/商城红点；QQ 音乐去开屏与广告域！
 #!category=去广告
-#!date=2026-11-29
+#!date=2026-12-20
 
 [Rule]
+# === Spotify 防 HTTP/3 QUIC 绕过解密 + 纯广告遥测域拦截（绝不碰 audio-*.spotifycdn.com 音频流！） ===
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(OR,((DOMAIN,spclient.wg.spotify.com),(DOMAIN-KEYWORD,-spclient.spotify.com)))),REJECT
+DOMAIN,adeventtracker.spotify.com,REJECT
+DOMAIN,ads-fa.spotify.com,REJECT
+DOMAIN,adstudio.spotify.com,REJECT
+DOMAIN,analytics.spotify.com,REJECT
+DOMAIN,crashdump.spotify.com,REJECT
+DOMAIN,log.spotify.com,REJECT
+DOMAIN,log2.spotify.com,REJECT
+DOMAIN,pixel.spotify.com,REJECT
+
 # === 网易云音乐广告与 HTTPDNS ===
 DOMAIN,iadmusicmat.music.126.net,REJECT
 DOMAIN,iadmat.nosdn.127.net,REJECT
@@ -29,8 +40,8 @@ DOMAIN,wallpaper-1258344696.file.myqcloud.com,REJECT
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\/ - reject
 ^https?:\/\/music\.y\.qq\.com\/maproxy\/getPbCompressAd - reject
 
-# Spotify 广告接口
-^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:ad|ads|ad-logic)\/ - reject
+# Spotify 全系区域节点广告下发与音频插播槽位接口（修复带横杠区域前缀 [a-z0-9-]+-spclient）
+^https:\/\/(?:[a-z0-9-]+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:ad|ads|ad-logic|ad-inventory|gabo-receiver-service)\/ - reject
 
 [Map Local]
 # 网易云音乐开屏、播放页挂件、商城云贝、直播入口、评论横幅广告
@@ -43,8 +54,8 @@ DOMAIN,wallpaper-1258344696.file.myqcloud.com,REJECT
 # QQ 音乐定向广告图
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/+upload\/(?:kg_ad|targeted_ads) data-type=tiny-gif
 
-# Spotify 弹窗推广
-^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ data-type=text data="{}" header="Content-Type:application/json"
+# Spotify 弹窗推广与会员催付横幅（修复带横杠区域前缀）
+^https:\/\/(?:[a-z0-9-]+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:pendragon|upsell|dac-ad-player)\/ data-type=text data="{}" header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% interface*.music.163.com, ipv4.music.163.com, y.gtimg.cn, music.y.qq.com, *-spclient.spotify.com, spclient.wg.spotify.com
